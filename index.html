@@ -174,6 +174,36 @@ svg.body .dl path{fill:none;stroke:rgba(0,0,0,.4);stroke-width:.55;stroke-lineca
 .cal-h{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:.68rem;color:var(--muted);font-weight:800}
 .macro{display:flex;height:12px;margin-top:10px;overflow:hidden;border-radius:2px}.macro i{display:block;height:100%}
 .legend-m{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;margin-top:6px;color:var(--muted);font-weight:700}
+.enter{animation:enter .28s ease-out}@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+.modal{animation:sheet .26s ease-out}@keyframes sheet{from{opacity:0;transform:translateY(34px)}}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -14px 0;padding:2px 14px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hs::-webkit-scrollbar{display:none}
+.hs>*{flex:0 0 74%;max-width:290px;scroll-snap-align:start}
+.hs.sm>*{flex-basis:44%;max-width:180px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;min-height:150px;padding:14px;color:var(--ink);background:linear-gradient(155deg,color-mix(in srgb,var(--card) 88%,#fff 12%),var(--card) 65%);border:1px solid var(--line);border-radius:3px 20px 3px 20px;border-left:3px solid var(--accent)}
+.tile .tl,.rtile .tl{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;font-size:.9rem}
+.tile .big{font-family:var(--disp);font-size:2.3rem;font-weight:800;line-height:1}.tile small{color:var(--muted);font-weight:600}.tile .track{width:100%}
+.tile .btn{margin-top:auto;padding:8px 14px;font-size:.95rem}
+.ring.sm{width:76px;height:76px}.ring.sm b{font-size:1.25rem}
+.mcard,.rcard,.wcard,.rkcard{display:flex;flex-direction:column;gap:6px;padding:14px;text-align:left;color:var(--ink);background:linear-gradient(155deg,color-mix(in srgb,var(--card) 90%,#fff 10%),var(--card) 65%);border:1px solid var(--line);border-radius:3px 18px 3px 18px;border-left:3px solid var(--accent2)}
+.mcard b,.rcard b,.wcard b,.rkcard b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;font-size:1.1rem}.mcard small,.rcard small,.wcard small,.rkcard small{color:var(--muted);font-weight:600}
+.mcard .ico,.wcard>span{font-size:1.8rem}.rcard .go{margin-top:4px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.05em;color:var(--accent2);font-weight:800}
+.rtile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px 18px 3px 18px;position:relative;transition:transform .15s}.rtile:active{transform:scale(.97)}
+.rtile svg.fig{width:100%;height:auto;aspect-ratio:16/9}.rtile b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.03em;font-size:1.1rem;line-height:1.1}.rtile small{color:var(--muted);font-weight:600}
+.rtile .x{position:absolute;top:8px;right:8px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.qa button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px 14px 3px 14px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;font-weight:700}.qa span{font-size:1.6rem}
+.pills{margin:12px -14px 0}.pills>*{flex:0 0 auto;max-width:none}
+.pill{min-width:44px;height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:var(--disp);font-weight:800;font-size:1.1rem;border-radius:3px 12px 3px 12px}.pill.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 25%,var(--card))}.pill.done{background:var(--green);color:#04130d;border-color:var(--green)}
+.exhero svg.fig{width:100%;height:auto;aspect-ratio:4/3;max-height:230px;border-radius:3px 18px 3px 18px}
+.xcard .setbtn{min-width:56px;height:56px;font-size:1.2rem}.xcard .sets{gap:10px}.pager{margin-top:14px}.pager .btn{flex:1}
+.seg{display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:3px 14px 3px 14px;margin:12px 0;position:sticky;top:56px;z-index:5}
+.seg button{flex:1;border:0;background:none;padding:9px 2px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;font-weight:700;font-size:1rem;color:var(--muted)}.seg button.on{background:linear-gradient(110deg,var(--accent),var(--accent2));color:#160a04;border-radius:2px 10px 2px 10px}
+#app section[data-t]{display:none}#app[data-mt="r"] section[data-t="r"],#app[data-mt="n"] section[data-t="n"],#app[data-mt="p"] section[data-t="p"],#app[data-mt="a"] section[data-t="a"]{display:block}
+.lad{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:.8rem}.lad span{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid var(--line);border-radius:3px 8px 3px 8px}.lad b{margin-left:auto;font-family:var(--disp);letter-spacing:.03em}
+details.lib{border:1px solid var(--line);border-radius:3px 14px 3px 14px;margin-top:8px;padding:10px;background:var(--card)}details.lib summary{cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700;list-style:none}details.lib summary::-webkit-details-marker{display:none}
+details.lib svg.fig{width:100%;height:auto;aspect-ratio:4/3;margin-top:8px}
+.logo{font-size:1.3rem}.bar{gap:6px}.stat{padding:4px 9px;font-size:1rem}.icon-btn{min-width:36px}
+:root{--none:#2b3347}html[data-skin="light"]{--none:#d3c9b8}html[data-skin="fire"]{--none:#3a211a}html[data-skin="neon"]{--none:#0d2a1a}
 </style>
 </head>
 <body>
@@ -272,6 +302,55 @@ const EXS = [
   ["remoerg", "Remo en máquina", "cardio", "m", 7, 1, 15, { lats: .6, rhomboids: .4, quads: .4, biceps: .3, lowback: .3, hamstrings: .2, glutes: .3, heart: 1 }],
   ["yoga", "Yoga y estiramientos", "core", "m", 2.5, 1, 15, { abs: .2, lowback: .3, hamstrings: .3, hipflex: .3, adductors: .2, delt_f: .1 }]
 ];
+
+const NEWEX = [
+  ["flex_diam", "Flexiones diamante", "fuerza", "r", 4, 3, 8, { triceps: 1, chest: .6, delt_f: .4, serratus: .2 }],
+  ["flex_pike", "Flexiones en pica (hombros)", "fuerza", "r", 4, 3, 8, { delt_f: 1, delt_s: .6, triceps: .6, traps: .4, serratus: .3 }],
+  ["flex_decl", "Flexiones con pies elevados", "fuerza", "r", 4.2, 3, 10, { chest: 1, delt_f: .8, triceps: .6, serratus: .4 }],
+  ["fondos_silla", "Fondos en silla", "fuerza", "r", 3.8, 3, 12, { triceps: 1, delt_f: .4, chest: .3 }],
+  ["flex_ser", "Flexiones de serrato (empuje de escápulas)", "fuerza", "r", 3.2, 3, 12, { serratus: 1, chest: .4, delt_f: .3 }],
+  ["remo_mesa", "Remo invertido bajo una mesa", "fuerza", "r", 4.5, 3, 10, { lats: 1, rhomboids: .8, biceps: .6, delt_r: .5, teres: .5, traps: .4, brachialis: .4 }],
+  ["remo_toalla", "Remo con toalla en una puerta", "fuerza", "r", 4, 3, 12, { lats: .9, biceps: .6, rhomboids: .6, teres: .4, forearm_f: .4, brachialis: .4 }],
+  ["ytw", "Ángeles Y-T-W en el suelo", "fuerza", "r", 3.2, 3, 12, { delt_r: 1, rhomboids: .8, traps: .6, teres: .4, lowback: .3 }],
+  ["curl_mochila", "Curl de bíceps con mochila", "fuerza", "r", 3.5, 3, 12, { biceps: 1, brachialis: .6, forearm_f: .4 }],
+  ["martillo_moch", "Curl martillo con botellas", "fuerza", "r", 3.3, 3, 12, { brachialis: 1, biceps: .6, forearm_f: .5 }],
+  ["encog_moch", "Encogimientos con mochila", "fuerza", "r", 3.3, 3, 15, { traps: 1, neck: .3, forearm_f: .3 }],
+  ["lat_bot", "Elevaciones laterales con botellas", "fuerza", "r", 3.2, 3, 15, { delt_s: 1, delt_r: .3, traps: .3 }],
+  ["wrist_bot", "Curl de muñeca con botella", "fuerza", "r", 3, 3, 15, { forearm_f: 1 }],
+  ["wristext_bot", "Extensión de muñeca con botella", "fuerza", "r", 3, 3, 15, { forearm_e: 1 }],
+  ["farmer", "Paseo de granjero con mochilas", "core", "m", 4, 3, 0.5, { forearm_f: 1, traps: .6, forearm_e: .4, abs: .3 }],
+  ["sent_pc", "Sentadilla (peso corporal)", "fuerza", "r", 4.5, 3, 15, { quads: 1, glutes: .8, adductors: .4, hamstrings: .4, gmed: .3, abs: .2, soleus: .2, hipflex: .2 }],
+  ["sent_bulg", "Sentadilla búlgara (con silla)", "fuerza", "r", 5, 3, 10, { quads: 1, glutes: .9, gmed: .5, adductors: .4, hamstrings: .4, hipflex: .4 }],
+  ["sent_salto", "Sentadilla con salto", "fuerza", "r", 7, 3, 12, { quads: 1, glutes: .8, calves: .6, soleus: .4, tibialis: .2 }],
+  ["wallsit", "Sentadilla isométrica en la pared", "core", "m", 3.5, 3, 0.5, { quads: 1, glutes: .5, adductors: .3, soleus: .3 }],
+  ["puente1", "Puente de glúteo a una pierna", "fuerza", "r", 4, 3, 10, { glutes: 1, hamstrings: .6, gmed: .5, abs: .3, lowback: .2 }],
+  ["hipthrust", "Hip thrust apoyado en el sofá", "fuerza", "r", 4, 4, 15, { glutes: 1, hamstrings: .4, gmed: .4, adductors: .2 }],
+  ["rdl1", "Peso muerto a una pierna", "fuerza", "r", 3.8, 3, 10, { hamstrings: 1, glutes: .8, lowback: .5, gmed: .5, abs: .3, soleus: .2 }],
+  ["gem1", "Elevación de gemelos a una pierna", "fuerza", "r", 3.2, 3, 15, { calves: 1, soleus: .6, tibialis: .2 }],
+  ["cossack", "Sentadilla cosaca (aductores)", "fuerza", "r", 4, 3, 10, { adductors: 1, quads: .7, glutes: .6, gmed: .3, hamstrings: .3 }],
+  ["donkey", "Patada de glúteo a cuatro apoyos", "fuerza", "r", 3.2, 3, 15, { glutes: 1, hamstrings: .4, gmed: .4, lowback: .2 }],
+  ["hydrant", "Apertura lateral de cadera (hydrant)", "fuerza", "r", 3, 3, 15, { gmed: 1, glutes: .5 }],
+  ["caminar_talones", "Caminar sobre los talones", "core", "m", 3, 3, 0.5, { tibialis: 1 }],
+  ["stepup", "Subida a una silla (step-up)", "fuerza", "r", 4.5, 3, 12, { quads: .9, glutes: .8, gmed: .3, calves: .3, hipflex: .3 }],
+  ["talones_pc", "Elevación de talones sentado (mochila)", "fuerza", "r", 3, 3, 20, { soleus: 1, calves: .3 }],
+  ["bici_abs", "Bicicleta abdominal", "core", "r", 4, 3, 20, { abs: 1, obliques: .9, hipflex: .5 }],
+  ["escaladores", "Escaladores (mountain climbers)", "cardio", "m", 8, 3, 0.5, { abs: .8, hipflex: .8, delt_f: .4, serratus: .4, quads: .4, obliques: .3, heart: 1 }],
+  ["vups", "Abdominales en V", "core", "r", 4, 3, 12, { abs: 1, hipflex: .8, obliques: .3, quads: .2 }],
+  ["deadbug", "Dead bug", "core", "r", 3, 3, 12, { abs: 1, hipflex: .5, obliques: .3, lowback: .2 }],
+  ["hollow", "Hollow hold", "core", "m", 3.3, 3, 0.5, { abs: 1, hipflex: .6, obliques: .3 }],
+  ["birddog", "Bird-dog", "core", "r", 3, 3, 12, { lowback: .9, glutes: .5, abs: .4, delt_f: .3, delt_r: .3, gmed: .3 }],
+  ["plank_touch", "Plancha con toque de hombro", "core", "r", 4, 3, 16, { abs: .9, serratus: .6, obliques: .6, delt_f: .5, chest: .2 }],
+  ["shadow", "Boxeo al aire", "cardio", "m", 6, 3, 2, { delt_f: .5, delt_s: .5, triceps: .3, obliques: .3, abs: .3, calves: .3, heart: 1 }],
+  ["skater", "Saltos de patinador", "cardio", "m", 7, 3, 1, { gmed: .7, glutes: .5, quads: .5, adductors: .5, calves: .4, heart: 1 }],
+  ["highknee", "Rodillas arriba", "cardio", "m", 8, 3, 1, { hipflex: .8, quads: .5, calves: .5, abs: .3, heart: 1 }],
+  ["stairs", "Subir escaleras", "cardio", "m", 8, 3, 3, { quads: .6, glutes: .7, calves: .5, heart: 1 }],
+  ["bailar", "Bailar o aeróbic", "cardio", "m", 5.5, 1, 20, { calves: .3, quads: .3, glutes: .3, heart: 1 }]
+];
+EXS.push(...NEWEX);
+const GYM = new Set(["press", "aperturas", "pullover", "militar", "laterales", "pajaros", "fondos", "triceps", "dominadas", "remo", "jalon", "facepull", "curl", "martillo", "wrist", "wristext", "encogimientos", "sentadilla", "sumo", "prensa", "extension", "pesomuerto", "femoral", "talones", "hiperext", "natacion", "bici", "remoerg"]);
+const eqMode = () => (state.profile && state.profile.eq) || "both";
+const eqOK = id => eqMode() !== "home" || !GYM.has(id);
+const routineOK = r => r.items.every(i => eqOK(i[0]));
 const EXD = {}; EXS.forEach(a => EXD[a[0]] = { id: a[0], n: a[1], cat: a[2], t: a[3], met: a[4], s: a[5], v: a[6], m: a[7] });
 const ROUTINES = [
   { id: "full", n: "Cuerpo completo", ico: "🧍", lvl: "Principiante · ~35 min", items: [["sentadilla", 3, 12], ["flexiones", 3, 10], ["remo", 3, 10], ["puente", 3, 15], ["plancha", 3, 0.5]] },
@@ -286,6 +365,19 @@ const ROUTINES = [
   { id: "est_a", n: "Estética: abdomen y cintura", ico: "🎽", lvl: "Estética · ~25 min", goal: "aesthetic", items: [["plancha", 3, 0.75], ["crunch", 3, 20], ["piernas", 3, 15], ["rusos", 3, 20], ["lateral", 2, 0.5], ["tijeras", 3, 2]] },
   { id: "detalle", n: "Músculos olvidados (detalle)", ico: "🔬", lvl: "Todos · ~35 min", items: [["cuello", 3, 0.25], ["martillo", 3, 12], ["wrist", 2, 15], ["wristext", 2, 15], ["puntas", 3, 20], ["talones", 3, 20], ["facepull", 3, 15]] }
 ];
+ROUTINES.push(
+  { id: "h_full", n: "Casa: cuerpo completo", ico: "🏠", lvl: "Sin material · ~35 min", items: [["sent_pc", 3, 15], ["flexiones", 3, 10], ["remo_mesa", 3, 10], ["puente", 3, 15], ["plancha", 3, 0.5]] },
+  { id: "h_push", n: "Casa: pecho, hombro y tríceps", ico: "💪", lvl: "Sin material · ~35 min", items: [["flexiones", 4, 12], ["flex_pike", 3, 8], ["flex_diam", 3, 8], ["fondos_silla", 3, 12], ["lat_bot", 3, 15]] },
+  { id: "h_pull", n: "Casa: espalda y bíceps", ico: "🦍", lvl: "Mesa y mochila · ~35 min", items: [["remo_mesa", 4, 10], ["remo_toalla", 3, 12], ["ytw", 3, 12], ["curl_mochila", 3, 12], ["martillo_moch", 3, 12], ["encog_moch", 3, 15]] },
+  { id: "h_legs", n: "Casa: pierna y glúteo", ico: "🦵", lvl: "Sin material · ~40 min", items: [["sent_pc", 4, 15], ["sent_bulg", 3, 10], ["rdl1", 3, 10], ["puente1", 3, 12], ["gem1", 4, 15], ["cossack", 3, 10]] },
+  { id: "h_core", n: "Casa: core completo", ico: "🎯", lvl: "Suelo · ~20 min", items: [["plancha", 3, 0.5], ["bici_abs", 3, 20], ["deadbug", 3, 12], ["vups", 3, 12], ["lateral", 2, 0.5], ["birddog", 3, 12]] },
+  { id: "h_hiit", n: "Casa: HIIT sin material", ico: "🔥", lvl: "Cardio · ~20 min", items: [["burpees", 3, 1], ["escaladores", 3, 0.5], ["skater", 3, 1], ["highknee", 3, 1], ["tijeras", 3, 1]] },
+  { id: "h_arms", n: "Casa: brazos y antebrazos", ico: "🦾", lvl: "Mochila y botellas · ~30 min", items: [["fondos_silla", 3, 12], ["flex_diam", 3, 8], ["curl_mochila", 3, 12], ["martillo_moch", 3, 12], ["wrist_bot", 2, 15], ["wristext_bot", 2, 15]] },
+  { id: "h_est_g", n: "Estética en casa: glúteo", ico: "🍑", lvl: "Estética · ~40 min", goal: "aesthetic", items: [["puente1", 4, 12], ["hipthrust", 4, 15], ["donkey", 3, 15], ["hydrant", 3, 15], ["sent_bulg", 3, 10], ["cossack", 3, 10]] },
+  { id: "h_est_v", n: "Estética en casa: espalda y hombros", ico: "🪞", lvl: "Estética · ~40 min", goal: "aesthetic", items: [["remo_mesa", 4, 10], ["ytw", 3, 12], ["flex_pike", 3, 8], ["lat_bot", 4, 15], ["remo_toalla", 3, 12], ["curl_mochila", 3, 12]] },
+  { id: "h_est_a", n: "Estética en casa: abdomen", ico: "🎽", lvl: "Estética · ~20 min", goal: "aesthetic", items: [["hollow", 3, 0.5], ["bici_abs", 3, 20], ["vups", 3, 12], ["plank_touch", 3, 16], ["escaladores", 3, 0.5], ["lateral", 2, 0.5]] },
+  { id: "h_detalle", n: "Casa: músculos olvidados", ico: "🔬", lvl: "Detalle · ~30 min", items: [["cuello", 3, 0.25], ["caminar_talones", 3, 0.5], ["talones_pc", 3, 20], ["wrist_bot", 2, 15], ["wristext_bot", 2, 15], ["flex_ser", 3, 12], ["ytw", 3, 12]] }
+);
 const fmtVal = ex => v => ex.t === "r" ? v + " reps" : v < 1 ? Math.round(v * 60) + " s" : num(v) + " min";
 const TIPS = {
   flexiones: "Cuerpo en línea recta de cabeza a talones, codos a ~45° del torso y pecho casi al suelo.",
@@ -336,6 +428,49 @@ const TIPS = {
   remoerg: "Orden: piernas, tronco, brazos; y al volver, al revés. Espalda recta.",
   yoga: "Respira profundo y no fuerces: el estiramiento no debe doler."
 };
+Object.assign(TIPS, {
+  flex_diam: "Manos juntas formando un diamante bajo el pecho; codos pegados al cuerpo. Triceps al máximo.",
+  flex_pike: "Cadera alta en forma de V invertida; baja la cabeza entre las manos y empuja. Es el 'press militar' sin material.",
+  flex_decl: "Pies sobre una silla o sofá; cuerpo recto. Cuanto más alto los pies, más trabajan hombro y pecho superior.",
+  fondos_silla: "Manos en el borde de una silla estable, piernas estiradas; baja hasta 90° en el codo sin encoger hombros.",
+  flex_ser: "En posición de flexión, brazos rectos: hunde el pecho entre las escápulas y sepáralas empujando el suelo. Movimiento corto.",
+  remo_mesa: "Túmbate bajo una mesa robusta, agarra el borde y tira del pecho hacia ella con el cuerpo recto. Comprueba que la mesa aguanta.",
+  remo_toalla: "Cierra una toalla en una puerta firme (por el lado de las bisagras), inclínate atrás y tira de los codos hacia la cadera.",
+  ytw: "Boca abajo, levanta los brazos formando Y, T y W con el pulgar arriba. Aprieta escápulas, sin arquear la zona lumbar.",
+  curl_mochila: "Mochila con libros agarrada por las asas; codos fijos al costado y subida controlada.",
+  martillo_moch: "Botellas de agua o garrafas, palmas enfrentadas; codos quietos.",
+  encog_moch: "Mochila pesada en las manos; sube los hombros hacia las orejas y pausa 1 s.",
+  lat_bot: "Botellas llenas; sube hasta la altura del hombro con codos ligeramente flexionados.",
+  wrist_bot: "Antebrazo apoyado en la mesa, botella en la mano; mueve solo la muñeca.",
+  wristext_bot: "Igual pero con la palma hacia abajo; carga muy ligera.",
+  farmer: "Camina con una mochila pesada en cada mano, hombros atrás y abdomen firme.",
+  sent_pc: "Pies a la anchura de hombros, talones apoyados, rodillas hacia fuera; baja hasta paralelo.",
+  sent_bulg: "Pie trasero sobre una silla; baja vertical con el torso erguido. Empuja con la pierna delantera.",
+  sent_salto: "Baja a media sentadilla y salta explosivo; aterriza suave, rodillas flexionadas.",
+  wallsit: "Espalda pegada a la pared, muslos paralelos al suelo, rodillas sobre los tobillos. Aguanta.",
+  puente1: "Una pierna estirada al aire; empuja con el talón de la otra y mantén la cadera nivelada.",
+  hipthrust: "Omóplatos apoyados en el sofá, empuja la cadera arriba y aprieta glúteos 2 s.",
+  rdl1: "De pie sobre una pierna, inclina el torso mientras la otra se eleva atrás; espalda recta, rodilla ligeramente flexionada.",
+  gem1: "Apóyate en una pared; sube y baja el talón de una sola pierna con recorrido completo.",
+  cossack: "Piernas muy abiertas; baja sobre una pierna dejando la otra estirada con el talón apoyado.",
+  donkey: "A cuatro apoyos, sube la pierna con la rodilla doblada hacia el techo sin arquear la lumbar.",
+  hydrant: "A cuatro apoyos, abre la rodilla hacia el lado sin girar la pelvis.",
+  caminar_talones: "Camina con las puntas de los pies levantadas, sobre los talones.",
+  stepup: "Sube a una silla firme empujando con el talón del pie de arriba, sin impulso.",
+  talones_pc: "Sentado con una mochila sobre las rodillas, sube los talones con pausa arriba.",
+  bici_abs: "Lumbar pegada al suelo, lleva codo a rodilla contraria de forma lenta y controlada.",
+  escaladores: "En plancha, lleva las rodillas al pecho alternando a buen ritmo; cadera baja.",
+  vups: "Tumbado, sube a la vez tronco y piernas estiradas formando una V.",
+  deadbug: "Boca arriba, brazos y piernas al techo; baja brazo y pierna contrarios sin despegar la lumbar.",
+  hollow: "Boca arriba, lumbar pegada, hombros y piernas ligeramente elevados formando un arco. Aguanta.",
+  birddog: "A cuatro apoyos, estira brazo y pierna contrarios en línea y mantén 2 s.",
+  plank_touch: "En plancha alta, toca el hombro contrario sin girar la cadera.",
+  shadow: "Guardia alta, golpes rápidos con giro de cadera y pies ligeros.",
+  skater: "Salta lateralmente de pierna a pierna como un patinador; aterriza suave.",
+  highknee: "Corre en el sitio subiendo las rodillas a la altura de la cadera.",
+  stairs: "Sube escaleras a buen paso; agarra la barandilla si lo necesitas.",
+  bailar: "Música y a moverse sin parar; vale cualquier baile o aeróbic."
+});
 // Peso orientativo (fracción de tu peso corporal) para ~10 repeticiones de un nivel intermedio. Es una guía, no una norma.
 const BWR = { press: .6, aperturas: .12, pullover: .25, militar: .35, laterales: .07, pajaros: .06, triceps: .15, remo: .5, jalon: .5, facepull: .2, curl: .2, martillo: .15, wrist: .08, wristext: .05, encogimientos: .5, sentadilla: .8, sumo: .5, prensa: 1.6, zancadas: .2, extension: .35, pesomuerto: 1, femoral: .3, puente: .6, gemelos: .7, talones: .4, hiperext: .15 };
 const DBL = new Set(["aperturas", "laterales", "curl", "pajaros", "martillo", "zancadas", "triceps", "wrist", "wristext"]);
@@ -353,6 +488,13 @@ const LADD = {
   plancha: ["s", 20, 2700], lateral: ["s", 15, 900], cuello: ["s", 10, 300],
   correr: ["min", 5, 300], caminar: ["min", 15, 600], bici: ["min", 10, 480], comba: ["min", 1, 60], burpees: ["min", 1, 45], tijeras: ["min", 1, 45], natacion: ["min", 5, 240], remoerg: ["min", 5, 180]
 };
+Object.assign(LADD, {
+  flex_diam: ["r", 3, 100], flex_pike: ["r", 3, 50], flex_decl: ["r", 5, 100], fondos_silla: ["r", 5, 120], flex_ser: ["r", 5, 80], remo_mesa: ["r", 3, 60], remo_toalla: ["r", 5, 80], ytw: ["r", 8, 150],
+  curl_mochila: ["r", 8, 120], martillo_moch: ["r", 8, 120], encog_moch: ["r", 10, 200], lat_bot: ["r", 8, 150], wrist_bot: ["r", 10, 200], wristext_bot: ["r", 10, 200], farmer: ["s", 20, 900],
+  sent_pc: ["r", 10, 300], sent_bulg: ["r", 4, 100], sent_salto: ["r", 5, 120], wallsit: ["s", 20, 900], puente1: ["r", 3, 100], hipthrust: ["r", 8, 200], rdl1: ["r", 3, 100], gem1: ["r", 5, 150], cossack: ["r", 3, 80],
+  donkey: ["r", 8, 200], hydrant: ["r", 8, 200], caminar_talones: ["s", 20, 600], stepup: ["r", 5, 150], talones_pc: ["r", 15, 300], bici_abs: ["r", 10, 300], escaladores: ["s", 20, 1200], vups: ["r", 5, 100], deadbug: ["r", 8, 200],
+  hollow: ["s", 15, 600], birddog: ["r", 8, 200], plank_touch: ["r", 8, 200], shadow: ["min", 1, 60], skater: ["min", 1, 45], highknee: ["min", 1, 45], stairs: ["min", 2, 120], bailar: ["min", 5, 180]
+});
 const LCACHE = {};
 function ladder(id) {
   if (LCACHE[id]) return LCACHE[id]; const d = LADD[id]; if (!d) return null;
@@ -365,7 +507,7 @@ function rankInfo(id, mt) { const L = ladder(id); if (!L || mt == null) return n
 function fmtM(id, v) { const t = LADD[id][0]; return t === "kg" ? "1RM ≈ " + num(v, 1) + " kg" : t === "r" ? Math.round(v) + " reps" : t === "s" ? Math.round(v) + " s" : Math.round(v) + " min"; }
 const rankName = r => r >= 0 ? RANKS[r][0] : "Sin rango";
 function muscleRank(m) { let best = -1; for (const id in state.pr) { const x = state.pr[id], ex = EXD[id]; if (ex && ex.cat !== "cardio" && x.r > best && ex.m[m] >= 0.5) best = x.r; } return best; }
-const rankFill = r => (r === undefined || r < 0) ? "var(--grey)" : RANKS[r][1];
+const rankFill = r => (r === undefined || r < 0) ? "var(--none)" : RANKS[r][1];
 function badge(i, sz) {
   sz = sz || 44;
   if (i < 0) return `<svg class="rb" width="${sz}" height="${sz}" viewBox="-6 -6 60 60" role="img" aria-label="Sin rango"><polygon points="24,3 43,13.5 43,34.5 24,45 5,34.5 5,13.5" fill="none" stroke="var(--grey)" stroke-width="3" stroke-dasharray="4 4"/></svg>`;
@@ -438,6 +580,15 @@ const FIG = {
   remoerg: { a: "40,22 42,34 50,62 62,44 74,50 70,48 70,72", b: "34,26 38,38 50,62 44,50 52,48 76,60 100,70", p: ["raw:<line class='pr' x1='6' y1='74' x2='116' y2='74'/>"] },
   yoga: { a: "60,20 60,32 60,54 52,20 58,6 52,20 58,6 60,68 60,80 60,68 60,80", b: "44,56 46,48 62,54 44,64 46,76 62,68 60,80", p: ["floor:82"] }
 };
+Object.assign(FIG, {
+  flex_pike: { a: "38,56 46,50 70,30 40,64 34,78 86,56 102,78", b: "36,70 44,64 70,32 46,74 34,78 86,56 102,78", p: ["floor:80"] },
+  remo_mesa: { a: "32,62 40,64 70,70 40,56 40,46 88,74 104,78", b: "32,52 40,54 70,64 48,56 40,46 88,72 104,78", p: ["raw:<rect class='pr' x='20' y='40' width='44' height='5' rx='2'/><line class='pr' x1='24' y1='45' x2='24' y2='80'/><line class='pr' x1='60' y1='45' x2='60' y2='80'/>", "floor:80"] },
+  wallsit: { a: "30,20 32,34 34,62 38,48 44,58 62,62 62,80", b: "30,20 32,34 34,62 40,48 46,58 62,62 62,80", p: ["raw:<line class='pr' x1='22' y1='4' x2='22' y2='80'/>", "floor:80"] },
+  rdl1: { a: "60,20 60,32 60,54 60,43 60,56 60,68 60,80", b: "30,44 40,46 66,54 40,58 40,70 68,68 68,82", p: ["floor:82"] },
+  donkey: { a: "30,46 38,50 72,50 38,64 38,76 72,68 80,78", b: "30,46 38,50 72,50 38,64 38,76 86,54 98,44", p: ["floor:80"] },
+  escaladores: { a: "22,46 30,52 68,56 30,68 42,68 88,64 104,70", b: "22,46 30,52 68,56 30,68 42,68 50,62 38,70", p: ["floor:72"] }
+});
+const FALIAS = { flex_diam: "flexiones", flex_decl: "flexiones", fondos_silla: "fondos", flex_ser: "flexiones", remo_toalla: "remo_mesa", ytw: "superman", curl_mochila: "curl", farmer: "caminar", wrist_bot: "wrist", wristext_bot: "wristext", lat_bot: "laterales", encog_moch: "encogimientos", martillo_moch: "martillo", sent_pc: "sentadilla", sent_bulg: "zancadas", sent_salto: "sentadilla", puente1: "puente", hipthrust: "puente", gem1: "gemelos", cossack: "sumo", hydrant: "patada", caminar_talones: "puntas", stepup: "zancadas", talones_pc: "talones", bici_abs: "crunch", vups: "piernas", deadbug: "piernas", hollow: "plancha", birddog: "superman", plank_touch: "plancha", shadow: "tijeras", skater: "tijeras", highknee: "correr", stairs: "caminar", bailar: "caminar" };
 const pts = s => s.trim().split(/\s+/).map(q => q.split(",").map(Number));
 function drawPose(str, extra) {
   let P = pts(str);
@@ -450,7 +601,7 @@ function drawPose(str, extra) {
     ${db ? `<circle class="pl" cx="${w1[0]}" cy="${w1[1]}" r="3.8"/><circle class="pl" cx="${w2[0]}" cy="${w2[1]}" r="3.8"/>` : ""}`;
 }
 function figure(id, still) {
-  const d = FIG[id]; if (!d) return `<svg class="fig still" viewBox="0 0 120 90"></svg>`;
+  const d = FIG[id] || FIG[FALIAS[id]]; if (!d) return `<svg class="fig still" viewBox="0 0 120 90"></svg>`;
   let stat = "", floor = 82;
   d.p.forEach(p => {
     const [n, v] = p.split(/:(.*)/s);
@@ -469,7 +620,7 @@ function figure(id, still) {
 
 /* ===================== Estado ===================== */
 function defaultState() {
-  return { profile: null, xp: 0, streak: 0, best: 0, lastDay: null, days: [], workouts: [], weights: [], muscle: {}, total: {}, last: {}, xpLog: {}, pr: {}, custom: [], water: null, restSec: 60,
+  return { profile: null, xp: 0, streak: 0, best: 0, lastDay: null, days: [], workouts: [], weights: [], muscle: {}, total: {}, last: {}, xpLog: {}, pr: {}, custom: [], food: [], water: null, restSec: 60,
     league: null, claimed: null, skin: "dark", accent: null, avatar: "💪", sound: true, stats: { sessions: 0, kcal: 0, minutes: 0 } };
 }
 function loadState() {
@@ -477,7 +628,7 @@ function loadState() {
   return defaultState();
 }
 let state = loadState(); Object.keys(state.pr || {}).forEach(id => { const x = state.pr[id], ri = rankInfo(id, x.m); if (ri) x.r = ri.r; else delete state.pr[id]; });
-let view = "home", sess = null, bodyMode = "rank", selMuscle = null;
+let view = "home", meTab = "r", sess = null, bodyMode = "rank", selMuscle = null;
 const save = () => sset(KEY, JSON.stringify(state));
 const levelOf = xp => Math.floor(Math.sqrt(Math.max(0, xp) / 60)) + 1;
 const levelStart = l => 60 * (l - 1) * (l - 1);
@@ -493,6 +644,7 @@ function registerActivity() {
 const HALF = 3.5 * DAY;
 const load = m => { const e = state.muscle[m]; return e ? e.v * Math.pow(0.5, (Date.now() - e.t) / HALF) : 0; };
 const GOALS = { lose: "Perder grasa", muscle: "Ganar músculo", aesthetic: "Estética (definir y marcar)", health: "Salud y bienestar" };
+const EQS = { home: "En casa, sin material", gym: "Gimnasio", both: "Casa y gimnasio" };
 const EXPS = { b: "Principiante", i: "Intermedio", a: "Avanzado" };
 
 /* ===================== Cálculos y evaluación ===================== */
@@ -594,11 +746,12 @@ function nutrition(p) {
   const prot = Math.round(p.weight * ({ lose: 2, aesthetic: 2, muscle: 2, health: 1.4 }[p.goal] || 1.6)), fat = Math.round(p.weight * 0.9), carb = Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4));
   return { tdee, kcal, prot, fat, carb, water: Math.round((p.weight * 0.035 + 0.4) * 4) / 4 };
 }
-const GR = { "Empuje": "push", "Tirón": "pull", "Piernas y glúteo": "legs", "Core y cuello": "core" };
+const GR = { "Empuje": "push", "Tirón": "pull", "Piernas y glúteo": "legs", "Core y cuello": "core" }, GRH = { "Empuje": "h_push", "Tirón": "h_pull", "Piernas y glúteo": "h_legs", "Core y cuello": "h_core" };
+const routineFor = n => ROUTINES.find(x => x.id === (eqMode() === "home" ? GRH[n] : GR[n]));
 function paintWater() {
   const el = $("#waterCard"); if (!el) return;
   const g = Math.round(nutrition(state.profile).water / 0.25), n = state.water && state.water.day === dayStr() ? state.water.n : 0;
-  el.innerHTML = `<div class="goal"><span class="ico">💧</span><div><b>Agua de hoy</b><div class="track" style="margin-top:6px"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><small class="muted">${n} de ${g} vasos (250 ml) · ${num(n * .25, 2)} L</small></div><div style="display:flex;gap:6px"><button class="icon-btn" id="wMin" aria-label="Quitar un vaso">−</button><button class="icon-btn" id="wPlus" aria-label="Añadir un vaso">＋</button></div></div>`;
+  el.innerHTML = `<span class="tl">💧 Agua</span><b class="big">${num(n * .25, 2)} L</b><div class="track"><i style="width:${Math.min(100, n / g * 100)}%"></i></div><small>${n} de ${g} vasos</small><div style="display:flex;gap:8px;margin-top:auto"><button class="icon-btn" id="wMin" aria-label="Quitar un vaso">−</button><button class="icon-btn" id="wPlus" aria-label="Añadir un vaso">＋</button></div>`;
   const set = d => { const cur = state.water && state.water.day === dayStr() ? state.water.n : 0; state.water = { day: dayStr(), n: Math.max(0, cur + d) }; save(); paintWater(); if (d > 0) sound("tick"); };
   $("#wMin").onclick = () => set(-1); $("#wPlus").onclick = () => set(1);
 }
@@ -623,8 +776,8 @@ function sound(kind) {
 function toast(t) { const el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2800); }
 function confetti() { const c = ["#2ee6a6", "#38c8ff", "#8b6cff", "#ffca55", "#ff6178"]; for (let i = 0; i < 60; i++) { const p = document.createElement("div"); p.className = "confetti"; p.style.left = Math.random() * 98 + "vw"; p.style.background = c[i % c.length]; p.style.animationDuration = 1.8 + Math.random() * 1.8 + "s"; document.body.appendChild(p); setTimeout(() => p.remove(), 4000); } }
 async function shareText(text) { try { if (navigator.share) await navigator.share({ title: "FITQUEST", text }); else { await navigator.clipboard.writeText(text); toast("Copiado: pégalo donde quieras"); } } catch (e) { if (e.name !== "AbortError") toast("No se pudo compartir"); } }
-function openModal(html) { $("#modalRoot").innerHTML = `<div class="overlay"><div class="card modal" role="dialog" aria-modal="true">${html}</div></div>`; }
-const closeModal = () => { $("#modalRoot").innerHTML = ""; };
+function openModal(html) { stopScan(); $("#modalRoot").innerHTML = `<div class="overlay"><div class="card modal" role="dialog" aria-modal="true">${html}</div></div>`; }
+const closeModal = () => { lookSeq++; stopScan(); $("#modalRoot").innerHTML = ""; };
 function confirmModal(title, text, label, fn) {
   openModal(`<h2 style="margin-top:0">${esc(title)}</h2><p class="muted">${esc(text)}</p><div class="row"><button class="btn ghost" id="mNo">Cancelar</button><button class="btn red" id="mOk">${esc(label)}</button></div>`);
   $("#mNo").onclick = closeModal; $("#mOk").onclick = () => { closeModal(); fn(); };
@@ -692,7 +845,7 @@ function heatColor(v, mode) {
 function bodyMap(side, vals, mode, interactive) {
   const rk = mode === "rank", mir = x => x + `<g transform="matrix(-1 0 0 1 200 0)">${x}</g>`;
   const g = SHAPES[side].map(s => {
-    const v = vals[s.m], fill = rk ? rankFill(v) : heatColor(v || 0, mode), dim = rk && !(v >= 0) ? "opacity:.6;" : "", glow = rk && v >= 9 ? `filter:drop-shadow(0 0 3px ${RANKS[v][1]});` : "";
+    const v = vals[s.m], fill = rk ? rankFill(v) : heatColor(v || 0, mode), dim = "", glow = rk && v >= 9 ? `filter:drop-shadow(0 0 3px ${RANKS[v][1]});` : "";
     return `<g class="mus ${selMuscle === s.m ? "sel" : ""}" data-m="${s.m}" ${interactive ? 'tabindex="0" role="button"' : ""} aria-label="${MUSCLES[s.m]}" style="fill:${fill};${dim}${glow}"><title>${MUSCLES[s.m]}</title><g>${mir(s.d)}</g><g class="shade">${mir(s.d)}</g><g class="dl">${mir(s.l || "")}</g></g>`;
   }).join("");
   return `<svg viewBox="0 0 200 420" class="body" role="img" aria-label="Cuerpo ${side === "front" ? "de frente" : "de espaldas"}"><defs><radialGradient id="sh" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>${side === "front" ? SILF : SILB}${g}</svg>`;
@@ -763,8 +916,8 @@ function render() {
   renderStats();
   if (!state.profile) { $("#nav").classList.add("hidden"); return renderOnboarding(); }
   if (sess) return renderSession();
-  ({ home: renderHome, body: renderBody, train: renderTrain, league: renderLeague, me: renderMe })[view]();
-  drawNav(); window.scrollTo(0, 0);
+  ({ home: renderHome, body: renderBody, train: renderTrain, league: renderLeague, me: renderMe, food: renderFood })[view]();
+  drawNav(); window.scrollTo(0, 0); app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter");
 }
 
 /* ===================== Perfil / onboarding ===================== */
@@ -779,6 +932,7 @@ function profileForm(p, submitLabel) {
       <div><label for="fH">Altura (cm)</label><input class="field" id="fH" type="number" inputmode="numeric" min="120" max="230" required value="${p.height}"></div></div>
     <div class="row"><div><label for="fGoal">Mi objetivo</label><select class="field" id="fGoal">${opts(GOALS, p.goal)}</select></div>
       <div><label for="fExp">Mi experiencia</label><select class="field" id="fExp">${opts(EXPS, p.exp || "b")}</select></div></div>
+    <label for="fEq">Dónde entrenas</label><select class="field" id="fEq">${opts(EQS, p.eq || "home")}</select>
     <div class="row"><div><label for="fWa">Cintura (cm, opcional)</label><input class="field" id="fWa" type="number" inputmode="decimal" min="40" max="200" value="${p.waist || ""}" placeholder="a la altura del ombligo"></div>
       <div><label for="fNk">Cuello (cm, opcional)</label><input class="field" id="fNk" type="number" inputmode="decimal" min="20" max="70" value="${p.neck || ""}"></div>
       <div><label for="fHp">Cadera (cm, opcional)</label><input class="field" id="fHp" type="number" inputmode="decimal" min="50" max="200" value="${p.hip || ""}"></div></div>
@@ -788,7 +942,7 @@ function profileForm(p, submitLabel) {
     <button class="btn primary full" style="margin-top:14px">${submitLabel}</button></form>`;
 }
 function readProfile() {
-  const p = { nick: $("#fNick").value.trim().replace(/\s+/g, " "), sex: $("#fSex").value, age: Number($("#fAge").value), weight: Number($("#fW").value), height: Number($("#fH").value), goal: $("#fGoal").value, exp: $("#fExp").value, days: Number($("#fDays").value), waist: Number($("#fWa").value) || 0, neck: Number($("#fNk").value) || 0, hip: Number($("#fHp").value) || 0 };
+  const p = { nick: $("#fNick").value.trim().replace(/\s+/g, " "), sex: $("#fSex").value, age: Number($("#fAge").value), weight: Number($("#fW").value), height: Number($("#fH").value), goal: $("#fGoal").value, exp: $("#fExp").value, eq: $("#fEq").value, days: Number($("#fDays").value), waist: Number($("#fWa").value) || 0, neck: Number($("#fNk").value) || 0, hip: Number($("#fHp").value) || 0 };
   if (p.nick.length < 3 || /[<>]/.test(p.nick)) { $("#fErr").textContent = "El apodo debe tener entre 3 y 18 caracteres, sin < ni >."; return null; }
   if (!(p.age >= 14 && p.age <= 90) || !(p.weight >= 30 && p.weight <= 250) || !(p.height >= 120 && p.height <= 230)) { $("#fErr").textContent = "Revisa edad (14-90), peso (30-250 kg) y altura (120-230 cm)."; return null; }
   if ((p.waist && (p.waist < 40 || p.waist > 200)) || (p.neck && (p.neck < 20 || p.neck > 70)) || (p.hip && (p.hip < 50 || p.hip > 200))) { $("#fErr").textContent = "Revisa las medidas: cintura 40-200, cuello 20-70, cadera 50-200 cm."; return null; }
@@ -815,39 +969,41 @@ const woSummary = w => w.det ? w.det.map(d => EXD[d.id]?.n).filter(Boolean).slic
 function renderHome() {
   claimRewards(); save();
   const p = state.profile, lvl = levelOf(state.xp), from = levelStart(lvl), to = levelStart(lvl + 1);
-  const ww = weekWorkouts(), kcalW = ww.reduce((n, w) => n + w.kcal, 0), pct = Math.min(100, kcalW / kcalGoal() * 100), totalK = state.stats.kcal, vals = {};
+  const ww = weekWorkouts(), kcalW = ww.reduce((n, w) => n + w.kcal, 0), pct = Math.min(100, kcalW / kcalGoal() * 100), vals = {};
   BODY_MUSCLES.forEach(m => vals[m] = muscleRank(m));
   const rec2 = Object.entries(GROUPS).map(([n, ms]) => ({ n, l: ms.reduce((x, m) => x + load(m), 0) / ms.length })).sort((a, b) => a.l - b.l);
-  const done = state.claimed?.ids || [], rec = ROUTINES.find(r => r.goal === p.goal) || ROUTINES[0];
+  const tr = routineFor(rec2[0].n), done = state.claimed?.ids || [];
+  const gen = Math.round(BODY_MUSCLES.reduce((x, m) => x + muscleRank(m) + 1, 0) / BODY_MUSCLES.length) - 1;
   app.innerHTML = `
-    <div class="hero"><div class="avatar">${esc(state.avatar)}</div><div style="flex:1;min-width:0"><h1 style="font-size:1.5rem">Hola, ${esc(p.nick)}</h1>
-      <p class="muted">Nivel ${lvl} · ${titleOf(lvl)} · ${GOALS[p.goal]}</p><div class="track" style="margin-top:6px"><i style="width:${(state.xp - from) / (to - from) * 100}%"></i></div>
+    <div class="hero"><div class="avatar">${esc(state.avatar)}</div><div style="flex:1;min-width:0"><h1 style="font-size:1.7rem">Hola, ${esc(p.nick)}</h1>
+      <p class="muted note" style="margin:0">Nivel ${lvl} · ${titleOf(lvl)}</p><div class="track" style="margin-top:6px"><i style="width:${(state.xp - from) / (to - from) * 100}%"></i></div>
       <small class="muted">${to - state.xp} XP para el nivel ${lvl + 1}</small></div></div>
-    <button class="bigcta" id="goTrain"><span>🏋️</span><div>Nuevo entrenamiento<small>${ww.length >= p.days ? "¡Objetivo semanal hecho! Un extra nunca viene mal" : `${ww.length}/${p.days} entrenos esta semana`}</small></div></button>
-    <button class="routine" id="recBtn"><span>${rec.ico}</span><div><b>Recomendada para ti <span class="tag">${GOALS[p.goal]}</span></b><small>${esc(rec.n)}</small></div></button>
-    <div class="card"><h3>🔋 Recuperación muscular</h3>
-      ${rec2.map(g => `<div class="balance"><span>${g.n}</span><div class="track"><i style="width:${Math.min(100, g.l / 12 * 100)}%"></i></div><span>${g.l < 3 ? "✅" : g.l < 8 ? "🟡" : "🔴"}</span></div>`).join("")}
-      <p class="muted note">✅ descansado · 🟡 en uso · 🔴 recuperando. Hoy te toca <b>${rec2[0].n}</b>.</p><button class="btn primary full" id="todayBtn" style="margin-top:8px">⚡ Entrenar ${rec2[0].n}</button></div>
-    <div class="card"><div class="gauge"><div class="ring" style="--p:${pct}"><b>${kcalW}</b><small>de ${kcalGoal()} kcal</small></div>
-      <div><h3>Esta semana</h3><p class="muted note">Has quemado unas <b>${kcalW} kcal</b> en ${ww.length} ${ww.length === 1 ? "entreno" : "entrenos"}.</p>
-      <p class="note">En total: <b>${num(totalK, 0)} kcal</b> ≈ 🍕 ${num(totalK / 285, 1)} porciones de pizza · ≈ ${fatText(totalK)} de grasa equivalente.</p></div></div></div>
-    <h2>🎯 Misiones de hoy</h2>
-    ${MISSIONS.map(m => { const v = Math.min(m.v(), m.t); return `<div class="card goal"><span class="ico">${m.ico}</span><div><b>${m.text}</b><div class="track" style="margin-top:6px"><i style="width:${v / m.t * 100}%"></i></div><small class="muted">${num(v, 0)}/${m.t}</small></div><span>${done.includes(m.id) ? "✅" : "⚡ " + m.xp}</span></div>`; }).join("")}
-    <div class="card" id="waterCard"></div>
-    <h2>🧬 Tus rangos por músculo</h2><p class="muted note">Cada músculo toma el color de tu mejor ejercicio. Toca para ver el detalle.</p>
-    <div class="card" id="miniBody" style="cursor:pointer"><div class="bodies">${bodyMap("front", vals, "rank")}${bodyMap("back", vals, "rank")}</div></div>
+    <button class="bigcta" id="todayBtn"><span>${tr.ico}</span><div>Hoy: ${esc(tr.n)}<small>${rec2[0].n} está descansado · ${ww.length}/${p.days} entrenos esta semana</small></div></button>
+    <div class="tiles">
+      <button class="tile" id="tWeek"><div class="ring sm" style="--p:${pct}"><b>${kcalW}</b></div><span class="tl">Esta semana</span><small>de ${kcalGoal()} kcal</small></button>
+      <div class="tile" id="waterCard"></div>
+      <div class="tile" id="foodCard"></div>
+      <button class="tile" id="tRank">${badge(gen, 64)}<span class="tl">Rango general</span><b class="big" style="font-size:1.6rem">${rankName(gen)}</b></button>
+    </div>
+    <h2>🎯 Misiones</h2>
+    <div class="hs">${MISSIONS.map(m => { const v = Math.min(m.v(), m.t); return `<div class="mcard"><span class="ico">${m.ico}</span><b>${m.text}</b><div class="track"><i style="width:${v / m.t * 100}%"></i></div><small>${num(v, 0)}/${m.t} · ${done.includes(m.id) ? "✅ hecha" : "⚡ " + m.xp + " XP"}</small></div>`; }).join("")}</div>
+    <h2>🔋 Recuperación</h2>
+    <div class="hs">${rec2.map(g => `<button class="rcard" data-g="${g.n}"><b>${g.n}</b><div class="track"><i style="width:${Math.min(100, g.l / 12 * 100)}%"></i></div><small>${g.l < 3 ? "✅ Descansado" : g.l < 8 ? "🟡 En uso" : "🔴 Recuperando"}</small><span class="go">Entrenar ▶</span></button>`).join("")}</div>
+    <h2>🧬 Tu cuerpo</h2>
+    <div class="card" id="miniBody" style="cursor:pointer"><div class="bodies">${bodyMap("front", vals, "rank")}${bodyMap("back", vals, "rank")}</div><p class="muted note center">Toca para ver tus rangos músculo a músculo</p></div>
     <h2>🗓️ Últimos entrenos</h2>
-    ${state.workouts.slice(-4).reverse().map(w => `<div class="item"><span style="font-size:1.6rem">${w.ico || "🏋️"}</span><div><b>${esc(w.name)}</b><small>${esc(w.day)} · ${w.minutes} min · ${w.kcal} kcal</small><small>${esc(woSummary(w))}</small></div><b>+${w.xp} XP</b></div>`).join("") || '<p class="muted">Todavía no has entrenado. ¡Tu primera sesión te espera!</p>'}`;
-  $("#goTrain").onclick = () => { view = "train"; render(); };
-  $("#recBtn").onclick = () => startSession(rec.n, rec.items, rec.ico);
+    ${state.workouts.length ? `<div class="hs">${state.workouts.slice(-6).reverse().map(w => `<div class="wcard"><span>${w.ico || "🏋️"}</span><b>${esc(w.name)}</b><small>${esc(w.day)} · ${w.minutes} min · ${w.kcal} kcal</small><small>${esc(woSummary(w))}</small><b style="color:var(--accent2)">+${w.xp} XP</b></div>`).join("")}</div>` : '<p class="muted">Todavía no has entrenado. ¡Tu primera sesión te espera!</p>'}`;
+  $("#todayBtn").onclick = () => startSession(tr.n, tr.items, tr.ico);
+  $("#tWeek").onclick = () => { view = "train"; render(); };
+  $("#tRank").onclick = () => { view = "body"; render(); };
   $("#miniBody").onclick = () => { view = "body"; render(); };
-  $("#todayBtn").onclick = () => { const r = ROUTINES.find(x => x.id === GR[rec2[0].n]); startSession(r.n, r.items, r.ico); };
-  paintWater();
+  $$(".rcard").forEach(b => b.onclick = () => { const r = routineFor(b.dataset.g); startSession(r.n, r.items, r.ico); });
+  paintWater(); paintFoodCard();
 }
 
 /* ===================== Cuerpo ===================== */
 function renderBody() {
-  const rk = bodyMode === "rank", vals = {};
+  bodyMode = "rank"; const rk = true, vals = {};
   BODY_MUSCLES.forEach(m => vals[m] = rk ? muscleRank(m) : bodyMode === "week" ? load(m) : (state.total[m] || 0));
   const rr = v => rk ? (v + 1) / (TOP + 1) : ratio(v, bodyMode);
   const forgotten = BODY_MUSCLES.filter(m => load(m) < 0.5);
@@ -855,70 +1011,84 @@ function renderBody() {
   const maxB = Math.max(0.01, ...bal.map(b => b[1])), low = bal.slice().sort((a, b) => a[1] - b[1])[0];
   const mr = BODY_MUSCLES.map(muscleRank), ranked = mr.filter(x => x >= 0).length, avg = mr.reduce((s, x) => s + x + 1, 0) / BODY_MUSCLES.length, gen = Math.round(avg) - 1;
   const prs = Object.entries(state.pr).filter(([id, x]) => x.r >= 0 && EXD[id]).sort((a, b) => b[1].r - a[1].r || b[1].m - a[1].m);
-  const legend = rk ? `<div class="rgrid">${RANKS.map((r, i) => `<div>${badge(i, 34)}<small>${r[0]}</small></div>`).join("")}</div><p class="muted note center">Gris: sin rango todavía.</p>`
+  const legend = rk ? `<div class="rgrid">${RANKS.map((r, i) => `<div>${badge(i, 34)}<small>${r[0]}</small></div>`).join("")}</div><p class="muted note center">Color oscuro: sin rango todavía.</p>`
     : `<div class="legend"></div><div class="legend-l"><span>Sin trabajar</span><span>Poco</span><span>Rojo: mucho</span><span>Morado: al límite</span></div>`;
-  app.innerHTML = `<h1>🧬 Mi cuerpo</h1><p class="muted">${BODY_MUSCLES.length} músculos. En <b>Rangos</b> cada músculo toma el color de tu mejor ejercicio; los rangos son iguales para todos, sin depender de tu peso.</p>
-    <div class="chips"><button class="chip ${rk ? "on" : ""}" data-mode="rank">🎖️ Rangos</button><button class="chip ${bodyMode === "week" ? "on" : ""}" data-mode="week">📅 Carga semanal</button><button class="chip ${bodyMode === "all" ? "on" : ""}" data-mode="all">🏛️ Histórico</button></div>
+  app.innerHTML = `<h1>🧬 Mi cuerpo</h1><p class="muted">${BODY_MUSCLES.length} músculos. Cada músculo se pinta con el color de su rango, el de tu mejor ejercicio para él. Los rangos son iguales para todos y no dependen de tu peso.</p>
     <div class="card"><div class="bodies"><figure>${bodyMap("front", vals, bodyMode, true)}<figcaption>FRENTE</figcaption></figure><figure>${bodyMap("back", vals, bodyMode, true)}<figcaption>ESPALDA</figcaption></figure></div>${legend}</div>
     <div class="card"><div class="rk-hero">${badge(gen, 56)}<div><h3>Rango general: ${rankName(gen)}</h3><small>${ranked} de ${BODY_MUSCLES.length} músculos con rango</small></div></div></div>
-    <div class="card" id="mInfo"><p class="muted">👆 Toca un músculo para ver su rango y qué ejercicios lo suben.</p></div>
-    <div class="card"><h3>🏅 Mis rangos por ejercicio</h3>
-      ${prs.map(([id, x]) => { const L = ladder(id); return `<div class="rankrow">${badge(x.r, 36)}<div><b>${EXD[id].n}: ${RANKS[x.r][0]}</b><small>Mejor: ${fmtM(id, x.m)}${x.r < TOP ? " · Siguiente: " + fmtM(id, L[x.r + 1]) : " · ¡Máximo!"}</small></div></div>`; }).join("") || '<p class="muted note">Aún no tienes rangos. Entrena y anota tus reps y kilos para conseguir el primero (Hierro).</p>'}</div>
+    <p class="muted note center">👆 Toca un músculo para ver su rango y qué ejercicios lo suben.</p>
+    <h2>🏅 Mis rangos</h2>
+    ${prs.length ? `<div class="hs">${prs.map(([id, x]) => { const L = ladder(id); return `<div class="rkcard">${badge(x.r, 56)}<b>${EXD[id].n}</b><small>${RANKS[x.r][0]} · mejor ${fmtM(id, x.m)}</small><small>${x.r < TOP ? "Siguiente: " + fmtM(id, L[x.r + 1]) : "¡Máximo!"}</small></div>`; }).join("")}</div>` : '<p class="muted note">Aún no tienes rangos. Entrena y anota tus reps y kilos para conseguir el primero (Hierro).</p>'}
     <div class="card"><h3>⚖️ Equilibrio ${p_goalAes() ? "estético" : "muscular"}</h3>
       ${bal.map(([n, v]) => `<div class="balance"><span>${n}</span><div class="track"><i style="width:${v / maxB * 100}%"></i></div><span>${Math.round(v * 100)}%</span></div>`).join("")}
       <p class="muted note">${maxB > 0.02 ? `El grupo que menos trabajas es <b>${low[0]}</b>. Un físico equilibrado reparte el trabajo entre empuje, tirón, pierna y core.` : "Entrena para ver tu equilibrio entre grupos."}</p></div>
-    ${forgotten.length ? `<h2>😴 Sin trabajar esta semana (${forgotten.length})</h2><div class="chips">${forgotten.map(m => `<button class="chip" data-m="${m}">${MUSCLES[m]}</button>`).join("")}</div>` : `<h2>🎉 ¡Has trabajado todo el cuerpo esta semana!</h2>`}`;
+    <details class="card"><summary><b>${forgotten.length ? `😴 Sin trabajar esta semana (${forgotten.length})` : "🎉 Has trabajado todo el cuerpo esta semana"}</b></summary>${forgotten.length ? `<div class="chips">${forgotten.map(m => `<button class="chip" data-m="${m}">${MUSCLES[m]}</button>`).join("")}</div>` : ""}</details>`;
   $$("[data-mode]").forEach(b => b.onclick = () => { bodyMode = b.dataset.mode; renderBody(); drawNav(); });
   const pick = m => { selMuscle = m; $$(".mus").forEach(g => g.classList.toggle("sel", g.dataset.m === m)); showMuscle(m); };
   $$("svg.body .mus").forEach(g => { g.onclick = () => pick(g.dataset.m); g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(g.dataset.m); } }; });
-  $$(".chip[data-m]").forEach(b => b.onclick = () => { pick(b.dataset.m); $("#mInfo").scrollIntoView({ behavior: "smooth", block: "center" }); });
-  if (selMuscle) showMuscle(selMuscle);
+  $$(".chip[data-m]").forEach(b => b.onclick = () => pick(b.dataset.m));
 }
 const p_goalAes = () => state.profile?.goal === "aesthetic";
 function showMuscle(m) {
   const w = load(m), t = state.total[m] || 0, last = state.last[m], mr = muscleRank(m);
-  const list = EXS.filter(a => a[7][m] >= 0.5 && LADD[a[0]] && a[2] !== "cardio").sort((x, y) => y[7][m] - x[7][m]).slice(0, 4);
+  const list = EXS.filter(a => eqOK(a[0]) && a[7][m] >= 0.5 && LADD[a[0]] && a[2] !== "cardio").sort((x, y) => y[7][m] - x[7][m]).slice(0, 4);
   const lastTxt = last ? new Date(last).toLocaleDateString("es", { day: "numeric", month: "short" }) : "nunca";
   const rn = a => { const x = state.pr[a[0]]; return x && x.r >= 0 ? "🏅 " + RANKS[x.r][0] : "Sin rango"; };
-  $("#mInfo").innerHTML = `<div class="rk-hero">${badge(mr, 52)}<div><h3>${MUSCLES[m]}</h3><b>${mr >= 0 ? "Rango " + RANKS[mr][0] : "Sin rango todavía"}</b></div></div>
+  openModal(`<div class="rk-hero">${badge(mr, 56)}<div><h3>${MUSCLES[m]}</h3><b>${mr >= 0 ? "Rango " + RANKS[mr][0] : "Sin rango todavía"}</b></div></div>
     <p class="note">Esta semana: <b>${levelLabel(w, "week")}</b> · Histórico: <b>${levelLabel(t, "all")}</b> · Último entreno: <b>${lastTxt}</b></p>
     ${w > 18 ? '<p class="note" style="color:var(--gold)">⚠️ Muy cargado: dale 48 h de descanso para recuperar.</p>' : w < 0.5 ? '<p class="note">💤 Lleva tiempo sin trabajarse. ¡Toca darle caña!</p>' : ""}
     <p class="note muted">Para subir de rango, mejora estos ejercicios:</p>
-    <div class="row">${list.map(a => `<div style="flex:1 1 90px;text-align:center">${figure(a[0], true)}<small class="muted"><b>${a[1]}</b><br>${rn(a)}<br>Hierro: ${fmtM(a[0], ladder(a[0])[0])}</small></div>`).join("")}</div>
-    <button class="btn primary full" id="trainM" style="margin-top:10px">🏋️ Entrenar ${MUSCLES[m].toLowerCase()}</button>`;
-  $("#trainM").onclick = () => startSession("Entreno de " + MUSCLES[m].toLowerCase(), list.map(a => [a[0], a[5], a[6]]), "🎯");
+    <div class="hs sm">${list.map(a => `<div style="text-align:center">${figure(a[0], true)}<small class="muted"><b>${a[1]}</b><br>${rn(a)}<br>Hierro: ${fmtM(a[0], ladder(a[0])[0])}</small></div>`).join("")}</div>
+    <button class="btn primary full" id="trainM" style="margin-top:10px">🏋️ Entrenar ${MUSCLES[m].toLowerCase()}</button><button class="btn ghost full" id="mNo" style="margin-top:8px">Cerrar</button>`);
+  $("#mNo").onclick = closeModal;
+  $("#trainM").onclick = () => { closeModal(); startSession("Entreno de " + MUSCLES[m].toLowerCase(), list.map(a => [a[0], a[5], a[6]]), "🎯"); };
 }
 
 /* ===================== Entrenar: rutinas y sesión ===================== */
+function rtile(r, g) { return `<button class="rtile" data-r="${r.id}">${figure(r.items[0][0], true)}<b>${esc(r.n)}</b><small>${r.lvl}</small>${r.goal === g ? '<span class="tag" style="align-self:flex-start;margin:0">Para ti</span>' : ""}</button>`; }
 function renderTrain() {
-  const g = state.profile.goal, sorted = ROUTINES.slice().sort((a, b) => (b.goal === g) - (a.goal === g));
-  app.innerHTML = `<h1>🏋️ Nuevo entrenamiento</h1><p class="muted">Elige una rutina o crea la tuya. Verás cada ejercicio con su imagen, y te diré si las series, reps y carga son adecuadas para tu peso y nivel.</p>
-    <button class="bigcta" id="freeBtn"><span>✨</span><div>Entreno libre<small>Añade tú los ejercicios que quieras</small></div></button>
-    ${state.workouts.length ? `<button class="routine" id="repeatBtn"><span>🔁</span><div><b>Repetir el último</b><small>${esc(state.workouts[state.workouts.length - 1].name)}</small></div></button>` : ""}
-    ${state.custom.length ? `<h2>⭐ Mis rutinas</h2>${state.custom.map(r => `<div class="routine" style="cursor:default"><span>⭐</span><div style="flex:1"><b>${esc(r.n)}</b><small>${r.items.map(i => EXD[i[0]]?.n).filter(Boolean).join(" · ")}</small><div class="row" style="margin-top:8px"><button class="btn primary" data-cr="${r.id}">Empezar</button><button class="btn ghost" data-cd="${r.id}">Borrar</button></div></div></div>`).join("")}` : ""}
-    <h2>Rutinas listas</h2>
-    ${sorted.map(r => `<button class="routine" data-r="${r.id}"><span>${r.ico}</span><div><b>${esc(r.n)}${r.goal === g ? '<span class="tag">Para ti</span>' : ""}</b><small>${r.lvl}</small><small>${r.items.map(i => EXD[i[0]].n).join(" · ")}</small></div></button>`).join("")}
-    <p class="muted note" style="margin-top:14px">💡 Calienta 5 minutos antes y descansa un día entre entrenos del mismo músculo.</p>`;
+  const g = state.profile.goal, okR = ROUTINES.filter(routineOK), by = ids => okR.filter(r => ids.includes(r.id)), home = eqMode() !== "gym", last = state.workouts[state.workouts.length - 1];
+  const forYou = okR.filter(r => r.goal === g), fallback = by(home ? ["h_full", "h_core", "h_hiit"] : ["full", "home", "core"]);
+  const rows = [["⭐ Para tu objetivo", forYou.length ? forYou : fallback], ["🏠 Casa, sin material", home ? okR.filter(r => r.id.startsWith("h_") && !r.goal) : []], ["🪞 Estética", okR.filter(r => r.goal === "aesthetic")], ["💪 Fuerza por grupo", by(["push", "pull", "legs", "full", "detalle"])], ["🔥 Cardio y core", by(["hiit", "home", "core"])]];
+  app.innerHTML = `<h1>🏋️ Entrenar</h1>
+    <div class="chips" role="group" aria-label="Dónde entrenas">${Object.entries(EQS).map(([k, n]) => `<button class="chip ${eqMode() === k ? "on" : ""}" data-eq="${k}">${n}</button>`).join("")}</div>
+    <div class="qa"><button id="freeBtn"><span>✨</span>Libre</button><button id="repeatBtn" ${last ? "" : "disabled"}><span>🔁</span>Repetir</button><button id="libBtn"><span>📚</span>Biblioteca</button></div>
+    ${state.custom.length ? `<h2>⭐ Mis rutinas</h2><div class="hs">${state.custom.map(r => `<div class="rtile" style="cursor:default">${figure(r.items.find(i => EXD[i[0]])?.[0] || "flexiones", true)}<b>${esc(r.n)}</b><small>${r.items.length} ejercicios</small><div class="row" style="margin-top:4px"><button class="btn primary" data-cr="${r.id}" style="padding:8px 10px;font-size:.95rem">Empezar</button><button class="icon-btn" data-cd="${r.id}" aria-label="Borrar rutina">🗑️</button></div></div>`).join("")}</div>` : ""}
+    ${rows.filter(([, l]) => l.length).map(([t, l]) => `<h2>${t}</h2><div class="hs">${l.map(r => rtile(r, g)).join("")}</div>`).join("")}
+    <p class="muted note" style="margin-top:10px">💡 Desliza las filas de lado. Calienta 5 minutos y descansa un día entre entrenos del mismo músculo.</p>`;
+  $$("[data-eq]").forEach(b => b.onclick = () => { state.profile.eq = b.dataset.eq; save(); renderTrain(); });
   $("#freeBtn").onclick = () => { startSession("Entreno libre", [], "✨"); openPicker(); };
-  const rb = $("#repeatBtn"); if (rb) rb.onclick = () => { const w = state.workouts[state.workouts.length - 1]; startSession(w.name, (w.det || []).filter(d => EXD[d.id]).map(d => [d.id, d.sets, d.val]), w.ico || "🔁"); };
+  $("#libBtn").onclick = () => libModal();
+  const rb = $("#repeatBtn"); if (last) rb.onclick = () => startSession(last.name, (last.det || []).filter(d => EXD[d.id]).map(d => [d.id, d.sets, d.val]), last.ico || "🔁"); else rb.onclick = () => toast("Aún no tienes entrenos que repetir");
   $$("[data-cr]").forEach(b => b.onclick = () => { const r = state.custom.find(x => x.id === b.dataset.cr); if (r) startSession(r.n, r.items.filter(i => EXD[i[0]]), "⭐"); });
   $$("[data-cd]").forEach(b => b.onclick = () => confirmModal("¿Borrar rutina?", "Se eliminará de Mis rutinas.", "Borrar", () => { state.custom = state.custom.filter(x => x.id !== b.dataset.cd); save(); renderTrain(); }));
   $$("[data-r]").forEach(b => b.onclick = () => { const r = ROUTINES.find(x => x.id === b.dataset.r); startSession(r.n, r.items, r.ico); });
 }
+function libModal(q = "", cat = "todo") {
+  const cats = [["todo", "Todos"], ["fuerza", "Fuerza"], ["core", "Core"], ["cardio", "Cardio"]], nq = q.toLowerCase(), list = EXS.filter(a => eqOK(a[0]) && (cat === "todo" || a[2] === cat) && a[1].toLowerCase().includes(nq));
+  openModal(`<h2 style="margin-top:0">📚 Biblioteca</h2><input class="field" id="lq" type="search" placeholder="🔍 Buscar ejercicio" value="${esc(q)}" aria-label="Buscar ejercicio">
+    <div class="chips">${cats.map(([v, n]) => `<button class="chip ${v === cat ? "on" : ""}" data-lc="${v}">${n}</button>`).join("")}</div>
+    <div style="max-height:56vh;overflow:auto">${list.map(a => { const L = ladder(a[0]), pr = state.pr[a[0]]; return `<details class="lib"><summary>${badge(pr ? pr.r : -1, 30)}<span style="flex:1">${a[1]}</span><small class="muted">${a[2]}</small></summary>${figure(a[0])}<p class="note">🎯 ${esc(TIPS[a[0]] || "")}</p><div class="mchips">${Object.keys(a[7]).filter(m => a[7][m] >= .5 && m !== "heart").map(m => `<span>${MUSCLES[m]}</span>`).join("")}</div>${L ? `<p class="note"><b>Marcas por rango</b>${LADD[a[0]][0] === "kg" ? " (1RM estimado = kg × (1 + reps/30))" : ""}</p><div class="lad">${L.map((v, i) => `<span>${badge(i, 20)}${RANKS[i][0]}<b>${fmtM(a[0], v)}</b></span>`).join("")}</div>` : ""}</details>`; }).join("") || '<p class="muted">Nada coincide.</p>'}</div>
+    <button class="btn ghost full" id="mNo" style="margin-top:10px">Cerrar</button>`);
+  $("#mNo").onclick = closeModal;
+  $("#lq").oninput = e => { libModal(e.target.value, cat); const i = $("#lq"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
+  $$("[data-lc]").forEach(b => b.onclick = () => libModal(q, b.dataset.lc));
+}
 function startSession(name, items, ico) {
-  sess = { name, ico, start: Date.now(), intensity: 1, rest: null, items: items.map(([id, s, v]) => ({ id, val: v, kg: 0, marks: Array(s).fill(false) })) };
+  sess = { name, ico, cur: 0, start: Date.now(), intensity: 1, rest: null, items: items.map(([id, s, v]) => ({ id, val: v, kg: 0, marks: Array(s).fill(false) })) };
   render();
 }
 function renderSession() {
   document.body.classList.add("in-session"); $("#nav").classList.add("hidden");
-  app.innerHTML = `<div style="display:flex;align-items:center;gap:10px"><button class="icon-btn" id="exitBtn" aria-label="Salir">✕</button><div style="flex:1;min-width:0"><h2 style="margin:0">${esc(sess.ico)} ${esc(sess.name)}</h2></div><span class="stat" id="clock">⏱️ 0:00</span></div>
+  app.innerHTML = `<div style="display:flex;align-items:center;gap:10px"><button class="icon-btn" id="exitBtn" aria-label="Salir">✕</button><div style="flex:1;min-width:0"><h2 style="margin:0;font-size:1.15rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sess.ico)} ${esc(sess.name)}</h2></div><span class="stat" id="clock">⏱️ 0:00</span></div>
     <details class="card"><summary><b>🔥 Calentamiento de 5 minutos</b></summary><ul class="fb-list"><li>1 min: trote suave, comba o saltos de tijera.</li><li>Círculos de brazos, hombros y cadera (10 cada uno).</li><li>10 sentadillas y 10 flexiones lentas, sin peso.</li><li>Primer ejercicio: una serie de aproximación con ~50 % de la carga.</li></ul></details>
     <div id="items"></div>
-    <button class="btn ghost full" id="addEx" style="margin-top:12px">➕ Añadir ejercicio</button>
-    <button class="btn ghost full" id="saveR" style="margin-top:8px">⭐ Guardar como mi rutina</button>
-    <label for="inten">Intensidad del entreno</label>
-    <select class="field" id="inten">${[[.85, "Suave"], [1, "Normal"], [1.15, "Intenso"]].map(([v, n]) => `<option value="${v}" ${sess.intensity === v ? "selected" : ""}>${n}</option>`).join("")}</select>
     <div class="card" id="live"></div>
+    <details class="card"><summary><b>⚙️ Opciones del entreno</b></summary>
+      <button class="btn ghost full" id="addEx" style="margin-top:12px">➕ Añadir ejercicio</button>
+      <button class="btn ghost full" id="saveR" style="margin-top:8px">⭐ Guardar como mi rutina</button>
+      <label for="inten">Intensidad del entreno</label>
+      <select class="field" id="inten">${[[.85, "Suave"], [1, "Normal"], [1.15, "Intenso"]].map(([v, n]) => `<option value="${v}" ${sess.intensity === v ? "selected" : ""}>${n}</option>`).join("")}</select></details>
     <button class="btn primary full" id="finishBtn" style="margin-top:12px">🏁 Terminar entreno</button>`;
   $("#exitBtn").onclick = () => confirmModal("¿Salir del entreno?", "Perderás lo que llevas marcado.", "Salir", endSession);
   $("#addEx").onclick = () => openPicker();
@@ -939,19 +1109,26 @@ function endSession() { if (sess) { clearInterval(sess.clock); clearInterval(ses
 function stepVal(ex, v, dir) { if (ex.t === "r") return Math.max(1, v + dir); const st = v < 1 ? 0.25 : v < 3 ? 0.5 : 1; return Math.max(0.25, Math.round((v + dir * st) * 100) / 100); }
 function paintItems() {
   const box = $("#items"); if (!box) return;
-  box.innerHTML = sess.items.map((it, i) => {
-    const ex = EXD[it.id], f = fmtVal(ex), a = assess(it, ex), c = exCalc(it, sess.intensity, !it.marks.some(Boolean)), hasKg = !!BWR[ex.id];
-    return `<div class="card"><div class="exhead">${figure(it.id)}<div><div style="display:flex;gap:6px;align-items:flex-start"><h3 style="flex:1">${esc(ex.n)}</h3><button class="icon-btn" data-del="${i}" aria-label="Quitar ejercicio">🗑️</button></div>
-      <span class="st ${a.st}">${ST_TXT[a.st]}</span>
-      <div class="mchips">${Object.keys(ex.m).filter(m => ex.m[m] >= 0.5 && m !== "heart").map(m => `<span>${MUSCLES[m]}</span>`).join("")}</div></div></div>
+  if (sess.cur == null || sess.cur >= sess.items.length) sess.cur = Math.max(0, sess.items.length - 1);
+  const n = sess.items.length, i = sess.cur, it = sess.items[i];
+  const pills = `<div class="hs pills" role="tablist">${sess.items.map((x, k) => `<button class="pill ${k === i ? "on" : ""} ${x.marks.every(Boolean) ? "done" : ""}" data-go="${k}" role="tab" aria-selected="${k === i}" aria-label="Ejercicio ${k + 1}: ${esc(EXD[x.id].n)}">${x.marks.every(Boolean) ? "✔" : k + 1}</button>`).join("")}</div>`;
+  if (!it) box.innerHTML = '<div class="card center muted">Añade tu primer ejercicio en ⚙️ Opciones 👇</div>';
+  else {
+    const ex = EXD[it.id], f = fmtVal(ex), a = assess(it, ex), c = exCalc(it, sess.intensity, !it.marks.some(Boolean)), hasKg = !!BWR[ex.id], allDone = it.marks.every(Boolean);
+    box.innerHTML = pills + `<div class="card xcard"><div class="exhero">${figure(it.id)}</div>
+      <div style="display:flex;gap:6px;align-items:flex-start;margin-top:10px"><div style="flex:1"><small class="muted">Ejercicio ${i + 1} de ${n}</small><h2 style="margin:0;font-size:1.8rem;display:block">${esc(ex.n)}</h2><span class="st ${a.st}">${ST_TXT[a.st]}</span></div><button class="icon-btn" data-del="${i}" aria-label="Quitar ejercicio">🗑️</button></div>
+      <div class="mchips">${Object.keys(ex.m).filter(m => ex.m[m] >= 0.5 && m !== "heart").map(m => `<span>${MUSCLES[m]}</span>`).join("")}</div>
       <div class="steppers"><div class="stp"><small>SERIES</small><div><button data-sl="${i}" aria-label="Menos series">−</button><b>${it.marks.length}</b><button data-sm="${i}" aria-label="Más series">＋</button></div></div>
         <div class="stp"><small>${ex.t === "r" ? "REPS" : "TIEMPO"}</small><div><button data-vl="${i}" aria-label="Menos">−</button><b>${ex.t === "r" ? it.val : f(it.val)}</b><button data-vm="${i}" aria-label="Más">＋</button></div></div>
         ${hasKg ? `<div class="stp"><small>KG${DBL.has(ex.id) ? " / MANC." : ""}</small><div><input type="number" inputmode="decimal" min="0" max="500" step="0.5" data-kg="${i}" value="${it.kg || ""}" placeholder="${expectedKg(ex.id)}" aria-label="Kilos usados"></div></div>` : `<div class="stp"><small>CARGA</small><div><b style="font-size:.8rem">Tu peso</b></div></div>`}</div>
       <div class="sets">${it.marks.map((m, k) => `<button class="setbtn ${m ? "on" : ""}" data-i="${i}" data-k="${k}" aria-pressed="${m}">${m ? "✔" : k + 1}</button>`).join("")}</div>
       ${rankLine(it)}<p class="note"><b>🔥 ${Math.round(c.kcal)} kcal</b> <span class="muted">${it.marks.some(Boolean) ? "quemadas" : "si lo completas"} · ${it.marks.length} × ${f(it.val)}</span></p>
-      <ul class="fb-list">${a.tips.map(t => `<li class="${t.st}">${esc(t.t)}</li>`).join("")}</ul>
-      <details class="tech"><summary>🎯 Cómo hacerlo bien</summary><p>${esc(TIPS[ex.id] || "")}</p></details></div>`;
-  }).join("") || '<div class="card center muted">Añade tu primer ejercicio 👇</div>';
+      <details class="tech"><summary>💬 Valoración y técnica</summary><ul class="fb-list">${a.tips.map(t => `<li class="${t.st}">${esc(t.t)}</li>`).join("")}</ul><p class="note">🎯 ${esc(TIPS[ex.id] || "")}</p></details>
+      <div class="row pager"><button class="btn ghost" data-prev ${i === 0 ? "disabled" : ""}>← Anterior</button><button class="btn ${allDone ? "primary" : "ghost"}" data-next ${i >= n - 1 ? "disabled" : ""}>Siguiente →</button></div></div>`;
+  }
+  const go = k => { sess.cur = k; paintItems(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  $$("[data-go]", box).forEach(b => b.onclick = () => go(Number(b.dataset.go)));
+  const pv = $("[data-prev]", box), nx = $("[data-next]", box); if (pv) pv.onclick = () => go(i - 1); if (nx) nx.onclick = () => go(i + 1);
   $$(".setbtn", box).forEach(b => b.onclick = () => {
     const it = sess.items[b.dataset.i], k = Number(b.dataset.k); it.marks[k] = !it.marks[k];
     if (it.marks[k]) { sound("tick"); if (it.marks.some(m => !m) || sess.items.some(x => x !== it && x.marks.some(m => !m))) startRest(EXD[it.id].t === "r" ? (state.restSec || 60) : 30); }
@@ -979,7 +1156,7 @@ function startRest(sec) {
 }
 function openPicker(cat = "todo", q = "") {
   const cats = [["todo", "Todos"], ["fuerza", "Fuerza"], ["core", "Core"], ["cardio", "Cardio"]], nq = q.toLowerCase();
-  const list = EXS.filter(a => (cat === "todo" || a[2] === cat) && a[1].toLowerCase().includes(nq));
+  const list = EXS.filter(a => eqOK(a[0]) && (cat === "todo" || a[2] === cat) && a[1].toLowerCase().includes(nq));
   openModal(`<h2 style="margin-top:0">➕ Añadir ejercicio</h2><input class="field" id="pq" type="search" placeholder="🔍 Buscar" value="${esc(q)}" aria-label="Buscar ejercicio">
     <div class="chips">${cats.map(([v, n]) => `<button class="chip ${v === cat ? "on" : ""}" data-c="${v}">${n}</button>`).join("")}</div>
     <div style="max-height:46vh;overflow:auto">${list.map(a => `<button class="routine" data-add="${a[0]}" style="padding:8px">${figure(a[0], true)}<div><b>${a[1]}</b><small>${Object.keys(a[7]).filter(m => a[7][m] >= 0.8 && m !== "heart").map(m => MUSCLES[m]).join(", ") || "Cardio"} · ${a[5]} × ${fmtVal(EXD[a[0]])(a[6])}</small></div></button>`).join("") || '<p class="muted">Nada coincide.</p>'}</div>
@@ -987,13 +1164,13 @@ function openPicker(cat = "todo", q = "") {
   $("#mNo").onclick = closeModal;
   $("#pq").oninput = e => { openPicker(cat, e.target.value); const i = $("#pq"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
   $$("[data-c]").forEach(b => b.onclick = () => openPicker(b.dataset.c, q));
-  $$("[data-add]").forEach(b => b.onclick = () => { const ex = EXD[b.dataset.add]; sess.items.push({ id: ex.id, val: ex.v, kg: 0, marks: Array(ex.s).fill(false) }); toast("Añadido: " + ex.n); paintItems(); });
+  $$("[data-add]").forEach(b => b.onclick = () => { const ex = EXD[b.dataset.add]; sess.items.push({ id: ex.id, val: ex.v, kg: 0, marks: Array(ex.s).fill(false) }); sess.cur = sess.items.length - 1; toast("Añadido: " + ex.n); paintItems(); });
 }
 function finishSession() {
   const c = calcWorkout(sess.items, sess.intensity);
   if (!c.done) return toast("Marca al menos una serie para terminar");
   let bonus = 0;
-  c.det.forEach(d => { if (d.r < -1 || !(d.mt > 0)) return; const old = state.pr[d.id], oldR = old ? old.r : -1; if (!old || d.mt > old.m) state.pr[d.id] = { m: d.mt, r: Math.max(d.r, oldR) }; if (d.r > oldR && d.r >= 0) { d.up = true; bonus += 30 * (d.r + 1); } });
+  c.det.forEach(d => { if (d.r < -1 || !(d.mt > 0)) return; const old = state.pr[d.id], oldR = old ? old.r : -1; if (!old || d.mt > old.m) state.pr[d.id] = { m: d.mt, r: Math.max(d.r, oldR) }; if (d.r > oldR && d.r >= 0) { d.up = true; bonus += 10 * (d.r + 1); } });
   const now = Date.now(), rec = { id: uid(), ts: now, day: dayStr(), name: sess.name, ico: sess.ico, minutes: c.minutes, kcal: c.kcal, xp: c.xp + bonus, bonus, units: c.units, det: c.det, weight: state.profile.weight, verdict: verdict(c) };
   for (const m in c.units) { state.muscle[m] = { v: load(m) + c.units[m], t: now }; state.total[m] = (state.total[m] || 0) + c.units[m]; state.last[m] = now; }
   state.workouts = [...state.workouts, rec].slice(-200);
@@ -1007,25 +1184,151 @@ function finishSession() {
 function detList(det) {
   return det.map(d => { const ex = EXD[d.id]; if (!ex) return ""; return `<div class="item">${figure(d.id, true)}<div><b>${esc(ex.n)}</b><small>${d.n}${d.n !== d.sets ? "/" + d.sets : ""} series × ${fmtVal(ex)(d.val)}${d.kg ? " · " + num(d.kg) + " kg" : ""}</small><small>🔥 ${d.kcal} kcal</small><span class="st ${d.st}">${ST_TXT[d.st]}</span>${d.r >= 0 ? `<small>${badge(d.r, 20)}Rango ${RANKS[d.r][0]}${d.up ? " · ¡NUEVO!" : ""}</small>` : ""}</div></div>`; }).join("");
 }
+function workoutRanks(rec) {
+  const v = {}; BODY_MUSCLES.forEach(m => { let b = -1; rec.det.forEach(d => { const ex = EXD[d.id]; if (ex && d.r >= 0 && ex.m[m] >= 0.5 && d.r > b) b = d.r; }); v[m] = b; }); return v;
+}
 function rankUps(rec) {
   const ups = rec.det.filter(d => d.up); if (!ups.length) return "";
   return `<div class="card upcard"><h3>🎖️ ¡Nuevo rango!</h3>${ups.map(d => `<div class="rankrow">${badge(d.r, 44)}<div><b>${EXD[d.id].n}: ${RANKS[d.r][0]}</b><small>Con ${fmtM(d.id, d.mt)}</small></div></div>`).join("")}<p class="note">Bonus: <b>+${rec.bonus} XP</b></p></div>`;
 }
 function renderResult(rec, newLevel) {
-  const vals = rec.units;
+  const vals = rec.units, vr = workoutRanks(rec);
   app.innerHTML = `<div class="center"><div style="font-size:3.6rem">🏆</div><h1>¡Entreno completado!</h1><p class="muted">${esc(rec.name)}</p>
     <div class="score-big">${rec.kcal}<small style="font-size:1.4rem"> kcal</small></div><p class="muted">≈ ${fatText(rec.kcal)} de grasa equivalente · 🍕 ${num(rec.kcal / 285, 1)} porciones</p>
     <div class="rewards"><div>${rec.minutes}<small>Minutos</small></div><div>+${rec.xp}<small>XP</small></div><div>🔥 ${curStreak()}<small>Racha</small></div></div>
     ${newLevel ? `<p><b>🎉 ¡Subes al nivel ${newLevel}!</b></p>` : ""}</div>
     <div class="card"><h3>Valoración de tu sesión</h3><ul class="fb-list">${rec.verdict.map(([s, t]) => `<li class="${s}">${esc(t)}</li>`).join("")}</ul></div>
     ${rankUps(rec)}<h2>Ejercicios que has hecho</h2>${detList(rec.det)}
-    <div class="card"><h3>Músculos trabajados hoy</h3><div class="bodies">${bodyMap("front", vals, "s")}${bodyMap("back", vals, "s")}</div>
+    <div class="card"><h3>Músculos trabajados hoy</h3><div class="bodies">${bodyMap("front", vr, "rank")}${bodyMap("back", vr, "rank")}</div><p class="muted note center">Cada músculo se pinta con el rango del ejercicio que has hecho hoy.</p>
     <div class="mchips">${Object.keys(vals).filter(m => vals[m] >= 1 && m !== "heart").sort((a, b) => vals[b] - vals[a]).map(m => `<span>${MUSCLES[m]}</span>`).join("")}</div></div>
     <p class="muted note">Estimación basada en tu peso, la duración, la carga y el tipo de ejercicio; incluye el gasto basal de esos minutos. No puedo ver tu técnica: revisa las pistas de cada ejercicio.</p>
     <div class="row"><button class="btn ghost" id="shareBtn">📤 Compartir</button><button class="btn primary" id="doneBtn">Continuar</button></div>`;
   $("#doneBtn").onclick = () => { view = "home"; render(); };
   $("#shareBtn").onclick = () => shareText(`🔥 Acabo de quemar ${rec.kcal} kcal con «${rec.name}» en FITQUEST · racha de ${curStreak()} días 💪`);
   sound("win"); confetti(); window.scrollTo(0, 0);
+}
+
+/* ===================== Comida: escáner de códigos de barras ===================== */
+const MEALS = ["Desayuno", "Comida", "Merienda", "Cena", "Snack"], OFF = "https://world.openfoodfacts.org";
+let scan = null, lookSeq = 0;
+const mealNow = () => { const h = new Date().getHours(); return h < 11 ? "Desayuno" : h < 16 ? "Comida" : h < 19 ? "Merienda" : h < 23 ? "Cena" : "Snack"; };
+function foodDay(d) {
+  const items = state.food.filter(f => f.day === d), sum = k => items.reduce((n, f) => n + (f[k] || 0), 0);
+  return { items, kcal: Math.round(sum("kcal")), p: Math.round(sum("p")), c: Math.round(sum("c")), f: Math.round(sum("f")) };
+}
+// Presupuesto: objetivo + mitad de lo quemado en el entreno (el resto ya está en tu gasto diario). El "margen" llega hasta el mantenimiento más un 3 % de error de cálculo.
+function budget() {
+  const p = state.profile, nu = nutrition(p), burn = todayWorkouts().reduce((n, w) => n + w.kcal, 0), bonus = Math.round(burn * 0.5), day = foodDay(dayStr());
+  const goal = nu.kcal + bonus, limit = Math.max(nu.tdee, nu.kcal) + bonus + Math.round(nu.tdee * 0.03), over = day.kcal - limit; let zone, msg;
+  if (day.kcal <= goal) { zone = "ok"; msg = `Vas dentro de tu objetivo. Te quedan ${goal - day.kcal} kcal.`; }
+  else if (day.kcal <= limit) { zone = "margin"; msg = `Te has pasado ${day.kcal - goal} kcal, pero sigues dentro de tu margen (hasta ${limit} kcal): no engordas, solo avanzas algo más despacio.`; }
+  else if (over <= 300) { zone = "warn"; msg = `Superas tu margen en ${over} kcal (como mucho ≈ ${Math.round(over / 7.7)} g de grasa si fuera todos los días). Un día suelto no cuenta: compénsalo en los siguientes.`; }
+  else { zone = "high"; msg = `Te has pasado bastante (${over} kcal sobre tu margen). Un día no arruina nada: vuelve a tu plan mañana y camina o entrena algo más.`; }
+  return { nu, burn, bonus, day, goal, limit, zone, msg };
+}
+function paintFoodCard() {
+  const el = $("#foodCard"); if (!el) return; const b = budget(), left = b.goal - b.day.kcal;
+  el.innerHTML = `<span class="tl">🍽️ Comida</span><b class="big" style="${left < 0 ? "color:var(--red)" : ""}">${Math.abs(left)}</b><small>kcal ${left >= 0 ? "restantes" : "pasadas"}</small><div class="track"><i style="width:${Math.min(100, b.day.kcal / b.goal * 100)}%"></i></div><button class="btn" id="foodGo">Registrar</button>`;
+  $("#foodGo").onclick = () => { view = "food"; render(); };
+}
+function renderFood() {
+  const b = budget(), nu = b.nu, left = b.goal - b.day.kcal, today = dayNum(dayStr());
+  const col = b.zone === "ok" ? "var(--accent2)" : b.zone === "margin" ? "var(--gold)" : "var(--red)", cls = { ok: "ok", margin: "low", warn: "warn", high: "high" }[b.zone];
+  let wk = 0, wd = 0; for (let i = 0; i < 7; i++) { const n = weekStart() + i; if (n > today) break; const d = foodDay(dayFrom(n)); if (!d.items.length) continue; const burn = state.workouts.filter(w => w.day === dayFrom(n)).reduce((x, w) => x + w.kcal, 0); wk += d.kcal - nu.tdee - Math.round(burn * .5); wd++; }
+  const bar = (n, v, t) => `<div class="balance"><span>${n}</span><div class="track"><i style="width:${Math.min(100, v / t * 100)}%"></i></div><span style="white-space:nowrap">${v}/${t} g</span></div>`;
+  app.innerHTML = `<button class="chip" id="backF">← Inicio</button><h1 style="margin-top:12px">🍽️ Comida</h1>
+    <div class="card"><div class="gauge"><div class="ring" style="--p:${Math.min(100, b.day.kcal / b.goal * 100)};--c:${col}"><b>${Math.abs(left)}</b><small>${left >= 0 ? "kcal restantes" : "kcal pasadas"}</small></div>
+      <div><p class="note"><b>Objetivo</b> ${nu.kcal} kcal${b.bonus ? ` + ${b.bonus} por entreno` : ""}</p><p class="note"><b>Comido</b> ${b.day.kcal} kcal</p><p class="note"><b>Margen seguro</b> hasta ${b.limit} kcal</p></div></div>
+      <ul class="fb-list"><li class="${cls}">${esc(b.msg)}</li></ul></div>
+    <div class="row"><button class="btn primary" id="scanBtn">📷 Escanear código</button><button class="btn ghost" id="searchBtn">🔍 Buscar alimento</button><button class="btn ghost" id="manBtn">✍️ Añadir a mano</button></div>
+    <div class="card"><h3>Macros de hoy</h3>${bar("Proteína", b.day.p, nu.prot)}${bar("Hidratos", b.day.c, nu.carb)}${bar("Grasas", b.day.f, nu.fat)}</div>
+    ${MEALS.map(m => { const it = b.day.items.filter(f => f.meal === m); return it.length ? `<h2>${m}</h2>${it.map(f => `<div class="item"><div><b>${esc(f.name)}</b><small>${num(f.g, 0)} g · P ${num(f.p, 0)} · H ${num(f.c, 0)} · G ${num(f.f, 0)}</small></div><b>${Math.round(f.kcal)} kcal</b><button class="icon-btn" data-fd="${f.id}" aria-label="Quitar ${esc(f.name)}">🗑️</button></div>`).join("")}` : ""; }).join("") || '<p class="muted center" style="margin-top:18px">Aún no has registrado nada hoy. Escanea el código de barras de lo que comas.</p>'}
+    <div class="card"><h3>📅 Balance de la semana</h3><p class="note">${wd ? `En ${wd} ${wd === 1 ? "día registrado" : "días registrados"} vas <b>${wk >= 0 ? "+" : ""}${wk} kcal</b> respecto a tu mantenimiento (≈ ${num(Math.abs(wk) / 7.7, 0)} g de grasa ${wk > 0 ? "de más" : "de menos"}).` : "Registra comidas para ver tu balance."}</p></div>
+    <div class="card"><h3>🛟 ¿Y el margen?</h3><p class="note">Ganar grasa exige un exceso sostenido: unas 7.700 kcal de más por kilo. Por eso tu margen llega hasta tu mantenimiento (lo que gastas al día) más un 3 % por el error de estas estimaciones y la mitad de lo quemado entrenando. Pasarte un poco un día no te hace engordar; lo que cuenta es la media de la semana.</p>
+    <p class="muted note">Los datos nutricionales vienen de Open Food Facts (base colaborativa, pueden tener errores). El código que escanees se envía a esa web para buscarlo; la cámara se procesa en tu móvil.</p></div>`;
+  $("#backF").onclick = () => { view = "home"; render(); };
+  $("#scanBtn").onclick = startScan; $("#searchBtn").onclick = searchModal; $("#manBtn").onclick = () => foodModal({});
+  $$("[data-fd]").forEach(x => x.onclick = () => { state.food = state.food.filter(f => f.id !== x.dataset.fd); save(); renderFood(); });
+}
+function foodModal(pr) {
+  const g0 = pr.serving || 100;
+  openModal(`<h2 style="margin-top:0">🥫 ${pr.name ? esc(pr.name) : "Añadir alimento"}</h2>${pr.brand ? `<p class="muted note">${esc(pr.brand)}</p>` : ""}
+    <label for="fnName">Nombre</label><input class="field" id="fnName" maxlength="60" value="${esc(pr.name || "")}">
+    <div class="row"><div><label for="fnK">kcal por 100 g/ml</label><input class="field" id="fnK" type="number" inputmode="decimal" min="0" max="950" step="0.1" value="${pr.kcal100 ?? ""}"></div>
+      <div><label for="fnG">Cantidad (g o ml)</label><input class="field" id="fnG" type="number" inputmode="decimal" min="1" max="5000" value="${g0}"></div></div>
+    <label for="fnM">Comida</label><select class="field" id="fnM">${MEALS.map(m => `<option ${m === mealNow() ? "selected" : ""}>${m}</option>`).join("")}</select>
+    <div class="card center" id="fnPrev" style="margin-top:12px"></div>
+    <div class="row"><button class="btn ghost" id="mNo">Cancelar</button><button class="btn primary" id="mOk">Añadir</button></div>`);
+  const calc = () => { const k = Number($("#fnK").value), g = Number($("#fnG").value); return { k, g, kcal: k >= 0 && g > 0 ? k * g / 100 : null }; };
+  const prev = () => { const c = calc(), b = budget(); $("#fnPrev").innerHTML = c.kcal == null ? '<span class="muted">Completa las calorías y la cantidad</span>' : `<b style="font-size:1.4rem">${Math.round(c.kcal)} kcal</b><div class="muted note">Te quedarían ${b.goal - b.day.kcal - Math.round(c.kcal)} kcal hoy${b.day.kcal + c.kcal > b.limit ? " (⚠️ fuera de tu margen)" : ""}</div>`; };
+  ["fnK", "fnG"].forEach(id => $("#" + id).oninput = prev); prev();
+  $("#mNo").onclick = closeModal;
+  $("#mOk").onclick = () => {
+    const c = calc(); if (c.kcal == null || c.kcal > 5000) return toast("Revisa las calorías y la cantidad");
+    const f = c.g / 100, rec = { id: uid(), ts: Date.now(), day: dayStr(), meal: $("#fnM").value, name: $("#fnName").value.trim().replace(/[<>]/g, "").slice(0, 60) || "Alimento", g: c.g, kcal: c.kcal, p: (pr.p100 || 0) * f, c: (pr.c100 || 0) * f, f: (pr.f100 || 0) * f, code: pr.code || "" };
+    const n = foodDay(dayStr()).items.length; state.food = [...state.food, rec].slice(-500); if (n < 5) addXP(4); save(); closeModal(); renderStats(); view = "food"; render(); toast("🍽️ Añadido: " + rec.name);
+  };
+}
+async function offFetch(url) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10000); try { const r = await fetch(url, { signal: ac.signal }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); } finally { clearTimeout(t); } }
+function offProd(x, code) {
+  const n = x.nutriments || {}; let k = n["energy-kcal_100g"]; if (k == null && n.energy_100g != null) k = n.energy_100g / 4.184; const sv = Number(x.serving_quantity);
+  return { code: code || x.code || "", name: String(x.product_name || "").trim(), brand: String(x.brands || "").split(",")[0].trim(), kcal100: k != null && isFinite(k) ? Math.round(k * 10) / 10 : null, p100: +n.proteins_100g || 0, c100: +n.carbohydrates_100g || 0, f100: +n.fat_100g || 0, serving: sv > 0 && sv <= 2000 ? sv : null };
+}
+async function lookupCode(code) {
+  code = String(code).replace(/\D/g, ""); if (code.length < 6 || code.length > 14) return toast("Ese código no parece válido");
+  openModal(`<h2 style="margin-top:0">🔎 Buscando…</h2><p class="muted">Código ${esc(code)}</p><button class="btn ghost full" id="mNo">Cancelar</button>`); $("#mNo").onclick = closeModal;
+  const my = ++lookSeq, fail = (t) => { openModal(`<h2 style="margin-top:0">🤷 ${esc(t)}</h2><p class="muted note">Puedes añadirlo a mano con las calorías de la etiqueta.</p><div class="row"><button class="btn ghost" id="mNo">Cerrar</button><button class="btn primary" id="mMan">Añadir a mano</button></div>`); $("#mNo").onclick = closeModal; $("#mMan").onclick = () => foodModal({ code }); };
+  try {
+    const j = await offFetch(`${OFF}/api/v2/product/${code}.json?fields=product_name,brands,nutriments,serving_quantity`); if (my !== lookSeq) return;
+    if (j.status !== 1 || !j.product) return fail("No encontré ese producto");
+    const pr = offProd(j.product, code); if (pr.kcal100 == null) toast("Ese producto no trae calorías: complétalas"); foodModal(pr);
+  } catch (e) { if (my === lookSeq) fail(e.name === "AbortError" ? "La búsqueda tardó demasiado" : "No pude conectar (¿sin internet?)"); }
+}
+function searchModal() {
+  openModal(`<h2 style="margin-top:0">🔍 Buscar alimento</h2><div class="row"><input class="field" id="sq" type="search" placeholder="Ej: yogur natural" aria-label="Buscar alimento"><button class="btn" id="sGo">Buscar</button></div><div id="sRes" style="max-height:46vh;overflow:auto"></div><button class="btn ghost full" id="mNo" style="margin-top:10px">Cerrar</button>`);
+  $("#mNo").onclick = closeModal; let list = [];
+  const go = async () => {
+    const q = $("#sq").value.trim(); if (q.length < 2) return; const box = $("#sRes"), my = ++lookSeq; box.innerHTML = '<p class="muted">Buscando…</p>';
+    try {
+      const j = await offFetch(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&lc=es&fields=code,product_name,brands,nutriments,serving_quantity`); if (my !== lookSeq) return;
+      list = (j.products || []).map(x => offProd(x)).filter(x => x.name && x.kcal100 != null);
+      box.innerHTML = list.map((x, i) => `<button class="routine" data-si="${i}" style="padding:10px"><div><b>${esc(x.name)}</b><small>${esc(x.brand)} · ${Math.round(x.kcal100)} kcal/100 g</small></div></button>`).join("") || '<p class="muted">Sin resultados con calorías. Prueba otro nombre o añádelo a mano.</p>';
+      $$("[data-si]", box).forEach(b => b.onclick = () => foodModal(list[b.dataset.si]));
+    } catch (e) { if (my === lookSeq) box.innerHTML = '<p class="muted">No pude conectar con la base de datos. Comprueba tu conexión.</p>'; }
+  };
+  $("#sGo").onclick = go; $("#sq").onkeydown = e => { if (e.key === "Enter") go(); };
+}
+function stopScan() { if (!scan) return; const sc = scan; scan = null; clearInterval(sc.iv); if (sc.reader) { try { sc.reader.reset(); } catch (e) {} } if (sc.stream) sc.stream.getTracks().forEach(t => t.stop()); }
+function loadZX() { return new Promise((res, rej) => { if (window.ZXing) return res(); const el = document.createElement("script"); el.src = "https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"; el.onload = res; el.onerror = () => rej(new Error("sin conexión para cargar el lector")); document.head.appendChild(el); }); }
+async function nativeDet() {
+  if (!("BarcodeDetector" in window)) return null;
+  try { let fm = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128"]; if (BarcodeDetector.getSupportedFormats) { const sup = await BarcodeDetector.getSupportedFormats(); fm = fm.filter(f => sup.includes(f)); } return fm.length ? new BarcodeDetector({ formats: fm }) : null; } catch (e) { return null; }
+}
+async function decodePhoto(file) {
+  const det = await nativeDet();
+  if (det) { const bmp = await createImageBitmap(file), r = await det.detect(bmp); return r[0] ? r[0].rawValue : null; }
+  await loadZX(); const url = URL.createObjectURL(file);
+  try { const r = await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(url); return r.getText(); } catch (e) { return null; } finally { URL.revokeObjectURL(url); }
+}
+async function startScan() {
+  openModal(`<h2 style="margin-top:0">📷 Escanear código</h2><video id="scanV" playsinline muted style="width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover"></video>
+    <p id="scanMsg" class="muted note">Abriendo la cámara…</p>
+    <label for="codeIn">¿Prefieres escribir el número?</label><div class="row"><input class="field" id="codeIn" inputmode="numeric" placeholder="Ej: 8410000000000"><button class="btn" id="codeGo">Buscar</button></div>
+    <label class="btn ghost full" style="margin-top:10px">📸 Hacer una foto al código<input type="file" id="photoIn" accept="image/*" capture="environment" class="hidden"></label>
+    <button class="btn ghost full" id="mNo" style="margin-top:8px">Cerrar</button>`);
+  const msg = t => { const m = $("#scanMsg"); if (m) m.textContent = t; };
+  $("#mNo").onclick = closeModal; $("#codeGo").onclick = () => { const c = $("#codeIn").value; closeModal(); lookupCode(c); };
+  $("#photoIn").onchange = async e => { const f = e.target.files[0]; if (!f) return; msg("Leyendo la foto…"); try { const c = await decodePhoto(f); if (c) { closeModal(); lookupCode(c); } else msg("No pude leer el código. Prueba con más luz y enfocando solo las barras."); } catch (x) { msg("No pude leer la foto: " + (x.message || "error")); } };
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return msg("Tu navegador no permite abrir la cámara aquí. Usa la foto o escribe el número.");
+  const me = scan = {};
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+    if (scan !== me) { stream.getTracks().forEach(t => t.stop()); return; }
+    me.stream = stream; const v = $("#scanV"); v.srcObject = stream; await v.play();
+    const det = await nativeDet(); if (scan !== me) return;
+    if (det) { msg("Apunta al código de barras…"); let busy = false; me.iv = setInterval(async () => { if (busy || scan !== me || v.readyState < 2) return; busy = true; try { const r = await det.detect(v); if (r.length && scan === me) { sound("tick"); const c = r[0].rawValue; closeModal(); lookupCode(c); } } catch (e) {} busy = false; }, 250); }
+    else { msg("Cargando el lector…"); await loadZX(); if (scan !== me) return; msg("Apunta al código de barras…"); me.reader = new ZXing.BrowserMultiFormatReader(); me.reader.decodeFromVideoElement(v, r => { if (r && scan === me) { const c = r.getText(); sound("tick"); closeModal(); lookupCode(c); } }); }
+  } catch (e) { msg(e.name === "NotAllowedError" ? "Permiso de cámara denegado. Actívalo en el navegador o usa la foto / el número." : "No pude abrir la cámara (" + (e.message || e.name) + "). Usa la foto o escribe el número."); }
 }
 
 /* ===================== Liga ===================== */
@@ -1047,12 +1350,13 @@ function renderMe() {
   const kd = {}; state.workouts.forEach(w => kd[w.day] = (kd[w.day] || 0) + w.kcal);
   const cal = Array.from({ length: 35 }, (_, i) => { const n = weekStart() - 28 + i, d = dayFrom(n), k = kd[d] || 0; return { k, n: new Date(n * DAY).getUTCDate(), cls: (k > 400 ? "l3" : k > 200 ? "l2" : k > 0 ? "l1" : "") + (d === dayStr() ? " today" : "") + (n > dayNum(dayStr()) ? " fut" : ""), t: d + (k ? ": " + k + " kcal" : "") }; });
   app.innerHTML = `<div class="hero"><div class="avatar">${esc(state.avatar)}</div><div style="flex:1"><h1 style="font-size:1.5rem">${esc(p.nick)}</h1><p class="muted">Nivel ${levelOf(state.xp)} · ${titleOf(levelOf(state.xp))}</p><p class="muted note">${GOALS[p.goal]} · ${EXPS[p.exp || "b"]} · ${p.days} días/semana</p></div><button class="icon-btn" id="editP" aria-label="Editar mis datos">✏️</button></div>
-    <div class="stat-grid">
+    <div class="seg" role="tablist">${[["r", "Resumen"], ["n", "Cuerpo"], ["p", "Progreso"], ["a", "Ajustes"]].map(([k, n]) => `<button class="${meTab === k ? "on" : ""}" data-mt="${k}" role="tab">${n}</button>`).join("")}</div>
+    <section data-t="r"><div class="stat-grid">
       <div class="stat-box"><b>${num(state.stats.kcal, 0)}</b><small>kcal quemadas</small></div><div class="stat-box"><b>${fatText(state.stats.kcal)}</b><small>grasa equivalente</small></div>
       <div class="stat-box"><b>${state.stats.sessions}</b><small>entrenos</small></div><div class="stat-box"><b>${num(state.stats.minutes / 60, 1)} h</b><small>tiempo entrenado</small></div>
       <div class="stat-box"><b>🔥 ${curStreak()}</b><small>racha (mejor ${state.best})</small></div><div class="stat-box"><b>${num(bmr(p), 0)}</b><small>kcal basales/día</small></div></div>
     <p class="muted note">IMC ${num(imc)} · tu referencia por sesión es de ~${sessionTarget()} kcal (objetivo semanal ${kcalGoal()} kcal). El metabolismo basal usa la fórmula Mifflin-St Jeor.</p>
-    <h2>🍽️ Nutrición diaria</h2>
+    </section><section data-t="n"><h2>🍽️ Nutrición diaria</h2>
     <div class="card"><div class="stat-grid"><div class="stat-box"><b>${nu.tdee}</b><small>kcal para mantener</small></div><div class="stat-box"><b>${nu.kcal}</b><small>kcal para tu objetivo</small></div>
       <div class="stat-box"><b>${nu.prot} g</b><small>proteína</small></div><div class="stat-box"><b>${num(nu.water, 2)} L</b><small>agua al día</small></div></div>
       <div class="macro" role="img" aria-label="Reparto de macros"><i style="flex:${nu.prot * 4};background:var(--accent)"></i><i style="flex:${nu.carb * 4};background:var(--accent2)"></i><i style="flex:${nu.fat * 9};background:var(--green)"></i></div>
@@ -1062,17 +1366,17 @@ function renderMe() {
     <div class="card"><div class="stat-grid"><div class="stat-box"><b>${num(bc.bmi)}</b><small>IMC</small></div><div class="stat-box"><b>${num(bc.bf)} %</b><small>grasa estimada</small></div>
       <div class="stat-box"><b>${num(bc.lean)} kg</b><small>masa magra</small></div><div class="stat-box"><b>${num(bc.fat)} kg</b><small>masa grasa</small></div></div>
       <p class="muted note">Fuente: ${bc.src}. Toca ✏️ arriba para añadir cintura, cuello y cadera.</p></div>
-    <h2>🗓️ Constancia</h2>
+    </section><section data-t="p"><h2>🗓️ Constancia</h2>
     <div class="card"><div class="cal-h">${["L", "M", "X", "J", "V", "S", "D"].map(d => `<span>${d}</span>`).join("")}</div><div class="cal">${cal.map(c => `<i class="${c.cls}" title="${c.t}">${c.n}</i>`).join("")}</div>
       <p class="muted note">Últimas 5 semanas · más color = más kcal ese día · ${cal.filter(c => c.k > 0).length} días entrenados.</p></div>
-    <h2>⚖️ Mi peso</h2><div class="card">
+    </section><section data-t="n"><h2>⚖️ Mi peso</h2><div class="card">
       ${ws.length > 1 ? `<div class="chart" role="img" aria-label="Evolución del peso">${ws.map(w => `<div class="bar-col" title="${w.d}: ${w.kg} kg"><i style="height:${Math.max(8, (w.kg - wmin) / (wmax - wmin) * 100)}%"></i><small>${num(w.kg)}</small></div>`).join("")}</div>` : '<p class="muted note">Registra tu peso cada cierto tiempo para ver tu evolución.</p>'}
       <div class="row"><input class="field" id="newW" type="number" inputmode="decimal" step="0.1" min="30" max="250" placeholder="${p.weight} kg" aria-label="Nuevo peso"><button class="btn" id="addW">Registrar peso</button></div></div>
-    <h2>📖 Historial de entrenos</h2>
+    </section><section data-t="p"><h2>📖 Historial de entrenos</h2>
     ${state.workouts.slice(-15).reverse().map(w => `<details class="card"><summary><b>${esc(w.ico || "🏋️")} ${esc(w.name)}</b> <span class="muted">· ${esc(w.day)} · ${w.kcal} kcal</span></summary>${w.det ? detList(w.det) : '<p class="muted note">Sin detalle.</p>'}</details>`).join("") || '<p class="muted">Aquí verás los ejercicios de cada entreno.</p>'}
     <h2>⚡ XP de los últimos 14 días</h2><div class="card"><div class="chart">${days.map(d => `<div class="bar-col" title="${d.d}: ${d.xp} XP"><i style="height:${Math.max(3, d.xp / top * 100)}%"></i><small>${d.d.split("-")[2]}</small></div>`).join("")}</div></div>
     <h2>🏅 Logros</h2><div class="badges">${ACH.map(a => `<div class="badge ${a.t(state) ? "" : "locked"}"><span>${a.i}</span>${a.n}</div>`).join("")}</div>
-    <h2>🎨 Personalizar</h2><div class="card">
+    </section><section data-t="a"><h2>🎨 Personalizar</h2><div class="card">
       <label>Tema</label><div class="chips">${[["dark", "🌙 Oscuro"], ["light", "☀️ Claro"], ["fire", "🔥 Fuego"], ["neon", "💚 Neón"]].map(([v, n]) => `<button class="chip ${state.skin === v ? "on" : ""}" data-skin="${v}">${n}</button>`).join("")}</div>
       <label>Color de acento</label><div class="swatches">${[["Del tema", ""], ...ACCENTS].map(([n, h]) => `<button class="swatch ${(state.accent || "") === h ? "on" : ""}" data-acc="${h}" title="${n}" aria-label="${n}" style="background:${h || "var(--accent)"}"></button>`).join("")}</div>
       <label>Avatar</label><div class="chips">${["💪", "🦁", "🐺", "🦅", "🐉", "🚀", "🧠", "👑", "🔥", "🦍"].map(a => `<button class="chip ${state.avatar === a ? "on" : ""}" data-av="${a}">${a}</button>`).join("")}</div>
@@ -1080,7 +1384,8 @@ function renderMe() {
       <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="sndT" ${state.sound ? "checked" : ""}> 🔊 Sonidos y vibración</label></div>
     <h2>💾 Mis datos</h2><div class="row"><button class="btn ghost" id="exp">⬇️ Exportar copia</button><button class="btn ghost" id="imp">⬆️ Importar</button><input type="file" id="impF" accept=".json,application/json" class="hidden"></div>
     <div class="row"><button class="btn ghost" id="reset">🗑️ Borrar todo</button></div>
-    <p class="muted note">⚠️ FITQUEST no es consejo médico: kcal y valoraciones son estimaciones. Consulta a un profesional ante cualquier duda de salud.</p>`;
+    <p class="muted note">⚠️ FITQUEST no es consejo médico: kcal y valoraciones son estimaciones. Consulta a un profesional ante cualquier duda de salud.</p></section>`;
+  app.dataset.mt = meTab; $$(".seg button").forEach(b => b.onclick = () => { meTab = b.dataset.mt; app.dataset.mt = meTab; $$(".seg button").forEach(x => x.classList.toggle("on", x === b)); window.scrollTo({ top: 0 }); });
   $("#editP").onclick = openEditProfile;
   $("#addW").onclick = () => { const kg = Number($("#newW").value); if (!(kg >= 30 && kg <= 250)) return toast("Escribe un peso entre 30 y 250 kg"); state.weights.push({ d: dayStr(), kg }); state.profile.weight = kg; save(); renderMe(); toast("⚖️ Peso registrado"); };
   $$("button[data-skin]").forEach(b => b.onclick = () => { state.skin = b.dataset.skin; applySkin(); save(); renderMe(); });
