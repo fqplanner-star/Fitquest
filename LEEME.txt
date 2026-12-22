@@ -1,0 +1,30 @@
+FITQUEST - instalar como app desde Chrome
+==========================================
+
+Chrome solo ofrece "Instalar" cuando la web se sirve desde una dirección https://
+(o desde localhost). Abrir index.html con doble clic NO sirve para instalarla,
+aunque la web funciona igual.
+
+OPCION A - Netlify Drop (la más rápida, gratis, sin cuenta de programador)
+1. Descomprime este zip.
+2. Entra en https://app.netlify.com/drop y arrastra la carpeta "fitquest-web".
+3. Te da una dirección https://algo.netlify.app. Ábrela en Chrome.
+
+OPCION B - GitHub Pages (gratis)
+1. Crea un repositorio público y sube TODOS los archivos (incluida la carpeta icons).
+2. Settings > Pages > Deploy from a branch > main / (root).
+3. Abre https://TU-USUARIO.github.io/TU-REPO/ en Chrome.
+
+OPCION C - Probar en tu ordenador
+1. Abre una terminal dentro de esta carpeta y ejecuta:  python3 -m http.server 8000
+2. Abre http://localhost:8000 en Chrome.
+
+INSTALAR
+- Ordenador: icono de instalar en la barra de direcciones (o menú ⋮ > Guardar y compartir > Instalar FitQuest).
+- Android: menú ⋮ > Instalar aplicación (o "Añadir a la pantalla de inicio").
+- Una vez instalada funciona sin conexión. Solo el escáner/buscador de alimentos necesita internet.
+
+NOTAS
+- Tus datos se guardan en el navegador de ese dispositivo (no se sincronizan entre móvil y ordenador).
+  Usa Perfil > Ajustes > Exportar copia para pasarlos.
+- Si cambias archivos, sube el número de VERSION en sw.js para que los usuarios reciban la actualización.
