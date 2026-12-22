@@ -216,8 +216,8 @@ details.lib svg.fig{width:100%;height:auto;aspect-ratio:4/3;margin-top:8px}
 .vs{display:flex;align-items:center;gap:8px;margin-top:8px}.vs>span{width:38px;font-size:.8rem;color:var(--muted)}.vs .track{flex:1}.vs>b{min-width:76px;text-align:right;font-size:.85rem}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FitQuest">
 <meta name="description" content="FITQUEST: entrena en casa, sube de rango, compite en ligas y controla tus calorías.">
@@ -1152,6 +1152,7 @@ function renderHome() {
     <div class="hero"><div class="avatar">${esc(state.avatar)}</div><div style="flex:1;min-width:0"><h1 style="font-size:1.7rem">Hola, ${esc(p.nick)}</h1>
       <p class="muted note" style="margin:0">Nivel ${lvl} · ${titleOf(lvl)}</p><div class="track" style="margin-top:6px"><i style="width:${(state.xp - from) / (to - from) * 100}%"></i></div>
       <small class="muted">${to - state.xp} XP para el nivel ${lvl + 1}</small></div></div>
+    <div id="instBox"></div>
     <button class="bigcta" id="todayBtn"><span>${cta.r.ico}</span><div>${cta.lbl}: ${esc(cta.r.n)}<small>${cta.sub}</small></div></button>
     ${planCard()}
     ${coachCard()}
@@ -1171,7 +1172,7 @@ function renderHome() {
     <h2>🗓️ Últimos entrenos</h2>
     ${state.workouts.length ? `<div class="hs">${state.workouts.slice(-6).reverse().map(w => `<div class="wcard"><span>${w.ico || "🏋️"}</span><b>${esc(w.name)}</b><small>${esc(w.day)} · ${w.minutes} min · ${w.kcal} kcal</small><small>${esc(woSummary(w))}</small><b style="color:var(--accent2)">+${w.xp} XP</b></div>`).join("")}</div>` : '<p class="muted">Todavía no has entrenado. ¡Tu primera sesión te espera!</p>'}`;
   $("#todayBtn").onclick = () => startSession(cta.r.n, cta.r.items, cta.r.ico, cta.pid);
-  bindPlan(); bindCoach();
+  bindPlan(); bindCoach(); paintInstall();
   $("#tWeek").onclick = () => { view = "train"; render(); };
   $("#tRank").onclick = () => { view = "body"; render(); };
   $("#miniBody").onclick = () => { view = "body"; render(); };
@@ -1832,6 +1833,56 @@ function paintFriend() {
   $("#frRm").onclick = () => confirmModal("¿Eliminar amigo?", "Dejaréis de ver vuestros datos. Podéis volver a añadiros con el código.", "Eliminar", async () => { try { await sbFetch("/rest/v1/friendships?id=eq." + F.fid, { method: "DELETE" }); frCur = null; view = "friends"; render(); toast("Amigo eliminado"); } catch (e) { toast(e.message); } });
 }
 
+
+/* ===================== Instalar como app ===================== */
+const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+let deferredInstall = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; paintInstall(); });
+window.addEventListener("appinstalled", () => { deferredInstall = null; paintInstall(); toast("🎉 FITQUEST instalada como app"); });
+async function promptInstall() {
+  if (!deferredInstall) return false; const ev = deferredInstall; deferredInstall = null;
+  try { ev.prompt(); const c = await ev.userChoice; if (c && c.outcome !== "accepted") toast("Puedes instalarla cuando quieras desde Perfil → Ajustes"); } catch (e) {}
+  paintInstall(); return true;
+}
+function paintInstall() {
+  const el = $("#instBox"); if (!el) return;
+  el.innerHTML = deferredInstall && !isStandalone() ? `<button class="bigcta" id="instGo"><span>📲</span><div>Instalar FITQUEST<small>Como una app: sin barra del navegador y con su icono</small></div></button>` : "";
+  const b = $("#instGo"); if (b) b.onclick = promptInstall;
+}
+function installHelp() {
+  const secure = location.protocol === "https:" || location.hostname === "localhost", ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const why = location.protocol === "file:" ? "Estás abriendo el archivo directamente del móvil o del ordenador. Chrome solo permite instalar webs publicadas en internet con https (por ejemplo en Netlify). Publica la carpeta y abre esa dirección."
+    : !secure ? "Esta dirección no es segura (http). Para instalar como app necesita https."
+    : ios ? "En iPhone el botón automático no existe: abre esta web en Safari → Compartir → «Añadir a pantalla de inicio»."
+    : "Chrome decide cuándo ofrecer la instalación y puede tardar unos segundos tras la primera visita. Recarga la página una vez. Si ya la instalaste antes, bórrala y vuelve a probar.";
+  openModal(`<h2 style="margin-top:0">📲 Instalar FITQUEST</h2><p class="note">${why}</p>
+    <p class="note"><b>Android (Chrome):</b> menú ⋮ → <b>«Instalar aplicación»</b>. Si solo ves «Añadir a pantalla de inicio» o «Crear acceso directo», es que Chrome aún no la considera instalable (mira el punto de arriba).</p>
+    <p class="note"><b>Ordenador (Chrome/Edge):</b> icono de instalar en la barra de direcciones, o menú ⋮ → Guardar y compartir → «Instalar FITQUEST».</p>
+    <h3>🔎 Diagnóstico de esta web</h3><div id="diag" class="note muted">Comprobando…</div>
+    <button class="btn ghost full" id="mNo" style="margin-top:10px">Cerrar</button>`); $("#mNo").onclick = closeModal;
+  runDiag();
+}
+async function runDiag() {
+  const out = [], ok = (b, t, fix) => out.push(`<li class="${b ? "ok" : "warn"}">${b ? "✅" : "❌"} ${esc(t)}${!b && fix ? "<br><small>" + esc(fix) + "</small>" : ""}</li>`);
+  ok(location.protocol === "https:" || location.hostname === "localhost", "Dirección segura (https)", "Abre la web publicada con https://, no un archivo.");
+  const lk = document.querySelector('link[rel="manifest"]'); ok(!!lk, "La página enlaza un manifiesto", "Estás usando un index.html sin las etiquetas de instalación: sube el index.html de la carpeta fitquest-web, no fitquest.html.");
+  let man = null;
+  if (lk) { try { const r = await fetch(lk.href, { cache: "no-store" }); ok(r.ok, "manifest.webmanifest se descarga (" + r.status + ")", "Sube el archivo manifest.webmanifest junto al index.html."); if (r.ok) man = await r.json(); } catch (e) { ok(false, "El manifiesto no se puede leer", "Revisa que exista y sea JSON válido."); } }
+  if (man) {
+    ok(!!(man.name || man.short_name) && ["standalone", "fullscreen", "minimal-ui"].includes(man.display), "Manifiesto con nombre y modo app");
+    for (const sz of ["192x192", "512x512"]) { const ic = (man.icons || []).find(i => (i.sizes || "").split(" ").includes(sz) && /png/.test(i.type || "image/png")); let good = false; if (ic) { try { good = (await fetch(new URL(ic.src, lk.href), { cache: "no-store" })).ok; } catch (e) {} } ok(good, "Icono " + sz + " disponible", "Sube icon-192.png e icon-512.png en la misma carpeta que el index.html."); }
+    try { const st = new URL(man.start_url || ".", lk.href); const r = await fetch(st, { cache: "no-store" }); ok(r.ok, "start_url abre (" + r.status + ")", "Revisa que index.html esté en la misma carpeta que el manifiesto."); } catch (e) { ok(false, "start_url no abre"); }
+  }
+  let reg = null; try { reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null; } catch (e) {}
+  ok(!!reg, "Service worker registrado", "Sube sw.js junto al index.html y recarga la página dos veces.");
+  if (reg) ok(!!reg.active, "Service worker activo");
+  let swOk = false; try { swOk = (await fetch(new URL("sw.js", location.href), { cache: "no-store" })).ok; } catch (e) {} ok(swOk, "sw.js se descarga", "Falta sw.js en la misma carpeta que el index.html.");
+  ok(!isStandalone() || true, isStandalone() ? "Ya estás dentro de la app instalada" : "Abierta en el navegador");
+  const ua = navigator.userAgent, chrome = /Chrome\//.test(ua) && !/EdgA|OPR|SamsungBrowser|Instagram|FBAN|FBAV|Line|Telegram|wv\)/i.test(ua);
+  ok(chrome || /Edg\//.test(ua), "Navegador compatible (Chrome o Edge)", "Este navegador solo deja crear acceso directo. Abre la dirección en Chrome.");
+  const el = $("#diag"); if (el) el.innerHTML = `<ul class="fb-list">${out.join("")}</ul><p class="note">Si todo sale en ✅ y aun así no aparece «Instalar», borra los datos del sitio (menú ⋮ → Información del sitio) y recarga.</p>`;
+}
+
 /* ===================== Retos semanales ===================== */
 const CPOOL = [
   { id: "ses", ico: "📅", n: k => `Entrena ${k} días esta semana`, k: p => Math.max(2, Math.min(5, p.days)), v: ws => ws.length, xp: 80 },
@@ -1959,11 +2010,7 @@ function renderMe() {
   $("#restSel").onchange = e => { state.restSec = Number(e.target.value); save(); toast("⏱️ Descanso: " + (state.restSec < 60 ? state.restSec + " s" : num(state.restSec / 60) + " min")); };
   $("#sndT").onchange = e => { state.sound = e.target.checked; save(); if (state.sound) sound("tick"); };
   $("#exp").onclick = () => { const url = URL.createObjectURL(new Blob([JSON.stringify(Object.assign({ app: "FITQUEST" }, state))], { type: "application/json" })), a = document.createElement("a"); a.href = url; a.download = "fitquest-" + dayStr() + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); };
-  $("#instBtn").onclick = async () => {
-    if (deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) {} deferredInstall = null; return; }
-    if (window.matchMedia && matchMedia("(display-mode: standalone)").matches) return toast("Ya la tienes instalada 🎉");
-    openModal(`<h2 style="margin-top:0">📲 Instalar FITQUEST</h2><p class="note"><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».</p><p class="note"><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».</p><p class="note"><b>Ordenador (Chrome/Edge):</b> icono de instalar en la barra de direcciones.</p><p class="muted note">Para instalarla, la web tiene que estar alojada en una dirección https (mira el archivo LEEME.txt).</p><button class="btn ghost full" id="mNo">Cerrar</button>`); $("#mNo").onclick = closeModal;
-  };
+  $("#instBtn").onclick = async () => { if (isStandalone()) return toast("Ya la tienes instalada 🎉"); if (!(await promptInstall())) installHelp(); };
   $("#imp").onclick = () => $("#impF").click();
   $("#impF").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (d.app !== "FITQUEST" || !d.profile) throw 0; confirmModal("¿Importar copia?", "Sustituirá tus datos actuales por los del archivo.", "Importar", () => { state = Object.assign(defaultState(), d); save(); applySkin(); view = "home"; render(); }); } catch (x) { toast("Ese archivo no es una copia válida"); } }; r.readAsText(f); };
   $("#reset").onclick = () => confirmModal("¿Borrar todo?", "Se eliminarán tu perfil, entrenos, XP y liga. No se puede deshacer.", "Borrar todo", () => { state = defaultState(); save(); applySkin(); view = "home"; render(); });
@@ -1973,7 +2020,6 @@ function renderMe() {
 $("#homeBtn").onclick = () => { if (!state.profile) return; if (sess) return confirmModal("¿Salir del entreno?", "Perderás lo que llevas marcado.", "Salir", () => { endSession(); view = "home"; render(); }); view = "home"; render(); };
 $("#setBtn").onclick = () => { if (!state.profile) return; if (sess) return toast("Termina o cierra el entreno primero"); view = "me"; render(); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden) renderStats(); });
-let deferredInstall = null; window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; });
 applySkin();
 render();
 sbBoot();

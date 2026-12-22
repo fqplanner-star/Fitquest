@@ -1,17 +1,18 @@
-/* FITQUEST: funciona sin conexión. Sube el número de versión al cambiar archivos. */
-const VERSION = "fitquest-v8";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+/* FITQUEST: deja la app instalable y funcionando sin conexión.
+   Sube el número de versión al cambiar archivos. Solo toca archivos de su propio origen
+   (y las fuentes de Google); Open Food Facts y la sala online pasan sin tocar. */
+const V = "fitquest-v11", SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+// Si algún archivo falta, el service worker se instala igual (antes fallaba entero).
+self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
-  const req = e.request; if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  // Datos de comida (Open Food Facts): siempre en línea, nunca se guardan.
-  if (url.hostname.endsWith("openfoodfacts.org")) return;
-  // Amigos online (Supabase): siempre en línea, nunca se guardan.
-  if (url.hostname.endsWith("supabase.co")) return;
-  // Páginas: red primero (para recibir actualizaciones) y, sin conexión, la copia guardada.
-  if (req.mode === "navigate") { e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put("./index.html", c)); return r; }).catch(() => caches.match("./index.html"))); return; }
-  // Resto (iconos, fuentes, lector de códigos): copia guardada y, si no hay, red y se guarda.
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { if (r && (r.ok || r.type === "opaque")) { const c = r.clone(); caches.open(VERSION).then(x => x.put(req, c)); } return r; })));
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== "GET") return;
+  const font = /(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+  if (u.origin !== location.origin && !font) return;
+  if (r.mode === "navigate") {   // la página: red primero (así llegan las actualizaciones), caché si no hay conexión
+    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put("./index.html", cp)); return res; }).catch(() => caches.match("./index.html")));
+    return;
+  }
+  e.respondWith(caches.match(r).then(h => h || fetch(r).then(res => { if (res && (res.ok || res.type === "opaque")) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; })));
 });

@@ -1,30 +1,17 @@
-FITQUEST - instalar como app desde Chrome
-==========================================
+FITQUEST · instalar como app (Chrome)
 
-Chrome solo ofrece "Instalar" cuando la web se sirve desde una dirección https://
-(o desde localhost). Abrir index.html con doble clic NO sirve para instalarla,
-aunque la web funciona igual.
+Chrome solo ofrece "Instalar aplicación" (app independiente, no acceso directo) cuando la web
+está en una dirección https y están TODOS estos 6 archivos juntos, en la MISMA carpeta
+(en GitHub: en la raíz del repositorio, sin subcarpetas):
 
-OPCION A - Netlify Drop (la más rápida, gratis, sin cuenta de programador)
-1. Descomprime este zip.
-2. Entra en https://app.netlify.com/drop y arrastra la carpeta "fitquest-web".
-3. Te da una dirección https://algo.netlify.app. Ábrela en Chrome.
+  index.html  manifest.webmanifest  sw.js  icon-192.png  icon-512.png  icon-maskable-512.png
 
-OPCION B - GitHub Pages (gratis)
-1. Crea un repositorio público y sube TODOS los archivos (incluida la carpeta icons).
-2. Settings > Pages > Deploy from a branch > main / (root).
-3. Abre https://TU-USUARIO.github.io/TU-REPO/ en Chrome.
+OPCIÓN A · Netlify: app.netlify.com/drop y arrastra esta carpeta entera.
+OPCIÓN B · GitHub Pages: repositorio público, sube los 6 archivos (Add file > Upload files, arrástralos
+  uno por uno o todos a la vez), Settings > Pages > Branch main > Save.
+  Dirección: https://TUUSUARIO.github.io/REPO/
 
-OPCION C - Probar en tu ordenador
-1. Abre una terminal dentro de esta carpeta y ejecuta:  python3 -m http.server 8000
-2. Abre http://localhost:8000 en Chrome.
-
-INSTALAR
-- Ordenador: icono de instalar en la barra de direcciones (o menú ⋮ > Guardar y compartir > Instalar FitQuest).
-- Android: menú ⋮ > Instalar aplicación (o "Añadir a la pantalla de inicio").
-- Una vez instalada funciona sin conexión. Solo el escáner/buscador de alimentos necesita internet.
-
-NOTAS
-- Tus datos se guardan en el navegador de ese dispositivo (no se sincronizan entre móvil y ordenador).
-  Usa Perfil > Ajustes > Exportar copia para pasarlos.
-- Si cambias archivos, sube el número de VERSION en sw.js para que los usuarios reciban la actualización.
+INSTALAR: abre la dirección en Chrome, espera unos segundos, recarga una vez y pulsa
+"📲 Instalar FITQUEST" (Inicio) o menú ⋮ > "Instalar aplicación".
+Si no sale, abre Perfil > Ajustes > Instalar FITQUEST: el diagnóstico te dice qué falta.
+Para actualizar, vuelve a subir los archivos; se actualiza sola al abrirla con conexión.
