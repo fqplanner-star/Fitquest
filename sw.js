@@ -1,7 +1,7 @@
 /* FITQUEST: deja la app instalable y funcionando sin conexión.
    Sube el número de versión al cambiar archivos. Solo toca archivos de su propio origen
    (y las fuentes de Google); Open Food Facts y la sala online pasan sin tocar. */
-const V = "fitquest-v11", SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+const V = "fitquest-v13", SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 // Si algún archivo falta, el service worker se instala igual (antes fallaba entero).
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
