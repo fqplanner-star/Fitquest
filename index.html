@@ -224,6 +224,12 @@ html.pmax svg.fig .fb{display:none}html.pmax svg.fig .fa{opacity:1}
 html.pmax .badge.locked{opacity:.4}html.pmax .overlay{background:rgba(0,0,0,.7)}
 html.pmax body,html.pmax #app{background-image:none!important}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FitQuest">
+<meta name="description" content="FITQUEST: entrena en casa, sube de rango, compite en ligas y controla tus calorías.">
 </head>
 <body>
 <header><div class="bar">
@@ -2039,6 +2045,9 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) rend
 applySkin();
 render();
 sbBoot();
+</script>
+<script>
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
 </body>
 </html>
