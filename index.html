@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c1b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+
 <title>FITQUEST · Entrena, compite, sube de liga</title>
 <style>
 :root{
@@ -214,13 +214,16 @@ details.lib svg.fig{width:100%;height:auto;aspect-ratio:4/3;margin-top:8px}
 .meas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .chal{display:flex;gap:10px;align-items:flex-start;margin-top:10px}.chal>span{font-size:1.6rem}.chal>div{flex:1}.chal .track{margin:4px 0}
 .vs{display:flex;align-items:center;gap:8px;margin-top:8px}.vs>span{width:38px;font-size:.8rem;color:var(--muted)}.vs .track{flex:1}.vs>b{min-width:76px;text-align:right;font-size:.85rem}
+.modal .routine,details.lib{content-visibility:auto;contain-intrinsic-size:auto 64px}
+/* Equilibrado: mismo aspecto; solo se quitan los efectos más caros de dibujar */
+html.perf header,html.perf #nav{backdrop-filter:none;background:var(--card)}
+html.perf svg.body{filter:none}
+/* Ahorro máximo */
+html.pmax *,html.pmax *::before,html.pmax *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;filter:none!important;text-shadow:none!important;box-shadow:none!important;clip-path:none!important;scroll-behavior:auto!important}
+html.pmax svg.fig .fb{display:none}html.pmax svg.fig .fa{opacity:1}
+html.pmax .badge.locked{opacity:.4}html.pmax .overlay{background:rgba(0,0,0,.7)}
+html.pmax body,html.pmax #app{background-image:none!important}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FitQuest">
-<meta name="description" content="FITQUEST: entrena en casa, sube de rango, compite en ligas y controla tus calorías.">
 </head>
 <body>
 <header><div class="bar">
@@ -535,7 +538,7 @@ function badge(i, sz) {
     : i >= 6 && i < 9 ? '<path d="M24 11 L35 22 L24 38 L13 22 Z M13 22 L35 22 M24 11 L19 22 L24 38 L29 22 Z" fill="#fff" fill-opacity=".85" stroke="#000" stroke-opacity=".25" stroke-width=".8"/>'
     : '<path d="M24 11 L27.5 20.5 L37 24 L27.5 27.5 L24 37 L20.5 27.5 L11 24 L20.5 20.5 Z" fill="#fff" fill-opacity=".92"/>';
   const ring = i >= 9 && i < 12 ? '<circle cx="24" cy="24" r="10.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>' : "";
-  return `<svg class="rb" width="${sz}" height="${sz}" viewBox="-6 -6 60 60" role="img" aria-label="${RANKS[i][0]}" ${i >= 9 ? `style="filter:drop-shadow(0 0 ${i >= 12 ? 5 : 3}px ${i === TOP ? "#ffd1f0" : c})"` : ""}><defs><linearGradient id="rg${i}" x1="0" y1="0" x2="1" y2="1">${stops}</linearGradient></defs>${wings}<polygon points="${shape}" fill="url(#rg${i})" stroke="#fff" stroke-opacity=".65" stroke-width="1.6" stroke-linejoin="round"/>${ring}${glyph}</svg>`;
+  return `<svg class="rb" width="${sz}" height="${sz}" viewBox="-6 -6 60 60" role="img" aria-label="${RANKS[i][0]}" ${i >= 9 && !PMAX ? `style="filter:drop-shadow(0 0 ${i >= 12 ? 5 : 3}px ${i === TOP ? "#ffd1f0" : c})"` : ""}><defs><linearGradient id="rg${i}" x1="0" y1="0" x2="1" y2="1">${stops}</linearGradient></defs>${wings}<polygon points="${shape}" fill="url(#rg${i})" stroke="#fff" stroke-opacity=".65" stroke-width="1.6" stroke-linejoin="round"/>${ring}${glyph}</svg>`;
 }
 function rankLine(it) {
   if (!LADD[it.id]) return "";
@@ -644,6 +647,11 @@ function loadState() {
   return defaultState();
 }
 let state = loadState(); Object.keys(state.pr || {}).forEach(id => { const x = state.pr[id], ri = rankInfo(id, x.m); if (ri) x.r = ri.r; else delete state.pr[id]; });
+const PL = (() => { const m = state.perf; if (m === "max") return 2; if (m === "on") return 1; if (m === "off") return 0;
+  try { return (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ? 1 : 0; } catch (e) { return 0; } })();
+const PERF = PL >= 1, PMAX = PL >= 2;   // PERF = equilibrado (casi sin pérdida visual) · PMAX = ahorro máximo
+document.documentElement.classList.toggle("perf", PERF); document.documentElement.classList.toggle("pmax", PMAX);
+if (!PMAX) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap"; document.head.appendChild(l); }
 let view = "home", meTab = "r", sess = null, bodyMode = "rank", selMuscle = null;
 const save = () => sset(KEY, JSON.stringify(state));
 const levelOf = xp => Math.floor(Math.sqrt(Math.max(0, xp) / 60)) + 1;
@@ -790,7 +798,7 @@ function sound(kind) {
   } catch (e) {}
 }
 function toast(t) { const el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2800); }
-function confetti() { const c = ["#2ee6a6", "#38c8ff", "#8b6cff", "#ffca55", "#ff6178"]; for (let i = 0; i < 60; i++) { const p = document.createElement("div"); p.className = "confetti"; p.style.left = Math.random() * 98 + "vw"; p.style.background = c[i % c.length]; p.style.animationDuration = 1.8 + Math.random() * 1.8 + "s"; document.body.appendChild(p); setTimeout(() => p.remove(), 4000); } }
+function confetti() { if (PMAX) return; const c = ["#2ee6a6", "#38c8ff", "#8b6cff", "#ffca55", "#ff6178"]; for (let i = 0; i < 60; i++) { const p = document.createElement("div"); p.className = "confetti"; p.style.left = Math.random() * 98 + "vw"; p.style.background = c[i % c.length]; p.style.animationDuration = 1.8 + Math.random() * 1.8 + "s"; document.body.appendChild(p); setTimeout(() => p.remove(), 4000); } }
 async function shareText(text) { try { if (navigator.share) await navigator.share({ title: "FITQUEST", text }); else { await navigator.clipboard.writeText(text); toast("Copiado: pégalo donde quieras"); } } catch (e) { if (e.name !== "AbortError") toast("No se pudo compartir"); } }
 function openModal(html) { stopScan(); $("#modalRoot").innerHTML = `<div class="overlay"><div class="card modal" role="dialog" aria-modal="true">${html}</div></div>`; }
 const closeModal = () => { lookSeq++; stopScan(); $("#modalRoot").innerHTML = ""; };
@@ -861,8 +869,8 @@ function heatColor(v, mode) {
 function bodyMap(side, vals, mode, interactive) {
   const rk = mode === "rank", mir = x => x + `<g transform="matrix(-1 0 0 1 200 0)">${x}</g>`;
   const g = SHAPES[side].map(s => {
-    const v = vals[s.m], fill = rk ? rankFill(v) : heatColor(v || 0, mode), dim = "", glow = rk && v >= 9 ? `filter:drop-shadow(0 0 3px ${RANKS[v][1]});` : "";
-    return `<g class="mus ${selMuscle === s.m ? "sel" : ""}" data-m="${s.m}" ${interactive ? 'tabindex="0" role="button"' : ""} aria-label="${MUSCLES[s.m]}" style="fill:${fill};${dim}${glow}"><title>${MUSCLES[s.m]}</title><g>${mir(s.d)}</g><g class="shade">${mir(s.d)}</g><g class="dl">${mir(s.l || "")}</g></g>`;
+    const v = vals[s.m], fill = rk ? rankFill(v) : heatColor(v || 0, mode), dim = "", glow = !PMAX && rk && v >= 9 ? `filter:drop-shadow(0 0 3px ${RANKS[v][1]});` : "";
+    return `<g class="mus ${selMuscle === s.m ? "sel" : ""}" data-m="${s.m}" ${interactive ? 'tabindex="0" role="button"' : ""} aria-label="${MUSCLES[s.m]}" style="fill:${fill};${dim}${glow}"><title>${MUSCLES[s.m]}</title><g>${mir(s.d)}</g>${PMAX ? "" : `<g class="shade">${mir(s.d)}</g>`}${PERF ? "" : `<g class="dl">${mir(s.l || "")}</g>`}</g>`;
   }).join("");
   return `<svg viewBox="0 0 200 420" class="body" role="img" aria-label="Cuerpo ${side === "front" ? "de frente" : "de espaldas"}"><defs><radialGradient id="sh" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>${side === "front" ? SILF : SILB}${g}</svg>`;
 }
@@ -1246,12 +1254,17 @@ function renderTrain() {
   $$("[data-cd]").forEach(b => b.onclick = () => confirmModal("¿Borrar rutina?", "Se eliminará de Mis rutinas.", "Borrar", () => { state.custom = state.custom.filter(x => x.id !== b.dataset.cd); save(); renderTrain(); }));
   $$("[data-r]").forEach(b => b.onclick = () => { const r = ROUTINES.find(x => x.id === b.dataset.r); startSession(r.n, r.items, r.ico); });
 }
+function libBody(id) {
+  const a = EXS.find(x => x[0] === id); if (!a) return ""; const L = ladder(id);
+  return `${PMAX ? "" : figure(id)}<p class="note">🎯 ${esc(TIPS[id] || "")}</p><div class="mchips">${Object.keys(a[7]).filter(m => a[7][m] >= .5 && m !== "heart").map(m => `<span>${MUSCLES[m]}</span>`).join("")}</div>${L ? `<p class="note"><b>Marcas por rango</b>${LADD[id][0] === "kg" ? " (1RM estimado = kg × (1 + reps/30))" : ""}</p><div class="lad">${L.map((v, i) => `<span>${PMAX ? "" : badge(i, 20)}${RANKS[i][0]}<b>${fmtM(id, v)}</b></span>`).join("")}</div>` : ""}`;
+}
 function libModal(q = "", cat = "todo") {
   const cats = [["todo", "Todos"], ["fuerza", "Fuerza"], ["core", "Core"], ["cardio", "Cardio"]], nq = q.toLowerCase(), list = EXS.filter(a => eqOK(a[0]) && (cat === "todo" || a[2] === cat) && a[1].toLowerCase().includes(nq));
   openModal(`<h2 style="margin-top:0">📚 Biblioteca</h2><input class="field" id="lq" type="search" placeholder="🔍 Buscar ejercicio" value="${esc(q)}" aria-label="Buscar ejercicio">
     <div class="chips">${cats.map(([v, n]) => `<button class="chip ${v === cat ? "on" : ""}" data-lc="${v}">${n}</button>`).join("")}</div>
-    <div style="max-height:56vh;overflow:auto">${list.map(a => { const L = ladder(a[0]), pr = state.pr[a[0]]; return `<details class="lib"><summary>${badge(pr ? pr.r : -1, 30)}<span style="flex:1">${a[1]}</span><small class="muted">${a[2]}</small></summary>${figure(a[0])}<p class="note">🎯 ${esc(TIPS[a[0]] || "")}</p><div class="mchips">${Object.keys(a[7]).filter(m => a[7][m] >= .5 && m !== "heart").map(m => `<span>${MUSCLES[m]}</span>`).join("")}</div>${L ? `<p class="note"><b>Marcas por rango</b>${LADD[a[0]][0] === "kg" ? " (1RM estimado = kg × (1 + reps/30))" : ""}</p><div class="lad">${L.map((v, i) => `<span>${badge(i, 20)}${RANKS[i][0]}<b>${fmtM(a[0], v)}</b></span>`).join("")}</div>` : ""}</details>`; }).join("") || '<p class="muted">Nada coincide.</p>'}</div>
+    <div style="max-height:56vh;overflow:auto">${list.map(a => { const pr = state.pr[a[0]]; return `<details class="lib" data-lid="${a[0]}"><summary>${badge(pr ? pr.r : -1, 30)}<span style="flex:1">${a[1]}</span><small class="muted">${a[2]}</small></summary></details>`; }).join("") || '<p class="muted">Nada coincide.</p>'}</div>
     <button class="btn ghost full" id="mNo" style="margin-top:10px">Cerrar</button>`);
+  $$("details.lib").forEach(d => d.addEventListener("toggle", () => { if (d.open && !d.dataset.f) { d.dataset.f = "1"; d.insertAdjacentHTML("beforeend", libBody(d.dataset.lid)); } }));
   $("#mNo").onclick = closeModal;
   $("#lq").oninput = e => { libModal(e.target.value, cat); const i = $("#lq"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
   $$("[data-lc]").forEach(b => b.onclick = () => libModal(q, b.dataset.lc));
@@ -1344,7 +1357,7 @@ function openPicker(cat = "todo", q = "") {
   const list = EXS.filter(a => eqOK(a[0]) && (cat === "todo" || a[2] === cat) && a[1].toLowerCase().includes(nq));
   openModal(`<h2 style="margin-top:0">➕ Añadir ejercicio</h2><input class="field" id="pq" type="search" placeholder="🔍 Buscar" value="${esc(q)}" aria-label="Buscar ejercicio">
     <div class="chips">${cats.map(([v, n]) => `<button class="chip ${v === cat ? "on" : ""}" data-c="${v}">${n}</button>`).join("")}</div>
-    <div style="max-height:46vh;overflow:auto">${list.map(a => `<button class="routine" data-add="${a[0]}" style="padding:8px">${figure(a[0], true)}<div><b>${a[1]}</b><small>${Object.keys(a[7]).filter(m => a[7][m] >= 0.8 && m !== "heart").map(m => MUSCLES[m]).join(", ") || "Cardio"} · ${a[5]} × ${fmtVal(EXD[a[0]])(a[6])}</small></div></button>`).join("") || '<p class="muted">Nada coincide.</p>'}</div>
+    <div style="max-height:46vh;overflow:auto">${list.map(a => `<button class="routine" data-add="${a[0]}" style="padding:8px">${PMAX ? "" : figure(a[0], true)}<div><b>${a[1]}</b><small>${Object.keys(a[7]).filter(m => a[7][m] >= 0.8 && m !== "heart").map(m => MUSCLES[m]).join(", ") || "Cardio"} · ${a[5]} × ${fmtVal(EXD[a[0]])(a[6])}</small></div></button>`).join("") || '<p class="muted">Nada coincide.</p>'}</div>
     <button class="btn ghost full" id="mNo" style="margin-top:10px">Cerrar</button>`);
   $("#mNo").onclick = closeModal;
   $("#pq").oninput = e => { openPicker(cat, e.target.value); const i = $("#pq"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); };
@@ -1992,6 +2005,8 @@ function renderMe() {
       <label>Color de acento</label><div class="swatches">${[["Del tema", ""], ...ACCENTS].map(([n, h]) => `<button class="swatch ${(state.accent || "") === h ? "on" : ""}" data-acc="${h}" title="${n}" aria-label="${n}" style="background:${h || "var(--accent)"}"></button>`).join("")}</div>
       <label>Avatar</label><div class="chips">${["💪", "🦁", "🐺", "🦅", "🐉", "🚀", "🧠", "👑", "🔥", "🦍"].map(a => `<button class="chip ${state.avatar === a ? "on" : ""}" data-av="${a}">${a}</button>`).join("")}</div>
       <label for="restSel">Descanso entre series</label><select class="field" id="restSel">${[30, 45, 60, 90, 120, 180].map(v => `<option value="${v}" ${(state.restSec || 60) === v ? "selected" : ""}>${v < 60 ? v + " s" : num(v / 60) + " min"}</option>`).join("")}</select>
+      <label for="perfSel">⚡ Rendimiento</label><select class="field" id="perfSel"><option value="auto" ${!state.perf || state.perf === "auto" ? "selected" : ""}>Automático (ahora: ${PMAX ? "ahorro máximo" : PERF ? "equilibrado" : "completo"})</option><option value="off" ${state.perf === "off" ? "selected" : ""}>Completo: todos los efectos</option><option value="on" ${state.perf === "on" ? "selected" : ""}>Equilibrado: se ve igual, va más fluido</option><option value="max" ${state.perf === "max" ? "selected" : ""}>Ahorro máximo: lo más ligero</option></select>
+      <p class="muted note">Equilibrado conserva casi toda la estética y solo quita los efectos más pesados (desenfoques y sombras grandes del cuerpo y las barras). Ahorro máximo quita además animaciones, brillos y fuentes externas. Se aplica reiniciando la app.</p>
       <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="sndT" ${state.sound ? "checked" : ""}> 🔊 Sonidos y vibración</label></div>
     <h2>👥 Amigos online</h2><button class="btn ghost full" data-fr>Abrir amigos y cuenta online</button>
     <h2>📲 Instalar</h2><button class="btn primary full" id="instBtn">Instalar FITQUEST en tu móvil</button>
@@ -2008,6 +2023,7 @@ function renderMe() {
   $$("[data-acc]").forEach(b => b.onclick = () => { state.accent = b.dataset.acc || null; applySkin(); save(); renderMe(); });
   $$("[data-av]").forEach(b => b.onclick = () => { state.avatar = b.dataset.av; save(); renderMe(); });
   $("#restSel").onchange = e => { state.restSec = Number(e.target.value); save(); toast("⏱️ Descanso: " + (state.restSec < 60 ? state.restSec + " s" : num(state.restSec / 60) + " min")); };
+  $("#perfSel").onchange = e => { state.perf = e.target.value; save(); toast("⚡ Aplicando…"); setTimeout(() => location.reload(), 300); };
   $("#sndT").onchange = e => { state.sound = e.target.checked; save(); if (state.sound) sound("tick"); };
   $("#exp").onclick = () => { const url = URL.createObjectURL(new Blob([JSON.stringify(Object.assign({ app: "FITQUEST" }, state))], { type: "application/json" })), a = document.createElement("a"); a.href = url; a.download = "fitquest-" + dayStr() + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); };
   $("#instBtn").onclick = async () => { if (isStandalone()) return toast("Ya la tienes instalada 🎉"); if (!(await promptInstall())) installHelp(); };
@@ -2023,9 +2039,6 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) rend
 applySkin();
 render();
 sbBoot();
-</script>
-<script>
-if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
 </body>
 </html>
