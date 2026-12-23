@@ -162,11 +162,15 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 .legend{border-radius:0}
 /* mapa anatómico */
 svg.body{filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
-svg.body .sil path{fill:var(--sil);stroke:none}svg.body .sil path.o{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1}
+svg.body .sil path{fill:#4a8fc9;stroke:none}svg.body .sil path.o{fill:none;stroke:#8cc8f5;stroke-width:1.1;pointer-events:none}
 svg.body .sd{fill:none;stroke:rgba(255,255,255,.14);stroke-width:.8;stroke-linecap:round}
 svg.body .sd.f{fill:rgba(255,255,255,.07)}
-svg.body .mus{stroke:rgba(0,0,0,.65);stroke-width:.7;stroke-linejoin:round}
-svg.body .mus.sel{stroke:var(--ink);stroke-width:1.6}
+svg.body .mus{stroke-width:.5;stroke-linejoin:round}
+svg.body .mus.sel{stroke-width:.5}
+svg.body .ns{fill:#8cc8f5;stroke:none;pointer-events:none}
+svg.body .mus .rim path{fill:#8cc8f5;stroke:#8cc8f5;stroke-width:3.1;stroke-linejoin:round}
+svg.body .mus .mf path{stroke-width:1.7;stroke-linejoin:round}
+svg.body .mus.sel .rim path{fill:var(--ink);stroke:var(--ink)}
 svg.body .shade path{fill:url(#sh);stroke:none;pointer-events:none}
 svg.body .dl path{fill:none;stroke:rgba(0,0,0,.4);stroke-width:.55;stroke-linecap:round;pointer-events:none}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}.cal i{aspect-ratio:1;border-radius:3px;background:var(--line);display:grid;place-items:center;font-style:normal;font-size:.62rem;color:var(--muted);font-weight:700}
@@ -658,7 +662,7 @@ const PL = (() => { const m = state.perf; if (m === "max") return 2; if (m === "
 const PERF = PL >= 1, PMAX = PL >= 2;   // PERF = equilibrado (casi sin pérdida visual) · PMAX = ahorro máximo
 document.documentElement.classList.toggle("perf", PERF); document.documentElement.classList.toggle("pmax", PMAX);
 if (!PMAX) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap"; document.head.appendChild(l); }
-let view = "home", meTab = "r", sess = null, bodyMode = "rank", selMuscle = null;
+let view = "home", meTab = "r", sess = null, bodyMode = "rank", selMuscle = null, detName = null;
 const save = () => sset(KEY, JSON.stringify(state));
 const levelOf = xp => Math.floor(Math.sqrt(Math.max(0, xp) / 60)) + 1;
 const levelStart = l => 60 * (l - 1) * (l - 1);
@@ -827,43 +831,227 @@ const OUT = "M100 6 C91 6 85 13 85 24 C84.5 28 83.5 29.5 84.5 32 C85.5 34 86.5 3
 const SILF = `<g class="sil"><path d="${OUT}"/><path d="${OUT}" transform="matrix(-1 0 0 1 200 0)"/><path class="o" d="${OUT.slice(0, -2)}"/><path class="o" d="${OUT.slice(0, -2)}" transform="matrix(-1 0 0 1 200 0)"/></g>
 <g class="sd">${P("M97 70 C90 69 82 71 74 76", "M100 72 L100 119")}<path d="M76 288 C76 284 88 284 88 288 C89 294 86 298 82 298 C78 298 75 294 76 288Z" class="f"/><path d="M76 288 C76 284 88 284 88 288 C89 294 86 298 82 298 C78 298 75 294 76 288Z" class="f" transform="matrix(-1 0 0 1 200 0)"/></g>`;
 const SILB = `<g class="sil"><path d="${OUT}"/><path d="${OUT}" transform="matrix(-1 0 0 1 200 0)"/><path class="o" d="${OUT.slice(0, -2)}"/><path class="o" d="${OUT.slice(0, -2)}" transform="matrix(-1 0 0 1 200 0)"/></g><g class="sd">${P("M100 56 L100 190")}</g>`;
-// Músculos: "d" = relleno, "l" = líneas de fibras / separación. Se dibuja la mitad izquierda y se refleja.
-const SHAPES = {
-  front: [
-    { m: "neck", d: P("M91 50 C94 56 97 62 99 69 L95 70 C92 64 89 58 87 52 Z"), l: P("M91 53 C93 58 96 63 97 67") },
-    { m: "traps", d: P("M91 62 C84 66 72 70 60 74 C57 76 58 79 62 78 C72 76 84 74 96 70 Z"), l: P("M90 66 C80 70 70 73 62 76") },
-    { m: "delt_s", d: P("M50 76 C44 79 41 86 40 95 C40 103 42 109 45 112 C46 104 46 94 52 84 Z") },
-    { m: "delt_f", d: P("M60 74 C53 74 46 79 43 88 C41 96 42 104 45 111 C50 113 56 107 59 98 C61 90 62 82 60 74 Z"), l: P("M56 78 C52 88 50 98 49 108", "M52 77 C48 84 46 94 46 104") },
-    { m: "chest", d: P("M98 76 C88 73 74 74 62 80 C58 88 58 98 62 106 C68 115 80 120 92 119 C96 119 98 117 98 114 Z"), l: P("M98 82 C88 82 76 84 64 90", "M98 92 C88 92 76 95 62 100", "M96 103 C86 105 76 106 64 106", "M94 113 C86 114 78 113 70 111") },
-    { m: "obliques", d: P("M88 126 C82 128 76 132 72 140 C70 150 70 166 71 180 C78 182 84 182 88 178 C86 162 87 142 88 126 Z"), l: P("M84 132 C78 140 76 156 78 176", "M80 130 C75 140 74 156 75 178") },
-    { m: "serratus", d: P("M60 108 L68 110 L66 116 L61 114 Z", "M62 119 L70 120 L68 126 L63 125 Z", "M64 129 L71 130 L70 136 L65 135 Z", "M66 139 L72 140 L71 146 L67 145 Z") },
-    { m: "biceps", d: P("M47 110 C54 114 54 130 51 148 C48 153 43 153 41 148 C39 134 40 120 47 110 Z"), l: P("M47 114 C49 126 48 138 46 148", "M44 120 C43 130 43 140 44 148") },
-    { m: "brachialis", d: P("M40 124 C38 134 38 144 40 152 L43 150 C42 140 43 130 44 122 Z") },
-    { m: "forearm_f", d: P("M48 150 C51 160 47 176 38 194 L33 192 C33 176 37 160 42 150 Z"), l: P("M44 154 C43 168 39 180 35 190", "M47 156 C45 170 42 182 38 192") },
-    { m: "abs", d: P("M99 121 L91 121 C89 121 89 123 89 125 L89 134 C89 136 91 137 93 137 L99 137 Z", "M99 139 L91 139 C89 139 89 141 89 143 L89 152 C89 154 91 155 93 155 L99 155 Z", "M99 157 L91 157 C89 157 89 159 89 161 L89 169 C89 171 91 172 93 172 L99 172 Z", "M99 174 L92 174 C90 174 90 176 90 178 L91 184 C92 186 95 187 99 187 Z") },
-    { m: "hipflex", d: P("M88 188 C83 190 77 192 72 194 C71 198 73 202 78 202 C86 203 93 205 99 208 L99 200 C95 196 91 192 88 188 Z"), l: P("M86 192 C80 195 76 198 74 200") },
-    { m: "adductors", d: P("M99 208 C96 220 94 238 93 258 C90 258 89 246 90 236 C91 224 94 214 99 208 Z"), l: P("M96 214 C94 228 92 242 92 254") },
-    { m: "quads", d: P("M69 202 C65 226 65 256 68 282 C71 288 76 288 79 284 C79 262 79 236 81 208 C77 204 73 202 69 202 Z", "M92 218 C95 232 95 256 91 280 C89 288 85 292 82 290 C84 274 88 254 92 218 Z", "M82 206 C86 206 90 208 92 214 C92 238 89 262 85 286 C82 288 80 288 79 284 C80 262 80 236 82 206 Z"), l: P("M72 210 C70 234 70 258 72 278", "M86 214 C87 238 85 262 83 282", "M80 210 C79 236 79 262 80 284") },
-    { m: "tibialis", d: P("M72 304 C77 308 79 332 79 354 L76 376 C73 374 71 352 70 332 C69 318 70 310 72 304 Z"), l: P("M74 312 C75 332 75 350 74 368") }
-  ],
-  back: [
-    { m: "neck", d: P("M91 48 C94 55 97 62 99 70 L95 70 C92 62 89 55 87 50 Z"), l: P("M93 54 C95 60 97 66 98 69") },
-    { m: "traps", d: P("M99 52 C93 60 80 67 62 73 C62 81 68 90 78 98 C88 106 95 116 99 132 Z"), l: P("M97 60 C88 70 78 78 66 80", "M99 80 C92 88 86 96 80 100", "M99 100 C96 108 96 118 98 128") },
-    { m: "delt_r", d: P("M60 74 C53 74 46 79 43 88 C41 96 42 104 45 111 C50 113 56 107 59 98 C61 90 62 82 60 74 Z"), l: P("M56 78 C52 88 50 98 49 108") },
-    { m: "lats", d: P("M66 114 C63 128 68 146 76 158 C84 168 92 172 99 174 L99 138 C90 134 82 126 76 114 C72 108 68 110 66 114 Z"), l: P("M72 118 C72 134 80 150 92 162", "M78 118 C80 132 86 146 96 156") },
-    { m: "rhomboids", d: P("M99 100 L87 96 C85 106 85 116 87 124 L99 130 Z"), l: P("M98 104 L88 102", "M98 112 L87 110", "M98 120 L87 118") },
-    { m: "teres", d: P("M84 98 C76 96 69 100 67 108 C67 114 72 118 78 116 C84 112 86 104 84 98 Z", "M67 116 C64 120 64 126 67 130 C72 130 77 126 78 118 C74 120 70 120 67 116 Z"), l: P("M78 99 C72 102 70 108 72 114") },
-    { m: "triceps", d: P("M47 110 C54 114 54 130 51 150 C48 155 43 155 41 150 C39 134 40 120 47 110 Z"), l: P("M47 114 C49 128 48 142 45 152", "M43 120 C42 132 42 144 43 152") },
-    { m: "forearm_e", d: P("M48 150 C51 160 47 176 38 194 L33 192 C33 176 37 160 42 150 Z"), l: P("M44 154 C43 168 39 180 35 190", "M47 156 C45 170 42 182 38 192") },
-    { m: "lowback", d: P("M99 132 C93 134 89 142 89 156 C89 168 92 178 97 186 L99 190 Z"), l: P("M95 138 C92 148 92 160 95 176") },
-    { m: "glutes", d: P("M99 190 C92 188 84 194 74 200 C70 210 74 228 84 232 C92 234 98 228 99 220 Z"), l: P("M96 200 C88 202 80 208 78 218", "M98 214 C92 218 86 224 84 230") },
-    { m: "gmed", d: P("M92 184 C84 182 75 186 71 194 C72 199 80 200 88 198 C92 196 93 190 92 184 Z"), l: P("M88 188 C82 188 76 190 73 194") },
-    { m: "adductors", d: P("M99 224 C98 240 96 256 94 272 L91 270 C93 254 95 240 96 228 Z") },
-    { m: "hamstrings", d: P("M84 232 C75 236 69 254 69 276 C71 288 78 294 84 292 C91 290 93 276 93 254 C93 244 90 236 88 232 Z"), l: P("M82 238 C80 256 80 274 82 290", "M76 244 C73 258 73 274 75 286") },
-    { m: "calves", d: P("M72 298 C66 306 64 324 68 342 C70 348 77 348 80 342 C82 326 80 308 78 298 Z", "M80 298 C88 302 92 318 90 338 C88 346 83 348 80 342 C79 328 80 310 80 298 Z"), l: P("M80 302 C80 318 80 332 80 342", "M72 306 C70 320 72 332 74 340", "M87 308 C88 320 86 332 84 340") },
-    { m: "soleus", d: P("M71 346 C70 360 72 374 75 386 L85 386 C88 374 88 360 87 346 C83 352 75 352 71 346 Z"), l: P("M80 352 C80 364 80 376 80 384") }
-  ]
+// Anatomía detallada (estilo atlas): superficial en la mitad izquierda, capa profunda en la derecha.
+// Cada estructura hereda el color del grupo funcional "p" (los 27 grupos del ranking); p=null → hueso/tendón/cara (neutro).
+function buildAnat() {
+// ---- helpers (también irán dentro de la app) ----
+function sm(p, closed) {   // lista [[x,y],...] -> trazo suave (Catmull-Rom -> Bézier)
+  const n = p.length, f = v => Math.round(v * 10) / 10; if (n < 2) return "";
+  let d = "M" + f(p[0][0]) + " " + f(p[0][1]);
+  const g = i => closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const a = g(i - 1), b = g(i), c = g(i + 1), e = g(i + 2);
+    d += "C" + f(b[0] + (c[0] - a[0]) / 6) + " " + f(b[1] + (c[1] - a[1]) / 6) + " " + f(c[0] - (e[0] - b[0]) / 6) + " " + f(c[1] - (e[1] - b[1]) / 6) + " " + f(c[0]) + " " + f(c[1]);
+  }
+  return d + (closed ? "Z" : "");
+}
+const pairs = a => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+const Z = (...a) => sm(pairs(a), true), Lc = (...a) => sm(pairs(a), false);
+// Miembros: centro y semiancho por altura. strip() dibuja un músculo como franja con vientre.
+const LIMB = {
+  arm:   [[48, 104, 9.5], [46, 125, 8.5], [43.5, 148, 7]],
+  fore:  [[43, 150, 7], [39, 172, 6.6], [34, 196, 6]],
+  thigh: [[80.5, 205, 16.5], [80.5, 230, 16.5], [80.5, 262, 15.5], [81, 288, 14.5]],
+  shank: [[80, 300, 13.5], [79, 320, 14], [78.2, 340, 14.2], [78, 360, 12], [78.5, 380, 10.5], [77.7, 400, 11]]
 };
+function limbAt(L, y) { const a = LIMB[L]; if (y <= a[0][1]) return a[0]; for (let i = 1; i < a.length; i++) if (y <= a[i][1]) { const k = (y - a[i - 1][1]) / (a[i][1] - a[i - 1][1]); return [0, 1, 2].map(j => a[i - 1][j] + (a[i][j] - a[i - 1][j]) * k); } return a[a.length - 1]; }
+function strip(L, y0, y1, u0, u1, o = {}) {
+  u0 -= 0.04; u1 += 0.04;   // u: -1 borde exterior .. +1 borde interior
+  const N = 8, tp = o.tp || 0.5, kk = Math.log(0.5) / Math.log(tp), bl = Math.max(0.32, o.bl == null ? 0.32 : o.bl), A = [], B = [];
+  const env = s => bl + (1 - bl) * Math.pow(Math.sin(Math.PI * Math.pow(s, kk)), 0.4);
+  for (let i = 0; i <= N; i++) { const s = i / N, y = y0 + (y1 - y0) * s, [cx, , hw] = limbAt(L, y), e = env(s), mid = (u0 + u1) / 2, w = (u1 - u0) / 2;
+    const sh = (o.sh || 0) * Math.sin(Math.PI * s);   // desplazamiento lateral (diagonales)
+    A.push([cx + (mid - w * e + sh) * hw, y]); B.push([cx + (mid + w * e + sh) * hw, y]); }
+  const pts = A.concat(B.reverse()), lines = [];
+  const nl = o.nl == null ? 2 : o.nl;
+  for (let k = 1; k <= nl; k++) { const f = k / (nl + 1), P = []; for (let i = 1; i < N; i++) { const s = i / N, y = y0 + (y1 - y0) * s, [cx, , hw] = limbAt(L, y), e = env(s), mid = (u0 + u1) / 2, w = (u1 - u0) / 2, sh = (o.sh || 0) * Math.sin(Math.PI * s);
+      P.push([cx + (mid + w * e * (2 * f - 1) + sh) * hw, y]); } lines.push(sm(P, false)); }
+  return { d: sm(pts, true), l: lines };
+}
+function ribbon(pts, w) {   // cinta de ancho w siguiendo una polilínea (sartorio, grácil...)
+  const A = [], B = [], n = pts.length;
+  pts.forEach((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, s = w / 2 * (0.45 + 0.55 * Math.sin(Math.PI * (i + .5) / n));
+    A.push([p[0] + nx * s, p[1] + ny * s]); B.push([p[0] - nx * s, p[1] - ny * s]); });
+  return { d: sm(A.concat(B.reverse()), true), l: [sm(pts, false)] };
+}
+
+const AF = [];
+const E = (arr, p, n, la, sh, h, l) => { const o = typeof sh === "string" ? { d: sh, l: l || [] } : sh; arr.push({ p, n, la, h: h || "b", d: o.d, l: o.l || (l || []) }); };
+const F = (...a) => E(AF, ...a);
+/* ---- tendones y huesos (neutros, debajo) ---- */
+F(null, "Linea alba", "Linea alba", Z(100.6,121, 99.6,121, 99.6,190, 100.6,190), "b");
+F(null, "Esternón", "Sternum", Z(100,73, 97.5,76, 97.8,92, 98.5,118, 100,121), "b");
+F(null, "Clavícula", "Clavicula", ribbon([[99,74.5],[88,72.5],[76,74],[63,78]], 2.6), "b");
+F(null, "Rótula", "Patella", Z(81,288, 85.5,289.5, 86,296, 81,300, 76,296, 76.5,289.5), "b");
+/* ---- cabeza y cuello ---- */
+F(null, "Frontal", "M. frontalis", Z(100,8, 93,9, 88,13, 86.5,19.5, 93,18.5, 100,17.5), "b", [Lc(97,10, 95,17), Lc(92,11, 90,18)]);
+F(null, "Temporal", "M. temporalis", Z(86,19.5, 88,17.5, 90.5,20, 90,26, 87.5,28.5, 85.5,24), "b");
+F(null, "Orbicular de los ojos", "M. orbicularis oculi", Z(89,25, 92,23, 96,24, 97.5,27, 94.5,29.5, 90.5,28.5), "b");
+F(null, "Nasal", "M. nasalis", Z(100,26, 98,27, 97,33, 100,34.5), "b");
+F(null, "Cigomático mayor", "M. zygomaticus major", Z(88,30, 91,30.5, 96.5,37, 94.5,39, 89.5,34), "b");
+F(null, "Masetero", "M. masseter", Z(86.5,32, 89.5,33.5, 90.5,41, 88,45.5, 85.5,41), "b");
+F(null, "Orbicular de la boca", "M. orbicularis oris", Z(100,38, 96.5,38.5, 94,40.5, 97,43, 100,43.5), "b");
+F(null, "Mentoniano", "M. mentalis", Z(100,45, 96.5,45, 95.5,48.5, 100,50), "b");
+F("neck", "Platisma", "Platysma", Z(93,47.5, 96.5,50, 97,60, 90,64, 85.5,56, 88,50), "b", [Lc(94,50, 91,60), Lc(90,50, 88,58)]);
+F("neck", "Esternocleidomastoideo", "M. sternocleidomastoideus", Z(89.5,47, 92,48.5, 97.5,60, 99.2,68, 96.5,70, 92.5,62, 89,50), "b", [Lc(91,49, 97,66)]);
+/* ---- trapecio (superficial) ---- */
+F("traps", "Trapecio · fibras superiores", "M. trapezius (pars descendens)", Z(93,57, 88.5,62, 76,68, 63,73, 61,77, 72,76.5, 86,72.5, 95.5,70), "s", [Lc(91,60, 78,70), Lc(88,64, 68,75)]);
+/* ---- pectorales ---- */
+F("chest", "Pectoral mayor · clavicular", "M. pectoralis major (pars clavicularis)", Z(99,75, 88,73.5, 76,75.5, 66,79.5, 60,85, 66,90, 78,88.5, 90,86, 99,84), "s", [Lc(97,78, 66,84), Lc(95,82, 70,88)]);
+F("chest", "Pectoral mayor · esternocostal", "M. pectoralis major (pars sternocostalis)", Z(99,86.5, 88,89.5, 77,92, 66,93, 60,90, 59,97, 62,105, 69,111, 79,115, 90,117, 98.5,115), "s", [Lc(97,90, 64,96), Lc(97,98, 64,102), Lc(96,106, 68,108), Lc(94,112, 74,112)]);
+F("chest", "Pectoral menor", "M. pectoralis minor", Z(80,86, 66,84, 63,92, 66,100, 74,100, 78,94), "d", [Lc(78,89, 66,90)]);
+F("chest", "Esternocleidopectoral · pectoral (porción abdominal)", "Pars abdominalis", Z(70,108, 62,106, 66,113, 74,116), "s");
+/* ---- deltoides ---- */
+F("delt_f", "Deltoides · porción anterior", "M. deltoideus (pars clavicularis)", Z(60.5,74.5, 53,74, 46.5,78.5, 43.5,86, 42.5,95, 44.5,104, 49,102.5, 55,97, 59,89, 62,81), "b", [Lc(56,78, 50,100), Lc(52,77, 47,96)]);
+F("delt_s", "Deltoides · porción lateral", "M. deltoideus (pars acromialis)", Z(50.5,75, 45,78, 41.5,86, 40.5,96, 42.5,106, 45,109, 45,98, 47.5,89, 52,81), "b", [Lc(48,80, 44,102)]);
+/* ---- serrato y costillas ---- */
+const SER = [[62,110, 69.5,112, 71,117.5, 63,116.5], [63.5,119, 71.5,120, 73,125.5, 65,124.5], [65,127.5, 73,128.5, 74,134, 67,133], [66.5,136, 74,137, 75,142.5, 68,141.5], [68,144.5, 75,145.5, 75.5,151, 69.5,150]];
+SER.forEach((p, i) => F("serratus", "Serrato anterior · digitación " + (i + 1), "M. serratus anterior", Z(...p), "s"));
+F("obliques", "Intercostales externos", "Mm. intercostales externi", Z(80,100, 90,99, 96,111, 86,113), "d", [Lc(82,102, 90,102), Lc(83,106, 92,106), Lc(84,110, 94,110)]);
+/* ---- abdomen ---- */
+F("obliques", "Oblicuo externo", "M. obliquus externus abdominis", Z(73,151, 78,140, 84,133, 89,134.5, 89.5,155, 89,172, 85,182, 78,188.5, 70,189, 68.5,172, 70,159), "s", [Lc(84,138, 74,172), Lc(81,143, 72,176), Lc(87,150, 80,182), Lc(76,150, 72,160)]);
+F("obliques", "Oblicuo interno", "M. obliquus internus abdominis", Z(86,128, 78,136, 72,150, 70,172, 76,186, 86,184, 90,172, 90,140), "d", [Lc(88,134, 76,176), Lc(84,132, 73,160)]);
+F("abs", "Transverso del abdomen", "M. transversus abdominis", Z(90,128, 84,136, 80,150, 80,172, 86,182, 91,178), "d", [Lc(88,136, 84,176), Lc(86,142, 84,170)]);
+const RA = [[121,135, 122.5,127, 135], [137,151, 138,144, 151], [153,167, 154,160, 167.5], [169,185, 170,177, 190]];
+F("abs", "Recto abdominal · segmento 1", "M. rectus abdominis", Z(99.2,122, 93,121.3, 90.5,124.5, 90.3,131, 91,135.4, 99.2,135.4), "s");
+F("abs", "Recto abdominal · segmento 2", "M. rectus abdominis", Z(99.2,137.4, 91,137.4, 90.3,142, 90.6,148, 91.5,151.4, 99.2,151.4), "s");
+F("abs", "Recto abdominal · segmento 3", "M. rectus abdominis", Z(99.2,153.4, 91.5,153.4, 90.5,158, 90.8,164, 92,167.6, 99.2,167.6), "s");
+F("abs", "Recto abdominal · segmento 4", "M. rectus abdominis", Z(99.2,169.6, 92,169.6, 90.8,175, 92.5,183, 96.5,189, 99.2,191), "s");
+F("abs", "Recto abdominal (capa profunda)", "M. rectus abdominis", Z(99.2,122, 91,121.5, 90.3,140, 90.8,165, 93,181, 99.2,191), "d", [Lc(95,124, 95,186)]);
+F("abs", "Piramidal", "M. pyramidalis", Z(99.2,192, 95.5,196, 97,202, 99.2,203), "s");
+/* ---- cadera ---- */
+F("hipflex", "Psoas ilíaco", "M. iliopsoas", Z(86,190, 92,194, 95,201, 91,208, 86.5,204, 83.5,196), "b", [Lc(88,192, 91,204)]);
+F("hipflex", "Tensor de la fascia lata", "M. tensor fasciae latae", Z(69,192, 76,191, 79,202, 77,214, 71,213, 68,203), "b", [Lc(74,194, 74,210)]);
+F("hipflex", "Psoas mayor", "M. psoas major", Z(88,178, 92,185, 93,198, 89,206, 85,198, 85,186), "d");
+F("gmed", "Glúteo medio (borde anterior)", "M. gluteus medius", Z(66,190, 72,186, 78,189, 74,196, 68,198), "s");
+F("gmed", "Glúteo mínimo", "M. gluteus minimus", Z(66,192, 74,190, 79,196, 74,202, 68,200), "d");
+/* ---- brazo ---- */
+const arm = (y0, y1, u0, u1, o) => strip("arm", y0, y1, u0, u1, o), fa = (y0, y1, u0, u1, o) => strip("fore", y0, y1, u0, u1, o), th = (y0, y1, u0, u1, o) => strip("thigh", y0, y1, u0, u1, o), sh = (y0, y1, u0, u1, o) => strip("shank", y0, y1, u0, u1, o);
+F("biceps", "Bíceps braquial · cabeza larga", "M. biceps brachii (caput longum)", arm(104, 148, -0.85, 0.05, { tp: .42, nl: 2 }), "b");
+F("biceps", "Bíceps braquial · cabeza corta", "M. biceps brachii (caput breve)", arm(106, 148, 0.0, 0.8, { tp: .42, nl: 2 }), "b");
+F("brachialis", "Braquial", "M. brachialis", arm(124, 152, -1, -0.35, { tp: .55, nl: 1, bl: .3 }), "b");
+F("brachialis", "Coracobraquial", "M. coracobrachialis", arm(104, 128, 0.55, 1.05, { tp: .5, nl: 1, bl: .1 }), "d");
+F("triceps", "Tríceps · cabeza larga (borde interno)", "M. triceps brachii", arm(108, 148, 0.7, 1.12, { tp: .4, nl: 1, bl: .2 }), "b");
+F("triceps", "Tríceps · cabeza lateral (borde externo)", "M. triceps brachii", arm(106, 140, -1.1, -0.7, { tp: .4, nl: 1, bl: .2 }), "b");
+F("triceps", "Tríceps · cabeza medial", "M. triceps brachii (caput mediale)", arm(130, 152, 0.1, 0.8, { tp: .6, nl: 1 }), "d");
+/* ---- antebrazo (cara anterior) ---- */
+F("forearm_f", "Braquiorradial", "M. brachioradialis", fa(150, 184, -1.05, -0.45, { tp: .3, nl: 1, bl: .1 }), "b");
+F("forearm_f", "Pronador redondo", "M. pronator teres", fa(148, 168, -0.45, 0.35, { tp: .35, nl: 1, bl: .05, sh: .15 }), "b");
+F("forearm_f", "Flexor radial del carpo", "M. flexor carpi radialis", fa(152, 192, -0.45, 0.0, { tp: .3, nl: 1, bl: .08 }), "b");
+F("forearm_f", "Palmar largo", "M. palmaris longus", fa(154, 192, -0.05, 0.25, { tp: .3, nl: 0, bl: .05 }), "b");
+F("forearm_f", "Flexor superficial de los dedos", "M. flexor digitorum superficialis", fa(154, 190, 0.2, 0.62, { tp: .4, nl: 1, bl: .1 }), "b");
+F("forearm_f", "Flexor cubital del carpo", "M. flexor carpi ulnaris", fa(152, 192, 0.6, 1.08, { tp: .4, nl: 1, bl: .1 }), "b");
+F("forearm_f", "Flexor profundo de los dedos", "M. flexor digitorum profundus", fa(160, 190, -0.2, 0.55, { tp: .5, nl: 1, bl: .15 }), "d");
+F("forearm_f", "Pronador cuadrado", "M. pronator quadratus", fa(186, 196, -0.7, 0.7, { tp: .5, nl: 0, bl: .6 }), "d");
+F("forearm_f", "Eminencia tenar", "Thenar", Z(29.5,199, 34,197.5, 36,202, 33,207, 28.5,204.5), "b");
+F("forearm_f", "Eminencia hipotenar", "Hypothenar", Z(37,198, 40.5,199, 41,204, 38.5,207, 36,203), "b");
+/* ---- muslo ---- */
+F(null, "Tracto iliotibial", "Tractus iliotibialis", th(206, 290, -1.02, -0.86, { tp: .5, nl: 0, bl: .9 }), "b");
+F("quads", "Recto femoral", "M. rectus femoris", th(208, 282, -0.42, 0.3, { tp: .45, nl: 2, bl: .06 }), "s");
+F("quads", "Vasto intermedio", "M. vastus intermedius", th(220, 284, -0.5, 0.3, { tp: .5, nl: 2, bl: .15 }), "d");
+F("quads", "Vasto lateral", "M. vastus lateralis", th(222, 288, -1.0, -0.35, { tp: .45, nl: 2, bl: .12 }), "b");
+F("quads", "Vasto medial", "M. vastus medialis", th(244, 292, 0.15, 0.98, { tp: .65, nl: 2, bl: .08 }), "b");
+F("quads", "Sartorio", "M. sartorius", ribbon([[70,190],[80,208],[89,232],[94,258],[93,284]], 5.2), "s");
+F("adductors", "Pectíneo", "M. pectineus", Z(92,203, 98.5,205.5, 97,215, 91,213), "b");
+F("adductors", "Aductor largo", "M. adductor longus", Z(99.5,208, 94.5,210, 91.5,224, 93,242, 97.5,235, 99.5,220), "b", [Lc(97,212, 95,236)]);
+F("adductors", "Aductor corto", "M. adductor brevis", Z(98,214, 92,218, 90.5,230, 95,228, 98,222), "d");
+F("adductors", "Aductor mayor", "M. adductor magnus", Z(99,224, 93,236, 91,256, 94,276, 97,262, 99,240), "d");
+F("adductors", "Grácil", "M. gracilis", ribbon([[98.5,208],[97,232],[95.5,262],[94,292]], 3.6), "s");
+/* ---- pierna (cara anterior) ---- */
+F("tibialis", "Tibial anterior", "M. tibialis anterior", sh(304, 386, 0.0, 0.62, { tp: .3, nl: 2, bl: .04 }), "s");
+F("tibialis", "Extensor largo de los dedos", "M. extensor digitorum longus", sh(306, 388, -0.55, 0.0, { tp: .35, nl: 1, bl: .06 }), "s");
+F("tibialis", "Extensor largo del dedo gordo", "M. extensor hallucis longus", sh(340, 396, -0.15, 0.2, { tp: .55, nl: 0, bl: .1 }), "d");
+F("tibialis", "Peroneo largo", "M. peroneus longus", sh(304, 372, -1.05, -0.5, { tp: .3, nl: 1, bl: .06 }), "b");
+F("tibialis", "Peroneo corto", "M. peroneus brevis", sh(346, 398, -1.0, -0.6, { tp: .6, nl: 0, bl: .15 }), "b");
+F("calves", "Gemelo medial (borde)", "M. gastrocnemius (caput mediale)", sh(300, 348, 0.55, 1.08, { tp: .35, nl: 1, bl: .1 }), "b");
+F("soleus", "Sóleo (borde lateral)", "M. soleus", sh(322, 372, -1.08, -0.78, { tp: .45, nl: 0, bl: .1 }), "b");
+F("tibialis", "Tibial posterior", "M. tibialis posterior", sh(322, 380, 0.4, 0.9, { tp: .4, nl: 1, bl: .08 }), "d");
+F(null, "Retináculo extensor del tobillo", "Retinaculum", Z(70,385, 88,385, 88.2,388.5, 69.8,388.5), "b");
+F(null, "Pie · extensor corto de los dedos", "M. extensor digitorum brevis", Z(70,394, 78,392, 86,396, 88,403, 78,408, 68,404), "b", [Lc(72,396, 70,404), Lc(78,396, 78,406), Lc(84,398, 86,404)]);
+
+const AB = [];
+const B = (...a) => E(AB, ...a);
+/* neutros */
+B(null, "Columna vertebral", "Columna vertebralis", Z(100.5,56, 99.5,56, 99.5,196, 100.5,196), "b");
+B(null, "Aponeurosis epicraneal", "Galea aponeurotica", Z(100,7, 90,9, 86,18, 87.5,27, 100,27), "b");
+B(null, "Omóplato", "Scapula", Z(86,86, 70,84, 66,92, 67,104, 74,116, 82,108, 86,96), "d");
+B(null, "Cresta ilíaca", "Os ilium", Z(99,194, 84,184, 70,186, 66,194, 74,200, 99,204), "d");
+/* cabeza y cuello */
+B(null, "Occipital", "M. occipitalis", Z(100,12, 93,13, 88.5,19, 90,26, 100,25.5), "b", [Lc(97,14, 95,24), Lc(92,15, 91,23)]);
+B(null, "Temporal (parte posterior)", "M. temporalis", Z(86,19.5, 88,17.5, 90.5,20, 90,26, 87.5,28.5, 85.5,24), "b");
+B("neck", "Esplenio de la cabeza", "M. splenius capitis", Z(96.5,36, 92.5,34.5, 90,41, 93.5,55, 99,66, 99,52), "d", [Lc(95,38, 98,60)]);
+B("neck", "Semiespinoso de la cabeza", "M. semispinalis capitis", Z(99.3,36, 96.8,38, 97.4,56, 99.3,64), "d");
+B("neck", "Elevador de la escápula", "M. levator scapulae", Z(88.5,53, 85,62, 79,72, 83,73.5, 90,63), "d", [Lc(87,56, 82,70)]);
+B("neck", "Esternocleidomastoideo", "M. sternocleidomastoideus", Z(87,36, 90,38, 91.5,48, 88.5,47), "b");
+/* trapecio y hombro */
+B("traps", "Trapecio · fibras superiores", "M. trapezius (pars descendens)", Z(99.3,40, 93,43, 90.5,54, 79,65, 64,73, 66,78, 80,73.5, 92,70, 99.3,69), "s", [Lc(97,46, 90,64), Lc(94,54, 76,70)]);
+B("traps", "Trapecio · fibras medias", "M. trapezius (pars transversa)", Z(99.3,73, 88,72.5, 77,75, 64,78, 66,86.5, 78,86.5, 90,86.5, 99.3,87), "s", [Lc(98,76, 70,80), Lc(98,82, 70,84)]);
+B("traps", "Trapecio · fibras inferiores", "M. trapezius (pars ascendens)", Z(99.3,88.5, 89,88.5, 78,91, 75,99, 85,108, 93,120, 99.3,135), "s", [Lc(98,92, 80,94), Lc(98,104, 84,100), Lc(98,118, 90,110)]);
+B("rhomboids", "Romboides menor", "M. rhomboideus minor", Z(99.2,79, 92,80, 89,86, 99.2,87), "d", [Lc(98,82, 91,84)]);
+B("rhomboids", "Romboides mayor", "M. rhomboideus major", Z(99.2,89, 88.5,90, 86,100, 89.5,113, 99.2,109), "d", [Lc(98,92, 89,98), Lc(98,100, 88,106)]);
+B("teres", "Supraespinoso", "M. supraspinatus", Z(86,80, 74,78, 66,80.5, 69,86, 80,88, 87,87), "d", [Lc(84,83, 70,83)]);
+B("delt_r", "Deltoides · porción posterior", "M. deltoideus (pars spinalis)", Z(60.5,74.5, 52,74, 46,79, 42.5,88, 41.5,98, 44,108, 50,106, 56,100, 60,91), "b", [Lc(56,78, 49,102), Lc(52,77, 45,96)]);
+B("delt_s", "Deltoides · porción lateral (borde)", "M. deltoideus (pars acromialis)", Z(50,75, 45,78, 41,86, 40,96, 42,106, 45,108, 45,97, 47.5,88, 52,80), "b");
+B("teres", "Infraespinoso", "M. infraspinatus", Z(85,89.5, 74,89, 67,94.5, 67.5,102, 77,108, 85,104, 86,96), "s", [Lc(84,92, 72,98), Lc(84,98, 74,104)]);
+B("teres", "Redondo menor", "M. teres minor", Z(66,101, 73,100, 77,106, 71,108.5, 65.5,106), "s");
+B("teres", "Redondo mayor", "M. teres major", Z(64.5,107, 72,108.5, 79,114, 77,121, 68,119, 63.5,113), "s", [Lc(66,110, 75,117)]);
+/* espalda y lumbares */
+B("lats", "Dorsal ancho", "M. latissimus dorsi", Z(99.3,175, 90,172, 81,161, 72,146, 66,128, 64,118, 70,114.5, 78,122, 88,132, 99.3,138), "s", [Lc(96,170, 70,122), Lc(90,168, 68,130), Lc(84,160, 66,124)]);
+B("lowback", "Serrato posterior inferior", "M. serratus posterior inferior", Z(98.8,140, 89,142, 83,151, 85,158, 98.8,154), "d", [Lc(96,143, 88,150)]);
+B("lowback", "Espinoso", "M. spinalis", Z(98.9,92, 96.6,92, 96.4,150, 98.9,172), "d");
+B("lowback", "Longísimo", "M. longissimus", Z(96.3,95, 92.6,95, 92,150, 93,184, 96.3,186), "d", [Lc(94.5,100, 94,180)]);
+B("lowback", "Iliocostal", "M. iliocostalis", Z(92.4,100, 87.6,102, 85.6,150, 87.6,184, 92,182), "d", [Lc(90,106, 89,178)]);
+B("lowback", "Cuadrado lumbar", "M. quadratus lumborum", Z(90.5,160, 86,160, 84,182, 89.5,184), "d");
+B("lowback", "Fascia toracolumbar y erector espinal", "Fascia thoracolumbaris", Z(99.3,134, 90,137, 87,152, 87,170, 91,184, 99.3,193), "s", [Lc(96,140, 96,188), Lc(92,142, 91,184)]);
+B("obliques", "Oblicuo externo (borde posterior)", "M. obliquus externus abdominis", Z(73,141, 68.5,152, 69.5,170, 71.5,185, 78,183, 77,161, 75,148), "s");
+/* glúteos y cadera */
+B("gmed", "Glúteo medio", "M. gluteus medius", Z(66,189.5, 72,185, 82,185, 90,189, 80,194.5, 70,199.5), "s", [Lc(80,187, 72,194)]);
+B("gmed", "Glúteo mínimo", "M. gluteus minimus", Z(68,192, 78,188, 86,192, 78,200, 70,200), "d");
+B("glutes", "Glúteo mayor", "M. gluteus maximus", Z(99.3,193, 90,191, 80,195, 72.5,202, 69.5,213, 72.5,227, 82,235, 92,237, 99.3,229), "s", [Lc(96,198, 78,214), Lc(97,208, 78,224), Lc(98,218, 84,230)]);
+B("glutes", "Piriforme", "M. piriformis", Z(97,201, 88,201, 78,207, 80,212, 90,209, 97,208), "d");
+B("glutes", "Gemelos superior e inferior y obturador", "Mm. gemelli", Z(84,211, 76,214, 76,219, 85,217), "d");
+B("glutes", "Cuadrado femoral", "M. quadratus femoris", Z(88,219, 77,221, 77,228, 88,227), "d");
+/* brazo */
+B("triceps", "Tríceps · cabeza larga", "M. triceps brachii (caput longum)", arm(106, 146, -0.05, 0.9, { tp: .4, nl: 2 }), "b");
+B("triceps", "Tríceps · cabeza lateral", "M. triceps brachii (caput laterale)", arm(106, 140, -1.0, 0.05, { tp: .4, nl: 2 }), "b");
+B("triceps", "Tríceps · cabeza medial", "M. triceps brachii (caput mediale)", arm(126, 152, -0.5, 0.6, { tp: .55, nl: 1 }), "d");
+B("triceps", "Ancóneo", "M. anconeus", Z(40,149.5, 46,148, 48,154, 42,157), "b");
+B("brachialis", "Braquial (borde lateral)", "M. brachialis", arm(126, 150, -1.1, -0.7, { tp: .5, nl: 0 }), "b");
+/* antebrazo (cara posterior) */
+B("forearm_e", "Braquiorradial", "M. brachioradialis", fa(150, 178, -1.08, -0.62, { tp: .3, nl: 1 }), "b");
+B("forearm_e", "Extensor radial largo del carpo", "M. extensor carpi radialis longus", fa(152, 180, -0.7, -0.2, { tp: .3, nl: 1 }), "b");
+B("forearm_e", "Extensor radial corto del carpo", "M. extensor carpi radialis brevis", fa(154, 184, -0.45, 0.0, { tp: .35, nl: 1 }), "b");
+B("forearm_e", "Extensor común de los dedos", "M. extensor digitorum", fa(156, 192, -0.05, 0.45, { tp: .4, nl: 2 }), "b");
+B("forearm_e", "Extensor del meñique", "M. extensor digiti minimi", fa(158, 190, 0.4, 0.68, { tp: .4, nl: 0 }), "b");
+B("forearm_e", "Extensor cubital del carpo", "M. extensor carpi ulnaris", fa(156, 194, 0.62, 1.08, { tp: .4, nl: 1 }), "b");
+B("forearm_e", "Abductor largo del pulgar", "M. abductor pollicis longus", fa(168, 194, -0.6, 0.05, { tp: .5, nl: 0, sh: -.15 }), "d");
+B("forearm_e", "Supinador", "M. supinator", fa(150, 168, -0.8, 0.1, { tp: .4, nl: 1 }), "d");
+B("forearm_e", "Interóseos dorsales", "Mm. interossei dorsales", Z(30,198, 34,197, 35,205, 31,206), "b");
+B("forearm_e", "Interóseos dorsales", "Mm. interossei dorsales", Z(36,198, 40,199, 40.5,205, 37,206), "b");
+/* muslo (cara posterior) */
+B(null, "Tracto iliotibial", "Tractus iliotibialis", th(206, 290, -1.02, -0.86, { tp: .5, nl: 0, bl: .9 }), "b");
+B("adductors", "Aductor mayor", "M. adductor magnus", th(222, 280, 0.45, 1.05, { tp: .4, nl: 2 }), "b");
+B("hamstrings", "Bíceps femoral · cabeza larga", "M. biceps femoris (caput longum)", th(228, 290, -1.0, -0.15, { tp: .42, nl: 2 }), "s");
+B("hamstrings", "Bíceps femoral · cabeza corta", "M. biceps femoris (caput breve)", th(252, 290, -0.9, -0.2, { tp: .5, nl: 1 }), "d");
+B("hamstrings", "Semitendinoso", "M. semitendinosus", th(228, 292, -0.2, 0.5, { tp: .4, nl: 2 }), "s");
+B("hamstrings", "Semimembranoso", "M. semimembranosus", th(236, 290, 0.3, 0.98, { tp: .5, nl: 2 }), "b");
+B("adductors", "Grácil", "M. gracilis", ribbon([[98.5,208],[97,232],[95.5,262],[94,292]], 3.6), "s");
+B("hamstrings", "Poplíteo", "M. popliteus", Z(78,298, 88,300, 90,309, 80,307), "d");
+/* pierna (cara posterior) */
+B("soleus", "Sóleo", "M. soleus", sh(318, 380, -0.95, 0.95, { tp: .45, nl: 2, bl: .5 }), "b");
+B("calves", "Gemelo lateral", "M. gastrocnemius (caput laterale)", sh(298, 350, -1.0, 0.0, { tp: .35, nl: 2, bl: .4 }), "s");
+B("calves", "Gemelo medial", "M. gastrocnemius (caput mediale)", sh(298, 352, 0.0, 1.05, { tp: .38, nl: 2, bl: .4 }), "s");
+B("calves", "Plantar", "M. plantaris", sh(300, 330, -0.5, -0.1, { tp: .4, nl: 0 }), "d");
+B("tibialis", "Tibial posterior", "M. tibialis posterior", sh(326, 384, -0.1, 0.55, { tp: .4, nl: 1 }), "d");
+B("tibialis", "Flexor largo de los dedos", "M. flexor digitorum longus", sh(330, 388, 0.4, 0.92, { tp: .4, nl: 1 }), "d");
+B("tibialis", "Flexor largo del dedo gordo", "M. flexor hallucis longus", sh(338, 394, -0.55, 0.0, { tp: .5, nl: 1 }), "d");
+B("tibialis", "Peroneo largo", "M. peroneus longus", sh(306, 372, -1.06, -0.62, { tp: .3, nl: 1 }), "b");
+B(null, "Tendón de Aquiles", "Tendo calcaneus", ribbon([[78,346],[78,372],[78,396]], 5.2), "b");
+B(null, "Calcáneo", "Calcaneus", Z(72,396, 84,396, 87,404, 79,409, 70,405), "b");
+
+  return { front: AF, back: AB };
+}
+let ANAT = null, clipN = 0;
 // Escala: gris (sin trabajar) → rojo claro → rojo → magenta → morado (mucho trabajo).
 function ratio(v, mode) { if (v <= 0.05) return 0; if (mode === "all") return Math.min(1, Math.log(1 + v) / Math.log(601)); if (mode === "s") return Math.min(1, v / 8); return Math.min(1, v / 25); }
 function heatColor(v, mode) {
@@ -873,12 +1061,17 @@ function heatColor(v, mode) {
   return `hsl(${Math.round(h)} ${Math.round(s)}% ${Math.round(l)}%)`;
 }
 function bodyMap(side, vals, mode, interactive) {
-  const rk = mode === "rank", mir = x => x + `<g transform="matrix(-1 0 0 1 200 0)">${x}</g>`;
-  const g = SHAPES[side].map(s => {
-    const v = vals[s.m], fill = rk ? rankFill(v) : heatColor(v || 0, mode), dim = "", glow = !PMAX && rk && v >= 9 ? `filter:drop-shadow(0 0 3px ${RANKS[v][1]});` : "";
-    return `<g class="mus ${selMuscle === s.m ? "sel" : ""}" data-m="${s.m}" ${interactive ? 'tabindex="0" role="button"' : ""} aria-label="${MUSCLES[s.m]}" style="fill:${fill};${dim}${glow}"><title>${MUSCLES[s.m]}</title><g>${mir(s.d)}</g>${PMAX ? "" : `<g class="shade">${mir(s.d)}</g>`}${PERF ? "" : `<g class="dl">${mir(s.l || "")}</g>`}</g>`;
+  const rk = mode === "rank", MR = '<g transform="matrix(-1 0 0 1 200 0)">';
+  ANAT = ANAT || buildAnat();
+  const cid = "cl" + (++clipN), dd = s => s.d ? `<path d="${s.d}"/>` + `${MR}<path d="${s.d}"/></g>` : "", ll = s => { const p = s.l.join(" "); return p ? `<path d="${p}"/>${MR}<path d="${p}"/></g>` : ""; };
+  const g = ANAT[side].filter(s => s.h !== "d").map(s => {
+    const nm = s.n + " · " + s.la, body = dd(s);
+    if (!s.p) return `<g class="ns"><title>${nm}</title>${body}</g>`;
+    const v = vals[s.p], fill = rk ? rankFill(v) : heatColor(v || 0, mode);
+    return `<g class="mus ${selMuscle === s.p ? "sel" : ""}" data-m="${s.p}" data-d="${s.n}" data-l="${s.la}" ${interactive ? 'tabindex="0" role="button"' : ""} aria-label="${nm}" style="fill:${fill};stroke:${fill}"><title>${nm}</title><g class="rim">${body}</g><g class="mf">${body}</g>${PMAX ? "" : `<g class="shade">${body}</g>`}${PERF ? "" : `<g class="dl">${ll(s)}</g>`}</g>`;
   }).join("");
-  return `<svg viewBox="0 0 200 420" class="body" role="img" aria-label="Cuerpo ${side === "front" ? "de frente" : "de espaldas"}"><defs><radialGradient id="sh" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>${side === "front" ? SILF : SILB}${g}</svg>`;
+  const clip = PMAX ? "" : `<clipPath id="${cid}"><path d="${OUT}"/><path d="${OUT}" transform="matrix(-1 0 0 1 200 0)"/></clipPath>`;
+  return `<svg viewBox="0 0 200 420" class="body" role="img" aria-label="Cuerpo ${side === "front" ? "de frente" : "de espaldas"}"><defs><radialGradient id="sh" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>${clip}</defs>${side === "front" ? SILF : SILB}<g${PMAX ? "" : ` clip-path="url(#${cid})"`}>${g}</g><g class="sil"><path class="o" d="${OUT.slice(0, -2)}"/><path class="o" d="${OUT.slice(0, -2)}" transform="matrix(-1 0 0 1 200 0)"/></g></svg>`;
 }
 const levelLabel = (t, mode) => mode === "week" ? (t < .5 ? "Sin trabajar" : t < 6 ? "Poco" : t < 15 ? "Medio" : t < 25 ? "Mucho" : "Al límite") : (t < 1 ? "Sin estrenar" : t < 10 ? "Despertando" : t < 50 ? "Entrenado" : t < 150 ? "Fuerte" : t < 400 ? "Muy fuerte" : "Élite");
 
@@ -1206,7 +1399,7 @@ function renderBody() {
   const prs = Object.entries(state.pr).filter(([id, x]) => x.r >= 0 && EXD[id]).sort((a, b) => b[1].r - a[1].r || b[1].m - a[1].m);
   const legend = rk ? `<div class="rgrid">${RANKS.map((r, i) => `<div>${badge(i, 34)}<small>${r[0]}</small></div>`).join("")}</div><p class="muted note center">Color oscuro: sin rango todavía.</p>`
     : `<div class="legend"></div><div class="legend-l"><span>Sin trabajar</span><span>Poco</span><span>Rojo: mucho</span><span>Morado: al límite</span></div>`;
-  app.innerHTML = `<h1>🧬 Mi cuerpo</h1><p class="muted">${BODY_MUSCLES.length} músculos. Cada músculo se pinta con el color de su rango, el de tu mejor ejercicio para él. Los rangos son iguales para todos y no dependen de tu peso.</p>
+  app.innerHTML = `<h1>🧬 Mi cuerpo</h1><p class="muted">Atlas anatómico con +140 estructuras (toca una para ver su nombre en español y latín). Se pinta con el color del rango de su grupo (${BODY_MUSCLES.length} grupos), el de tu mejor ejercicio. Los rangos son iguales para todos y no dependen de tu peso.</p>
     <div class="card"><div class="bodies"><figure>${bodyMap("front", vals, bodyMode, true)}<figcaption>FRENTE</figcaption></figure><figure>${bodyMap("back", vals, bodyMode, true)}<figcaption>ESPALDA</figcaption></figure></div>${legend}</div>
     <div class="card"><div class="rk-hero">${badge(gen, 56)}<div><h3>Rango general: ${rankName(gen)}</h3><small>${ranked} de ${BODY_MUSCLES.length} músculos con rango</small></div></div></div>
     <p class="muted note center">👆 Toca un músculo para ver su rango y qué ejercicios lo suben.</p>
@@ -1217,8 +1410,8 @@ function renderBody() {
       <p class="muted note">${maxB > 0.02 ? `El grupo que menos trabajas es <b>${low[0]}</b>. Un físico equilibrado reparte el trabajo entre empuje, tirón, pierna y core.` : "Entrena para ver tu equilibrio entre grupos."}</p></div>
     <details class="card"><summary><b>${forgotten.length ? `😴 Sin trabajar esta semana (${forgotten.length})` : "🎉 Has trabajado todo el cuerpo esta semana"}</b></summary>${forgotten.length ? `<div class="chips">${forgotten.map(m => `<button class="chip" data-m="${m}">${MUSCLES[m]}</button>`).join("")}</div>` : ""}</details>`;
   $$("[data-mode]").forEach(b => b.onclick = () => { bodyMode = b.dataset.mode; renderBody(); drawNav(); });
-  const pick = m => { selMuscle = m; $$(".mus").forEach(g => g.classList.toggle("sel", g.dataset.m === m)); showMuscle(m); };
-  $$("svg.body .mus").forEach(g => { g.onclick = () => pick(g.dataset.m); g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(g.dataset.m); } }; });
+  const pick = (m, det, la) => { selMuscle = m; detName = det ? [det, la] : null; $$(".mus").forEach(g => g.classList.toggle("sel", g.dataset.m === m)); showMuscle(m); };
+  $$("svg.body .mus").forEach(g => { g.onclick = () => pick(g.dataset.m, g.dataset.d, g.dataset.l); g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(g.dataset.m, g.dataset.d, g.dataset.l); } }; });
   $$(".chip[data-m]").forEach(b => b.onclick = () => pick(b.dataset.m));
 }
 const p_goalAes = () => state.profile?.goal === "aesthetic";
@@ -1227,7 +1420,7 @@ function showMuscle(m) {
   const list = EXS.filter(a => eqOK(a[0]) && a[7][m] >= 0.5 && LADD[a[0]] && a[2] !== "cardio").sort((x, y) => y[7][m] - x[7][m]).slice(0, 4);
   const lastTxt = last ? new Date(last).toLocaleDateString("es", { day: "numeric", month: "short" }) : "nunca";
   const rn = a => { const x = state.pr[a[0]]; return x && x.r >= 0 ? "🏅 " + RANKS[x.r][0] : "Sin rango"; };
-  openModal(`<div class="rk-hero">${badge(mr, 56)}<div><h3>${MUSCLES[m]}</h3><b>${mr >= 0 ? "Rango " + RANKS[mr][0] : "Sin rango todavía"}</b></div></div>
+  openModal(`<div class="rk-hero">${badge(mr, 56)}<div><h3>${MUSCLES[m]}</h3>${detName ? `<small class="muted"><b>${detName[0]}</b> <i>${detName[1]}</i></small><br>` : ""}<b>${mr >= 0 ? "Rango " + RANKS[mr][0] : "Sin rango todavía"}</b></div></div>
     <p class="note">Esta semana: <b>${levelLabel(w, "week")}</b> · Histórico: <b>${levelLabel(t, "all")}</b> · Último entreno: <b>${lastTxt}</b></p>
     ${w > 18 ? '<p class="note" style="color:var(--gold)">⚠️ Muy cargado: dale 48 h de descanso para recuperar.</p>' : w < 0.5 ? '<p class="note">💤 Lleva tiempo sin trabajarse. ¡Toca darle caña!</p>' : ""}
     <p class="note muted">Para subir de rango, mejora estos ejercicios:</p>
