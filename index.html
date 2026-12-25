@@ -15,6 +15,14 @@
 html[data-skin="light"]{color-scheme:light;--grey:#aaa498;--bg:#efe8dc;--card:#fbf8f2;--line:#d9cfbf;--ink:#1d1812;--muted:#665d50;--field:#fff;--sil:#ddd4c4;--green-s:#d9f3e4;--red-s:#fde1e3}
 html[data-skin="fire"]{--bg:#100503;--card:#1d0e0a;--line:#5a2616;--field:#140704;--sil:#2b140d;--accent:#ff3d00;--accent2:#ffc400}
 html[data-skin="neon"]{--bg:#000;--card:#06130c;--line:#0c6b32;--field:#000;--sil:#0a1f12;--accent:#00ff9c;--accent2:#00d1ff;--ink:#c8ffe0;--muted:#5fc98a}
+html[data-skin="ocean"]{--bg:#04101a;--card:#0a1c2b;--line:#18405e;--field:#06141f;--sil:#0e2638;--accent:#1fb6ff;--accent2:#2be0c8;--ink:#e6f4ff;--muted:#7fa5c0;--none:#12304a}
+html[data-skin="sunset"]{--bg:#150a1c;--card:#221030;--line:#4e2a63;--field:#190c24;--sil:#2d1a3d;--accent:#ff4f81;--accent2:#ffb347;--ink:#fff0f5;--muted:#b394c0;--none:#3a2250}
+html[data-skin="forest"]{--bg:#070f0a;--card:#0e1b13;--line:#25492f;--field:#09130d;--sil:#14281b;--accent:#4caf50;--accent2:#c6e04a;--ink:#eaf5e6;--muted:#86a68b;--none:#1b3324}
+html[data-skin="cyber"]{--bg:#0a0612;--card:#150b24;--line:#4a1f7a;--field:#0d0719;--sil:#1f1038;--accent:#b44cff;--accent2:#00e5ff;--ink:#f1e8ff;--muted:#9d86c4;--none:#2a1648}
+html[data-skin="gold"]{--bg:#0b0a07;--card:#16130c;--line:#4a3d1a;--field:#0e0c07;--sil:#221d10;--accent:#e0b13a;--accent2:#fff0a8;--ink:#f7f0dc;--muted:#a89b78;--none:#2e2713}
+html[data-skin="amoled"]{--bg:#000;--card:#0b0b0b;--line:#222;--field:#000;--sil:#141414;--accent:#ff5a1f;--accent2:#ffb020;--none:#1c1c1c}
+html[data-skin="ice"]{color-scheme:light;--grey:#9fb3c4;--bg:#e8f1f8;--card:#fafdff;--line:#c6d8e6;--ink:#10202e;--muted:#52697c;--field:#fff;--sil:#d3e2ee;--accent:#1e88e5;--accent2:#00bcd4;--green-s:#d6f3e6;--red-s:#fde1e3;--none:#cddbe7}
+html[data-skin="sakura"]{color-scheme:light;--grey:#c0a9b3;--bg:#fbeef2;--card:#fffafb;--line:#efcfda;--ink:#2a1620;--muted:#7a5566;--field:#fff;--sil:#f1dae2;--accent:#e91e63;--accent2:#ff9a8b;--green-s:#d9f3e4;--red-s:#fde1e3;--none:#ecd6de}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.45;font-weight:500;padding-bottom:96px}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
@@ -249,6 +257,8 @@ html.pmax *,html.pmax *::before,html.pmax *::after{animation:none!important;tran
 html.pmax svg.fig .fb{display:none}html.pmax svg.fig .fa{opacity:1}
 html.pmax .badge.locked{opacity:.4}html.pmax .overlay{background:rgba(0,0,0,.7)}
 html.pmax body,html.pmax #app{background-image:none!important}html.pmax body::before{display:none}
+.pvs{display:flex;flex-direction:column;gap:6px;margin-top:10px}.pv{display:grid;grid-template-columns:78px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 8%,var(--card));color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit}.pv b{grid-row:1/3;align-self:center;font-size:.8rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.04em}.pv span{font-weight:700;font-size:.9rem}.pv small{color:var(--muted);font-size:.74rem}
+.wer{margin-top:10px}.wer b{font-size:.85rem}.wer .field{margin-top:3px}.wer small{display:block;margin-top:2px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -401,6 +411,37 @@ const NEWEX = [
   ["bailar", "Bailar o aeróbic", "cardio", "m", 5.5, 1, 20, { calves: .3, quads: .3, glutes: .3, heart: 1 }]
 ];
 EXS.push(...NEWEX);
+EXS.push(
+  ["press_inc", "Press inclinado con mancuernas", "fuerza", "r", 4.5, 4, 10, {"chest": 1, "delt_f": 0.8, "triceps": 0.5, "serratus": 0.2}],
+  ["press_suelo", "Press de suelo con mancuernas", "fuerza", "r", 4, 3, 10, {"chest": 1, "triceps": 0.7, "delt_f": 0.5}],
+  ["remo_mano", "Remo a una mano con mancuerna", "fuerza", "r", 4.5, 3, 10, {"lats": 1, "rhomboids": 0.6, "teres": 0.5, "biceps": 0.5, "delt_r": 0.4, "traps": 0.3}],
+  ["sent_gob", "Sentadilla goblet", "fuerza", "r", 5, 3, 12, {"quads": 1, "glutes": 0.8, "adductors": 0.3, "abs": 0.3, "lowback": 0.2, "hamstrings": 0.3}],
+  ["rdl_manc", "Peso muerto rumano con mancuernas", "fuerza", "r", 5, 3, 10, {"hamstrings": 1, "glutes": 0.9, "lowback": 0.6, "forearm_f": 0.3, "traps": 0.2}],
+  ["fran_manc", "Press francés con mancuerna", "fuerza", "r", 3.5, 3, 12, {"triceps": 1}],
+  ["arnold", "Press Arnold", "fuerza", "r", 5, 3, 10, {"delt_f": 1, "delt_s": 0.8, "triceps": 0.5, "traps": 0.3}],
+  ["front_raise", "Elevaciones frontales", "fuerza", "r", 3.5, 3, 12, {"delt_f": 1, "delt_s": 0.3, "serratus": 0.2}],
+  ["zanc_manc", "Zancadas con mancuernas", "fuerza", "r", 5.5, 3, 12, {"quads": 1, "glutes": 0.9, "adductors": 0.4, "gmed": 0.5, "hamstrings": 0.4}],
+  ["swing", "Swing con kettlebell o mancuerna", "fuerza", "r", 7, 3, 15, {"glutes": 1, "hamstrings": 0.8, "lowback": 0.5, "delt_f": 0.3, "abs": 0.3, "forearm_f": 0.3, "heart": 0.6}],
+  ["thruster", "Thruster con mancuernas", "fuerza", "r", 7, 3, 10, {"quads": 0.8, "glutes": 0.7, "delt_f": 0.8, "delt_s": 0.5, "triceps": 0.5, "abs": 0.3, "heart": 0.7}],
+  ["curl_conc", "Curl concentrado", "fuerza", "r", 3.5, 3, 12, {"biceps": 1, "brachialis": 0.5, "forearm_f": 0.2}],
+  ["cruce", "Cruce de poleas", "fuerza", "r", 3.5, 3, 12, {"chest": 1, "delt_f": 0.4, "serratus": 0.2}],
+  ["remo_polea", "Remo en polea baja", "fuerza", "r", 5, 3, 12, {"lats": 1, "rhomboids": 0.7, "teres": 0.5, "biceps": 0.4, "delt_r": 0.4, "traps": 0.3}],
+  ["curl_pred", "Curl en banco predicador", "fuerza", "r", 3.5, 3, 12, {"biceps": 1, "brachialis": 0.4, "forearm_f": 0.2}],
+  ["tri_polea", "Extensión de tríceps en polea", "fuerza", "r", 3.5, 3, 12, {"triceps": 1}],
+  ["hip_barra", "Hip thrust con barra", "fuerza", "r", 5, 4, 10, {"glutes": 1, "hamstrings": 0.4, "gmed": 0.4, "adductors": 0.2}],
+  ["rdl_barra", "Peso muerto rumano con barra", "fuerza", "r", 5.5, 3, 8, {"hamstrings": 1, "glutes": 0.9, "lowback": 0.7, "forearm_f": 0.3, "traps": 0.3}],
+  ["press_inc_b", "Press inclinado en barra o máquina", "fuerza", "r", 5, 4, 8, {"chest": 1, "delt_f": 0.8, "triceps": 0.6, "serratus": 0.2}],
+  ["dom_neg", "Dominadas negativas (bajada lenta)", "fuerza", "r", 5, 3, 5, {"lats": 1, "biceps": 0.7, "brachialis": 0.5, "forearm_f": 0.5, "teres": 0.4}],
+  ["dom_neu", "Dominadas con agarre neutro", "fuerza", "r", 6, 3, 6, {"lats": 1, "biceps": 0.8, "brachialis": 0.7, "forearm_f": 0.4, "teres": 0.5, "rhomboids": 0.4}],
+  ["flex_arq", "Flexiones arqueras", "fuerza", "r", 4.5, 3, 6, {"chest": 1, "triceps": 0.6, "delt_f": 0.6, "serratus": 0.3, "abs": 0.3}],
+  ["plancha_inv", "Plancha invertida", "core", "m", 3.3, 3, 0.5, {"glutes": 0.8, "hamstrings": 0.6, "lowback": 0.7, "delt_r": 0.3, "abs": 0.3}],
+  ["puente_march", "Puente de glúteo marchando", "fuerza", "r", 3.5, 3, 16, {"glutes": 1, "hamstrings": 0.5, "abs": 0.4, "gmed": 0.3}],
+  ["zanc_cam", "Zancadas caminando", "fuerza", "r", 5, 3, 20, {"quads": 1, "glutes": 0.8, "hamstrings": 0.4, "adductors": 0.3, "gmed": 0.4, "calves": 0.2}],
+  ["crunch_inv", "Crunch inverso", "core", "r", 3.5, 3, 15, {"abs": 1, "hipflex": 0.5, "obliques": 0.2}],
+  ["pistol_as", "Sentadilla a una pierna asistida", "fuerza", "r", 5, 3, 6, {"quads": 1, "glutes": 0.8, "gmed": 0.5, "adductors": 0.3, "abs": 0.3, "calves": 0.2}],
+  ["good_morning", "Buenos días (bisagra de cadera)", "fuerza", "r", 3, 3, 15, {"lowback": 0.8, "hamstrings": 0.8, "glutes": 0.6}],
+  ["sprint", "Sprints en el sitio", "cardio", "m", 9, 3, 0.5, {"quads": 0.6, "calves": 0.6, "hipflex": 0.7, "glutes": 0.4, "heart": 1}]
+);
 const GYM = new Set(["press", "aperturas", "pullover", "militar", "laterales", "pajaros", "fondos", "triceps", "dominadas", "remo", "jalon", "facepull", "curl", "martillo", "wrist", "wristext", "encogimientos", "sentadilla", "sumo", "prensa", "extension", "pesomuerto", "femoral", "talones", "hiperext", "natacion", "bici", "remoerg"]);
 // Equipo: el usuario marca lo que tiene; cada ejercicio declara qué necesita (todas las etiquetas; "a|b" = una de las dos). Suelo y cuerpo siempre cuentan. "gym" lo cubre todo.
 const EQN = [["barra", "🔩", "Barra de dominadas"], ["manc", "🏋️", "Mancuernas, kettlebell o discos"], ["banco", "🛋️", "Banco de pesas"], ["mueble", "🪑", "Silla, mesa o sofá"], ["peso", "🎒", "Mochila o botellas (peso casero)"], ["comba", "🪢", "Comba"], ["escal", "🪜", "Escalón o escaleras"], ["gym", "🏢", "Gimnasio completo (máquinas y barras)"]];
@@ -416,6 +457,8 @@ const eqList = () => { const p = state.profile; return p ? (Array.isArray(p.equi
 const eqOK = id => { const own = new Set(eqList()); return own.has("gym") || reqOf(id).every(t => t.split("|").some(x => own.has(x))); };
 const routineOK = r => r.items.every(i => eqOK(i[0]));
 const eqSummary = () => { const l = eqList(); return l.includes("gym") ? "Gimnasio completo" : l.length ? l.map(k => ({ barra: "barra", manc: "mancuernas", banco: "banco", mueble: "muebles", peso: "peso casero", comba: "comba", escal: "escalón" })[k] || k).join(", ") : "Solo suelo y cuerpo"; };
+Object.assign(REQ, {"press_inc": ["manc", "banco"], "press_suelo": ["manc"], "remo_mano": ["manc"], "sent_gob": ["manc"], "rdl_manc": ["manc"], "fran_manc": ["manc"], "arnold": ["manc"], "front_raise": ["manc"], "zanc_manc": ["manc"], "swing": ["manc"], "thruster": ["manc"], "curl_conc": ["manc"], "dom_neg": ["barra"], "dom_neu": ["barra"]});
+["cruce","remo_polea","curl_pred","tri_polea","hip_barra","rdl_barra","press_inc_b"].forEach(g => GYM.add(g));
 const EXD = {}; EXS.forEach(a => EXD[a[0]] = { id: a[0], n: a[1], cat: a[2], t: a[3], met: a[4], s: a[5], v: a[6], m: a[7] });
 const ROUTINES = [
   { id: "full", n: "Cuerpo completo", ico: "🧍", lvl: "Principiante · ~35 min", items: [["sentadilla", 3, 12], ["flexiones", 3, 10], ["remo", 3, 10], ["puente", 3, 15], ["plancha", 3, 0.5]] },
@@ -463,6 +506,21 @@ ROUTINES.push(
   { id: "n_est_v", n: "Estética sin equipo: espalda y hombros", ico: "🪞", lvl: "Estética · ~30 min", goal: "aesthetic", items: [["ytw", 4, 12], ["flex_pike", 4, 8], ["superman", 3, 12], ["flex_ser", 3, 12], ["birddog", 3, 12]] },
   { id: "n_est_a", n: "Estética sin equipo: abdomen", ico: "🎽", lvl: "Estética · ~20 min", goal: "aesthetic", items: [["hollow", 3, 0.5], ["bici_abs", 3, 20], ["vups", 3, 12], ["plank_touch", 3, 16], ["escaladores", 3, 0.5], ["lateral", 2, 0.5]] },
   { id: "n_detalle", n: "Sin equipo: músculos olvidados", ico: "🔬", lvl: "Detalle · ~25 min", items: [["cuello", 3, 0.25], ["caminar_talones", 3, 0.5], ["puntas", 3, 20], ["flex_ser", 3, 12], ["ytw", 3, 12]] }
+);
+ROUTINES.push(
+  { id: "m_arms", n: "Mancuernas: brazos y hombros", ico: "💪", lvl: "Con mancuernas · ~35 min", items: [["arnold", 3, 10], ["curl_conc", 3, 12], ["fran_manc", 3, 12], ["front_raise", 3, 12], ["martillo", 3, 12]] },
+  { id: "m_glute", n: "Mancuernas: pierna y glúteo", ico: "🍑", lvl: "Con mancuernas · ~40 min", items: [["sent_gob", 4, 12], ["rdl_manc", 3, 10], ["zanc_manc", 3, 12], ["sumo", 3, 12], ["gemelos", 3, 15]] },
+  { id: "m_metab", n: "Mancuernas: metabólico", ico: "⚡", lvl: "Con mancuernas · ~25 min", items: [["swing", 4, 15], ["thruster", 3, 10], ["zanc_manc", 3, 12], ["burpees", 3, 0.5], ["escaladores", 3, 0.5]] },
+  { id: "mb_chest", n: "Mancuernas y banco: pecho", ico: "🛋️", lvl: "Mancuernas + banco · ~40 min", items: [["press_inc", 4, 10], ["press", 3, 10], ["aperturas", 3, 12], ["fran_manc", 3, 12], ["flexiones", 2, 12]] },
+  { id: "m_floor", n: "Mancuernas: empuje en el suelo", ico: "🧱", lvl: "Con mancuernas · ~30 min", items: [["press_suelo", 4, 10], ["arnold", 3, 10], ["front_raise", 3, 12], ["fran_manc", 3, 12], ["flexiones", 2, 12]] },
+  { id: "m_back2", n: "Mancuernas: espalda", ico: "🦍", lvl: "Con mancuernas · ~35 min", items: [["remo_mano", 4, 10], ["rdl_manc", 3, 10], ["pullover", 3, 12], ["pajaros", 3, 15], ["encogimientos", 3, 15]] },
+  { id: "b_prog", n: "Barra: progresión de dominadas", ico: "🧗", lvl: "Con barra de dominadas · ~30 min", items: [["dom_neg", 4, 5], ["dom_neu", 3, 5], ["dom_sup", 3, 5], ["colgado", 3, 0.5], ["rodillas_col", 3, 10]] },
+  { id: "n_adv", n: "Sin material: avanzado", ico: "🥋", lvl: "Calistenia · ~35 min", items: [["flex_arq", 4, 6], ["pistol_as", 3, 6], ["zanc_cam", 3, 20], ["plancha_inv", 3, 0.5], ["crunch_inv", 3, 15]] },
+  { id: "n_legs2", n: "Sin material: pierna y glúteo plus", ico: "🔥", lvl: "Suelo · ~35 min", items: [["zanc_cam", 3, 20], ["puente_march", 3, 16], ["cossack", 3, 10], ["good_morning", 3, 15], ["gem1", 3, 15]] },
+  { id: "n_cardio", n: "Sin material: cardio intenso", ico: "💨", lvl: "Cardio · ~20 min", items: [["sprint", 4, 0.5], ["highknee", 3, 1], ["skater", 3, 1], ["burpees", 3, 0.5], ["escaladores", 3, 0.5]] },
+  { id: "g_cable", n: "Gym: espalda y brazos con poleas", ico: "🏢", lvl: "Gimnasio · ~50 min", items: [["remo_polea", 4, 12], ["jalon", 3, 12], ["facepull", 3, 15], ["curl_pred", 3, 12], ["tri_polea", 3, 12]] },
+  { id: "g_glute", n: "Gym: glúteo fuerte", ico: "🍑", lvl: "Gimnasio · ~50 min", items: [["hip_barra", 4, 10], ["rdl_barra", 3, 8], ["prensa", 3, 12], ["zanc_manc", 3, 12], ["gemelos", 3, 15]] },
+  { id: "g_chest", n: "Gym: pecho completo", ico: "🏋️", lvl: "Gimnasio · ~50 min", items: [["press", 4, 8], ["press_inc_b", 3, 8], ["cruce", 3, 12], ["fondos", 3, 8], ["tri_polea", 3, 12]] }
 );
 const fmtVal = ex => v => ex.t === "r" ? v + " reps" : v < 1 ? Math.round(v * 60) + " s" : num(v) + " min";
 const TIPS = {
@@ -677,9 +735,16 @@ Object.assign(FIG, {
   wallsit: { a: "30,20 32,34 34,62 38,48 44,58 62,62 62,80", b: "30,20 32,34 34,62 40,48 46,58 62,62 62,80", p: ["raw:<line class='pr' x1='22' y1='4' x2='22' y2='80'/>", "floor:80"] },
   rdl1: { a: "60,20 60,32 60,54 60,43 60,56 60,68 60,80", b: "30,44 40,46 66,54 40,58 40,70 68,68 68,82", p: ["floor:82"] },
   donkey: { a: "30,46 38,50 72,50 38,64 38,76 72,68 80,78", b: "30,46 38,50 72,50 38,64 38,76 86,54 98,44", p: ["floor:80"] },
+  highknee: { a: "60,14 60,26 60,50 70,38 76,28 50,38 46,48 74,48 70,62 60,66 60,82", b: "60,14 60,26 60,50 50,38 46,48 70,38 76,28 60,66 60,82 74,48 70,62", p: ["floor:82"] },
+  sprint: { a: "62,16 60,28 58,50 70,38 78,34 48,38 40,44 72,46 80,58 56,68 46,80", b: "62,16 60,28 58,50 48,38 40,44 70,38 78,34 56,68 46,80 72,46 80,58", p: ["floor:82"] },
   escaladores: { a: "22,46 30,52 68,56 30,68 42,68 88,64 104,70", b: "22,46 30,52 68,56 30,68 42,68 50,62 38,70", p: ["floor:72"] }
 });
 const FALIAS = { dom_sup: "dominadas", flex_diam: "flexiones", flex_decl: "flexiones", fondos_silla: "fondos", flex_ser: "flexiones", remo_toalla: "remo_mesa", ytw: "superman", curl_mochila: "curl", farmer: "caminar", wrist_bot: "wrist", wristext_bot: "wristext", lat_bot: "laterales", encog_moch: "encogimientos", martillo_moch: "martillo", sent_pc: "sentadilla", sent_bulg: "zancadas", sent_salto: "sentadilla", puente1: "puente", hipthrust: "puente", gem1: "gemelos", cossack: "sumo", hydrant: "patada", caminar_talones: "puntas", stepup: "zancadas", talones_pc: "talones", bici_abs: "crunch", vups: "piernas", deadbug: "piernas", hollow: "plancha", birddog: "superman", plank_touch: "plancha", shadow: "tijeras", skater: "tijeras", highknee: "correr", stairs: "caminar", bailar: "caminar" };
+Object.assign(LADD, {"press_inc": ["kg", 30, 260], "press_suelo": ["kg", 20, 200], "remo_mano": ["kg", 15, 120], "sent_gob": ["kg", 16, 200], "rdl_manc": ["kg", 30, 300], "fran_manc": ["kg", 6, 70], "arnold": ["kg", 10, 100], "front_raise": ["kg", 4, 40], "zanc_manc": ["kg", 16, 200], "swing": ["kg", 8, 60], "thruster": ["kg", 10, 120], "curl_conc": ["kg", 6, 50], "cruce": ["kg", 10, 100], "remo_polea": ["kg", 35, 220], "curl_pred": ["kg", 8, 80], "tri_polea": ["kg", 10, 100], "hip_barra": ["kg", 40, 400], "rdl_barra": ["kg", 40, 350], "press_inc_b": ["kg", 30, 260], "dom_neg": ["r", 1, 30], "dom_neu": ["r", 1, 60], "flex_arq": ["r", 2, 60], "plancha_inv": ["s", 15, 600], "puente_march": ["r", 8, 200], "zanc_cam": ["r", 8, 200], "crunch_inv": ["r", 8, 250], "pistol_as": ["r", 2, 60], "good_morning": ["r", 10, 300], "sprint": ["min", 1, 45]});
+Object.assign(BWR, {"press_inc": 0.45, "press_suelo": 0.4, "remo_mano": 0.3, "sent_gob": 0.3, "rdl_manc": 0.55, "fran_manc": 0.12, "arnold": 0.2, "front_raise": 0.07, "zanc_manc": 0.3, "swing": 0.2, "thruster": 0.2, "curl_conc": 0.1, "cruce": 0.25, "remo_polea": 0.5, "curl_pred": 0.15, "tri_polea": 0.2, "hip_barra": 0.9, "rdl_barra": 0.6, "press_inc_b": 0.5});
+Object.assign(TIPS, {"press_inc": "Banco a 30°. Baja las mancuernas hasta la altura del pecho alto, codos a 45° del cuerpo, y empuja sin chocarlas arriba.", "press_suelo": "Tumbado en el suelo, baja hasta que los codos toquen el suelo (sin rebotar) y empuja arriba. Protege los hombros.", "remo_mano": "Apoya mano y rodilla en una silla o banco, espalda plana. Tira del codo hacia la cadera, sin girar el tronco.", "sent_gob": "Sujeta la mancuerna pegada al pecho. Baja con la espalda recta y los codos entre las rodillas; sube empujando el suelo.", "rdl_manc": "Rodillas casi estiradas, lleva la cadera atrás y baja las mancuernas pegadas a las piernas hasta notar el femoral. Espalda neutra.", "fran_manc": "Tumbado o de pie, baja la mancuerna detrás de la cabeza moviendo solo los codos; estira sin bloquear.", "arnold": "Empieza con las palmas hacia ti y gira las muñecas mientras empujas arriba. Baja controlando el giro.", "front_raise": "Sube las mancuernas al frente hasta la altura de los hombros, sin balanceo, y baja lento.", "zanc_manc": "Un paso largo al frente, baja la rodilla trasera casi al suelo y empuja con el talón delantero. Tronco recto.", "swing": "El movimiento nace en la cadera, no en los brazos: bisagra atrás y empuja la cadera adelante con fuerza para lanzar el peso al pecho.", "thruster": "Sentadilla con las mancuernas en los hombros y, al subir, aprovecha el impulso para empujarlas por encima de la cabeza.", "curl_conc": "Sentado, codo apoyado en la cara interna del muslo. Sube la mancuerna despacio, aprieta arriba y baja sin soltar.", "cruce": "Brazos casi estirados, junta las manos al frente como un abrazo y aprieta el pecho un segundo.", "remo_polea": "Pecho alto, espalda recta. Tira del agarre al abdomen juntando las escápulas y vuelve sin dejar que el peso te arrastre.", "curl_pred": "Brazos apoyados en el banco: sube sin despegar los codos y baja casi hasta estirar, controlando.", "tri_polea": "Codos pegados al cuerpo; empuja hacia abajo hasta estirar y sube despacio sin separar los codos.", "hip_barra": "Espalda alta en el banco, barra sobre la cadera. Empuja con los talones hasta alinear rodillas, cadera y hombros y aprieta el glúteo.", "rdl_barra": "Barra pegada a las piernas, cadera atrás, espalda neutra. Baja hasta sentir el femoral y vuelve empujando la cadera.", "press_inc_b": "Banco inclinado: baja al pecho alto con control y empuja en línea recta. Hombros hacia atrás y abajo.", "dom_neg": "Sube con un salto o una silla hasta tener la barbilla sobre la barra y baja en 4-5 segundos. Ideal para conseguir tu primera dominada.", "dom_neu": "Palmas enfrentadas (si tu barra lo permite): menos estrés en hombros y mucho trabajo de bíceps y braquial.", "flex_arq": "Manos muy separadas: baja hacia una mano manteniendo el otro brazo casi estirado. Alterna lados. Paso previo a la flexión a una mano.", "plancha_inv": "Sentado con las manos atrás, eleva la cadera hasta formar una línea recta de hombros a talones. Aguanta sin dejar caer la cadera.", "puente_march": "Sube la cadera y, manteniéndola arriba y nivelada, alterna subir una rodilla al pecho. Sin girar la pelvis.", "zanc_cam": "Avanza con cada zancada alternando piernas, tronco recto y rodilla delantera sobre el pie. Cuenta los pasos totales.", "crunch_inv": "Tumbado, rodillas al pecho y eleva la pelvis unos centímetros enrollando la zona baja. Sin tirar con las piernas ni con impulso.", "pistol_as": "Agárrate a un marco o una pared y baja a una pierna lo que puedas con control. Poco a poco irás necesitando menos ayuda.", "good_morning": "Manos detrás de la cabeza, rodillas ligeramente flexionadas: inclina el tronco llevando la cadera atrás con la espalda recta y vuelve.", "sprint": "Carrera explosiva en el sitio a máxima velocidad con braceo fuerte. 20-30 s y descansa el doble."});
+Object.assign(FALIAS, {"press_inc": "press", "press_suelo": "press", "remo_mano": "remo", "sent_gob": "sentadilla", "rdl_manc": "pesomuerto", "fran_manc": "triceps", "arnold": "militar", "front_raise": "laterales", "zanc_manc": "zancadas", "swing": "pesomuerto", "thruster": "sentadilla", "curl_conc": "curl", "cruce": "aperturas", "remo_polea": "remo", "curl_pred": "curl", "tri_polea": "triceps", "hip_barra": "puente", "rdl_barra": "pesomuerto", "press_inc_b": "press", "dom_neg": "dominadas", "dom_neu": "dominadas", "flex_arq": "flexiones", "plancha_inv": "plancha", "puente_march": "puente", "zanc_cam": "zancadas", "crunch_inv": "piernas", "pistol_as": "sentadilla", "good_morning": "pesomuerto", "sprint": "highknee"});
+["press_inc","remo_mano","fran_manc","arnold","front_raise","zanc_manc","curl_conc","press_suelo"].forEach(d => DBL.add(d));
 const pts = s => s.trim().split(/\s+/).map(q => q.split(",").map(Number));
 function drawPose(str, extra) {
   let P = pts(str);
@@ -908,10 +973,15 @@ function bodyComp(p) {
   return { bmi, bf, fat, lean: p.weight - fat, src };
 }
 function nutrition(p) {
-  const act = { 2: 1.3, 3: 1.375, 4: 1.45, 5: 1.525, 6: 1.6 }[p.days] || 1.375, tdee = Math.round(bmr(p) * act);
-  const adj = { lose: -0.18, aesthetic: -0.08, muscle: 0.1, health: 0 }[p.goal] || 0, kcal = Math.round(tdee * (1 + adj) / 10) * 10;
+  const act = { 2: 1.3, 3: 1.375, 4: 1.45, 5: 1.525, 6: 1.6 }[p.days] || 1.375, b = bmr(p), tdee = Math.round(b * act);
+  let kcal;
+  if (p.goal === "lose") {  // déficit real: ~0,5 kg/semana (550 kcal/día), nunca más de un 25 % ni por debajo de un mínimo seguro
+    const rate = Math.max(p.weight * .0025, Math.min(.5, p.weight * .01)), want = Math.round(rate * 7700 / 7), floor = Math.max(p.sex === "m" ? 1200 : 1500, Math.round(b * 1.0));
+    kcal = Math.max(tdee - want, Math.round(tdee * .75), floor); kcal = Math.min(kcal, tdee);
+  } else { const adj = { aesthetic: -0.12, muscle: 0.1, health: 0 }[p.goal] || 0; kcal = tdee * (1 + adj); }
+  kcal = Math.round(kcal / 10) * 10;
   const prot = Math.round(p.weight * ({ lose: 2, aesthetic: 2, muscle: 2, health: 1.4 }[p.goal] || 1.6)), fat = Math.round(p.weight * 0.9), carb = Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4));
-  return { tdee, kcal, prot, fat, carb, water: Math.round((p.weight * 0.035 + 0.4) * 4) / 4 };
+  return { tdee, kcal, prot, fat, carb, water: Math.round((p.weight * 0.035 + 0.4) * 4) / 4, deficit: tdee - kcal };
 }
 const GR = { "Empuje": "push", "Tirón": "pull", "Piernas y glúteo": "legs", "Core y cuello": "core" }, GRH = { "Empuje": "h_push", "Tirón": "h_pull", "Piernas y glúteo": "h_legs", "Core y cuello": "h_core" };
 const routineFor = n => ROUTINES.find(x => x.id === resolveKey(GR[n]));
@@ -953,7 +1023,7 @@ function confirmModal(title, text, label, fn) {
   openModal(`<h2 style="margin-top:0">${esc(title)}</h2><p class="muted">${esc(text)}</p><div class="row"><button class="btn ghost" id="mNo">Cancelar</button><button class="btn red" id="mOk">${esc(label)}</button></div>`);
   $("#mNo").onclick = closeModal; $("#mOk").onclick = () => { closeModal(); fn(); };
 }
-const ACCENTS = [["Violeta", "#8b6cff"], ["Azul", "#2f80ff"], ["Verde", "#2ec27e"], ["Rosa", "#ff4fa3"], ["Naranja", "#ff8a1f"], ["Rojo", "#ff4d4d"]];
+const ACCENTS = [["Violeta", "#8b6cff"], ["Azul", "#2f80ff"], ["Verde", "#2ec27e"], ["Rosa", "#ff4fa3"], ["Naranja", "#ff8a1f"], ["Rojo", "#ff4d4d"], ["Cian", "#18d4e8"], ["Lima", "#b6f23a"], ["Amarillo", "#ffd23f"], ["Blanco", "#e8e8ee"]];
 function applySkin() {
   document.documentElement.dataset.skin = state.skin;
   const r = document.documentElement.style;
@@ -1426,15 +1496,44 @@ const PSEQ = {
 };
 const GKEY = { "Empuje": "push", "Tirón": "pull", "Piernas y glúteo": "legs", "Core y cuello": "core" };
 const WD = ["L", "M", "X", "J", "V", "S", "D"], WDN = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+const routineById = id => ROUTINES.find(r => r.id === id) || (state.custom || []).map(r => ({ ico: "⭐", ...r })).find(r => r.id === id);
+const TPL_NAMES = { full: ["🧍", "Cuerpo completo"], push: ["💪", "Empuje (pecho, hombro, tríceps)"], pull: ["🦍", "Tirón (espalda y bíceps)"], legs: ["🦵", "Pierna y glúteo"], core: ["🎯", "Core"], hiit: ["🔥", "HIIT / cardio"], est_v: ["🪞", "Estética: espalda y hombros"], est_g: ["🍑", "Estética: glúteo y pierna"], est_a: ["🎽", "Estética: abdomen"], detalle: ["🔬", "Músculos olvidados"] };
+const entryRid = e => e.startsWith("k:") ? resolveKey(e.slice(2)) : e.slice(2);
+const entryRoutine = e => routineById(entryRid(e));
+// Estadísticas de una rutina: minutos, kcal estimadas y series por grupo muscular
+function routineStats(r) {
+  let min = 0, kcal = 0, n = 0; const g = {}; Object.keys(GROUPS).forEach(k => g[k] = 0);
+  r.items.forEach(([id, se, v]) => {
+    const ex = EXD[id]; if (!ex) return; n++;
+    const c = exCalc({ id, val: v, kg: 0, marks: Array(se).fill(false) }, 1, true); min += c.min; kcal += c.kcal;
+    Object.entries(GROUPS).forEach(([k, ms]) => { const w = ms.reduce((t, m) => t + (ex.m[m] || 0), 0); if (w >= .4) g[k] += se * Math.min(1, w); });
+  });
+  return { min: Math.round(min), kcal: Math.round(kcal), n, g };
+}
+function entryOpts(sel) {
+  const ks = Object.keys(TPL_NAMES).map(k => `<option value="k:${k}" ${sel === "k:" + k ? "selected" : ""}>${TPL_NAMES[k][0]} ${TPL_NAMES[k][1]}</option>`).join("");
+  const rs = ROUTINES.filter(routineOK).map(r => `<option value="r:${r.id}" ${sel === "r:" + r.id ? "selected" : ""}>${r.ico} ${esc(r.n)}</option>`).join("");
+  const cs = (state.custom || []).map(r => `<option value="c:${r.id}" ${sel === "c:" + r.id ? "selected" : ""}>⭐ ${esc(r.n)}</option>`).join("");
+  return `<option value="rest" ${!sel || sel === "rest" ? "selected" : ""}>😴 Descanso</option><optgroup label="Tipo de sesión (se adapta a tu equipo)">${ks}</optgroup>${cs ? `<optgroup label="Mis rutinas">${cs}</optgroup>` : ""}<optgroup label="Rutinas concretas">${rs}</optgroup>`;
+}
+const entryOf = x => x.key && !x.pick ? "k:" + x.key : x.pick || ("r:" + x.rid);
+function sessFromEntry(e, day) { const k = e.startsWith("k:") ? e.slice(2) : null; return { id: uid(), key: k || e, pick: k ? null : e, rid: entryRid(e), day, done: false, skipped: false }; }
 const routineOfKey = k => ROUTINES.find(r => r.id === resolveKey(k));
 function genPlan() {
+  if (Array.isArray(state.planTpl) && state.planTpl.length === 7 && state.planTpl.some(e => e && e !== "rest" && entryRoutine(e))) {
+    const sessions = state.planTpl.map((e, i) => e && e !== "rest" && entryRoutine(e) ? sessFromEntry(e, i) : null).filter(Boolean);
+    const wk = weekStart(); state.plan = { wk, sessions };
+    weekWorkouts().forEach(w => { const ss = sessions.find(x => !x.done && (routineById(x.rid) || {}).n === w.name); if (ss) { ss.done = true; ss.day = Math.max(0, Math.min(6, dayNum(w.day) - wk)); } });
+    if (state.tplFresh === wk) sessions.forEach(x => { if (!x.done && x.day < dayNum(dayStr()) - wk) x.skipped = true; });
+    planAdjust(); return;
+  }
   const n = Math.max(1, Math.min(6, Number(state.profile.days) || 3)), days = PDAYS[n], seq = (PSEQ[state.profile.goal] || PSEQ.health)[Math.max(2, n)].slice(0, n);
   const weak = Object.entries(GROUPS).map(([g, ms]) => ({ k: GKEY[g], v: ms.reduce((x, m) => x + muscleRank(m) + 1, 0) / ms.length })).sort((a, b) => a.v - b.v)[0];
   let focusI = -1;
   if (weak && !seq.includes(weak.k)) { for (let i = seq.length - 1; i >= 0; i--) if (["hiit", "full", "detalle", "core"].includes(seq[i]) && (!seq.slice(0, i).concat(seq.slice(i + 1)).length || true)) { seq[i] = weak.k; focusI = i; break; } }
   const sessions = days.map((day, i) => ({ id: uid(), key: seq[i], rid: resolveKey(seq[i]), day, done: false, skipped: false, focus: i === focusI }));
   const wk = weekStart(); state.plan = { wk, sessions };
-  weekWorkouts().forEach(w => { const ss = sessions.find(x => !x.done && (ROUTINES.find(r => r.id === x.rid) || {}).n === w.name); if (ss) { ss.done = true; ss.day = Math.max(0, Math.min(6, dayNum(w.day) - wk)); } });
+  weekWorkouts().forEach(w => { const ss = sessions.find(x => !x.done && (routineById(x.rid) || {}).n === w.name); if (ss) { ss.done = true; ss.day = Math.max(0, Math.min(6, dayNum(w.day) - wk)); } });
   planAdjust();
 }
 function planAdjust() {
@@ -1452,7 +1551,7 @@ function ensurePlan() {
 const todaySession = () => { const t = dayNum(dayStr()) - state.plan.wk; return state.plan.sessions.find(x => x.day === t && !x.skipped); };
 function planComplete(rec, pid) {
   if (!state.plan) return;
-  const pl = state.plan, nm = x => (ROUTINES.find(r => r.id === x.rid) || {}).n;
+  const pl = state.plan, nm = x => (routineById(x.rid) || {}).n;
   let ss = pid && pl.sessions.find(x => x.id === pid && !x.done);
   if (!ss) ss = pl.sessions.find(x => !x.done && !x.skipped && nm(x) === rec.name);
   if (!ss) return;
@@ -1462,29 +1561,88 @@ function planComplete(rec, pid) {
 function weekStrip() {
   const pl = state.plan, today = dayNum(dayStr()) - pl.wk;
   return `<div class="wk" role="group" aria-label="Plan semanal">${WD.map((l, i) => {
-    const x = pl.sessions.find(s => s.day === i), r = x && ROUTINES.find(r => r.id === x.rid), cls = ["wd", i === today ? "today" : "", x && x.done ? "done" : "", x && x.skipped ? "skip" : "", !x ? "rest" : ""].join(" ");
+    const x = pl.sessions.find(s => s.day === i), r = x && routineById(x.rid), cls = ["wd", i === today ? "today" : "", x && x.done ? "done" : "", x && x.skipped ? "skip" : "", !x ? "rest" : ""].join(" ");
     return `<button class="${cls}" data-wd="${i}" aria-label="${WDN[i]}: ${x ? (x.done ? "hecho, " : "") + (r ? r.n : "") : "descanso"}"><small>${l}</small><span>${x ? (x.done ? "✅" : x.skipped ? "·" : r ? r.ico : "🏋️") : "·"}</span></button>`;
   }).join("")}</div>`;
 }
 function planCard() {
-  const pl = state.plan, tot = pl.sessions.filter(x => !x.skipped).length, dn = pl.sessions.filter(x => x.done).length;
+  const pl = state.plan, today = dayNum(dayStr()) - pl.wk, act = pl.sessions.filter(x => !x.skipped), tot = act.length, dn = pl.sessions.filter(x => x.done).length;
+  const st = x => { const r = routineById(x.rid); return r ? routineStats(r) : { n: 0, min: 0, kcal: 0 }; };
+  const wMin = act.reduce((n, x) => n + st(x).min, 0), wK = act.reduce((n, x) => n + st(x).kcal, 0);
+  const up = act.filter(x => !x.done && x.day >= today).sort((a, b) => a.day - b.day).slice(0, 4);
+  const rows = up.map(x => { const r = routineById(x.rid), t = st(x); return r ? `<button class="pv" data-wd="${x.day}"><b>${x.day === today ? "Hoy" : x.day === today + 1 ? "Mañana" : WDN[x.day]}</b><span>${r.ico || "🏋️"} ${esc(r.n)}</span><small>${t.n} ejercicios · ~${t.min} min · ~${t.kcal} kcal</small></button>` : ""; }).join("");
   return `<div class="card" id="wkCard"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">📅 Tu semana</h3><small class="muted">${dn}/${tot} hechos</small></div>${weekStrip()}
-    <div class="track" style="margin-top:10px"><i style="width:${tot ? dn / tot * 100 : 0}%"></i></div><small class="muted">Plan adaptado a tu objetivo, tus días y tu músculo más flojo. Si te saltas un día, se recoloca solo.</small></div>`;
+    <div class="track" style="margin-top:10px"><i style="width:${tot ? dn / tot * 100 : 0}%"></i></div>
+    <small class="muted">Previsión de la semana: ~${wMin} min de entreno · ~${wK} kcal.${state.planTpl ? " Plan personalizado." : " Plan automático según tu objetivo y tu músculo más flojo."}</small>
+    ${rows ? `<div class="pvs">${rows}</div>` : '<p class="note muted" style="margin:8px 0 0">No te quedan sesiones esta semana. ¡Buen trabajo!</p>'}
+    <button class="btn ghost full" id="wkEdit" style="margin-top:10px">✏️ Elegir qué hago cada día</button></div>`;
 }
 function bindPlan(after) {
+  const we = $("#wkEdit"); if (we) we.onclick = weekEdit;
   $$("[data-wd]").forEach(b => b.onclick = () => planDay(Number(b.dataset.wd)));
   const rg = $("[data-regen]"); if (rg) rg.onclick = () => confirmModal("¿Regenerar el plan?", "Se creará un plan nuevo para esta semana con tu objetivo y tus días.", "Regenerar", () => { state.plan = null; save(); render(); });
 }
 function rxLine(id, s, v) { const it = mkItem(id, s, v), ex = EXD[id]; return `${it.marks.length} × ${fmtVal(ex)(it.val)}${it.kg ? " · " + num(it.kg) + " kg" : ""}`; }
 function planDay(i) {
-  const pl = state.plan, x = pl.sessions.find(s => s.day === i), r = x && ROUTINES.find(r => r.id === x.rid);
-  if (!x || !r) { openModal(`<h2 style="margin-top:0">😴 ${WDN[i]}: descanso</h2><p class="muted">Tu cuerpo crece mientras descansa. Camina, estira y bebe agua.</p><button class="btn ghost full" id="mNo">Cerrar</button>`); $("#mNo").onclick = closeModal; return; }
-  openModal(`<h2 style="margin-top:0">${r.ico} ${WDN[i]}</h2><h3 style="margin:0 0 4px">${esc(r.n)}</h3>${x.focus ? '<p class="note">🎯 Sesión elegida para reforzar tu grupo más flojo.</p>' : ""}${x.done ? '<p class="note">✅ Ya la has hecho.</p>' : x.skipped ? '<p class="note muted">Saltada esta semana.</p>' : x.moved ? '<p class="note">↪️ Recolocada desde un día anterior.</p>' : ""}
-    <div style="max-height:44vh;overflow:auto">${r.items.filter(it => EXD[it[0]]).map(([id, s, v]) => `<div class="item">${figure(id, true)}<div><b>${esc(EXD[id].n)}</b><small>${rxLine(id, s, v)}</small></div></div>`).join("")}</div>
+  const pl = state.plan, x = pl.sessions.find(s => s.day === i), r = x && routineById(x.rid), today = dayNum(dayStr()) - pl.wk;
+  const chg = (cur) => `<label for="pdSel">Cambiar solo esta semana</label><select class="field" id="pdSel">${entryOpts(cur)}</select>`;
+  if (!x || !r) {
+    openModal(`<h2 style="margin-top:0">😴 ${WDN[i]}: descanso</h2><p class="muted">Tu cuerpo crece mientras descansa. Camina, estira y bebe agua.</p>${chg("rest")}<button class="btn ghost full" id="mNo" style="margin-top:10px">Cerrar</button>`);
+    $("#mNo").onclick = closeModal;
+    $("#pdSel").onchange = e => { const v = e.target.value; if (v === "rest") return; if (!entryRoutine(v)) return; pl.sessions.push(sessFromEntry(v, i)); save(); closeModal(); render(); toast("➕ Entreno añadido"); };
+    return;
+  }
+  const st = routineStats(r), occ = new Set(pl.sessions.filter(s => s.done && s !== x).map(s => s.day));
+  const mv = x.done ? "" : `<label for="pdMv">Mover a otro día</label><select class="field" id="pdMv">${WDN.map((n, d) => `<option value="${d}" ${d === i ? "selected" : ""} ${occ.has(d) ? "disabled" : ""}>${n}${pl.sessions.some(s => s.day === d && s !== x) ? " (intercambiar)" : ""}</option>`).join("")}</select>`;
+  openModal(`<h2 style="margin-top:0">${r.ico} ${WDN[i]}</h2><h3 style="margin:0 0 4px">${esc(r.n)}</h3><small class="muted">${st.n} ejercicios · ~${st.min} min · ~${st.kcal} kcal</small>${x.focus ? '<p class="note">🎯 Sesión elegida para reforzar tu grupo más flojo.</p>' : ""}${x.done ? '<p class="note">✅ Ya la has hecho.</p>' : x.skipped ? '<p class="note muted">Saltada esta semana.</p>' : x.moved ? '<p class="note">↪️ Recolocada desde un día anterior.</p>' : ""}
+    <div style="max-height:34vh;overflow:auto;margin-top:6px">${r.items.filter(it => EXD[it[0]]).map(([id, s, v]) => `<div class="item">${figure(id, true)}<div><b>${esc(EXD[id].n)}</b><small>${rxLine(id, s, v)}</small></div></div>`).join("")}</div>
+    ${x.done ? "" : chg(entryOf(x)) + mv}
     <div class="row" style="margin-top:10px"><button class="btn ghost" id="mNo">Cerrar</button><button class="btn primary" id="pgo">${x.done ? "Repetir" : "Empezar"}</button></div>`);
-  $("#mNo").onclick = closeModal; $("#pgo").onclick = () => { closeModal(); startSession(r.n, r.items, r.ico, x.id); };
+  $("#mNo").onclick = closeModal; $("#pgo").onclick = () => { closeModal(); startSession(r.n, r.items.filter(it => EXD[it[0]]), r.ico, x.id); };
+  const sel = $("#pdSel"); if (sel) sel.onchange = e => {
+    const v = e.target.value;
+    if (v === "rest") { pl.sessions = pl.sessions.filter(s => s !== x); save(); closeModal(); render(); toast("😴 Día de descanso"); return; }
+    if (!entryRoutine(v)) return; Object.assign(x, sessFromEntry(v, i), { id: x.id, focus: false, moved: false }); save(); closeModal(); render(); toast("🔁 Rutina cambiada");
+  };
+  const m = $("#pdMv"); if (m) m.onchange = e => {
+    const t = Number(e.target.value), o = pl.sessions.find(s => s.day === t && s !== x); if (o) o.day = i; x.day = t; x.moved = false; save(); closeModal(); render(); toast("📆 Movido al " + WDN[t].toLowerCase());
+  };
 }
-
+// Editor de la semana: eliges cada día y ves la previsión (tiempo, kcal, reparto por grupo y descanso entre grupos)
+function weekEdit() {
+  const pl = state.plan, T = WD.map((_, i) => { const x = pl.sessions.find(s => s.day === i && !s.skipped); return x ? entryOf(x) : "rest"; });
+  const tn = dayNum(dayStr()) - pl.wk;
+  const GK = Object.keys(GROUPS);
+  const info = () => {
+    let min = 0, kc = 0, cnt = 0; const g = {}; GK.forEach(k => g[k] = 0); const dom = [];
+    T.forEach((e, i) => {
+      const r = e !== "rest" ? entryRoutine(e) : null; if (!r) { dom[i] = null; return; }
+      const t = routineStats(r); cnt++; min += t.min; kc += t.kcal; GK.forEach(k => g[k] += t.g[k]);
+      const top = GK.slice().sort((a, b) => t.g[b] - t.g[a])[0]; dom[i] = t.g[top] >= 6 && (t.g[top] > .55 * GK.reduce((n, k) => n + t.g[k], 0)) ? top : null;
+    });
+    const warns = []; for (let i = 0; i < 6; i++) if (dom[i] && dom[i] === dom[i + 1]) warns.push(`⚠️ ${WDN[i]} y ${WDN[i + 1].toLowerCase()} cargan ${dom[i]}: ese grupo necesita ~48 h de descanso.`);
+    if (cnt >= 7) warns.push("⚠️ Entrenas los 7 días: deja al menos 1 de descanso para recuperar.");
+    GK.forEach(k => { if (cnt && g[k] < 3) warns.push(`💡 Esta semana casi no trabajas ${k}.`); });
+    return { min, kc, cnt, g, warns };
+  };
+  openModal(`<h2 style="margin-top:0">✏️ Elige tu semana</h2><p class="muted note" style="margin-top:0">Pon una rutina o descanso en cada día. Se repetirá cada semana hasta que vuelvas a "Automático".</p>
+    <div style="max-height:52vh;overflow:auto">${WD.map((_, i) => `<div class="wer"><b>${WDN[i]}${i === tn ? " · hoy" : ""}</b><select class="field" data-we="${i}">${entryOpts(T[i])}</select><small class="muted" id="wp${i}"></small></div>`).join("")}
+    <div id="wsum" style="margin-top:12px"></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="weAuto">↺ Automático</button><button class="btn primary" id="weSave">Guardar</button></div><button class="btn ghost full" id="mNo" style="margin-top:6px">Cancelar</button>`);
+  const paint = () => {
+    T.forEach((e, i) => { const r = e !== "rest" ? entryRoutine(e) : null, el = $("#wp" + i); if (!el) return; if (!r) { el.textContent = "Día libre"; return; } const t = routineStats(r); el.textContent = `${t.n} ejercicios · ~${t.min} min · ~${t.kcal} kcal`; });
+    const f = info(), mx = Math.max(1, ...GK.map(k => f.g[k]));
+    $("#wsum").innerHTML = `<b>Previsión: ${f.cnt} día${f.cnt === 1 ? "" : "s"} · ~${f.min} min · ~${f.kc} kcal</b>${GK.map(k => `<div class="balance"><span>${k}</span><div class="track"><i style="width:${f.g[k] / mx * 100}%"></i></div><span style="white-space:nowrap">${Math.round(f.g[k])} series</span></div>`).join("")}${f.warns.map(w => `<p class="note" style="margin:6px 0 0">${esc(w)}</p>`).join("")}`;
+  };
+  paint();
+  $$("[data-we]").forEach(sl => sl.onchange = () => { T[Number(sl.dataset.we)] = sl.value; paint(); });
+  $("#mNo").onclick = closeModal;
+  $("#weAuto").onclick = () => { state.planTpl = null; state.plan = null; save(); closeModal(); render(); toast("🤖 Plan automático"); };
+  $("#weSave").onclick = () => {
+    const n = T.filter(e => e !== "rest" && entryRoutine(e)).length; if (!n) return toast("Elige al menos un día de entreno");
+    state.planTpl = T.slice(); state.tplFresh = weekStart(); state.profile.days = Math.max(1, Math.min(6, n)); state.plan = null; save(); closeModal(); render(); toast("✅ Semana guardada");
+  };
+}
 /* ===================== Inicio ===================== */
 const woSummary = w => w.km ? `📍 ${num(w.km, 2)} km · ` + (w.det || []).map(d => EXD[d.id]?.n).filter(Boolean).join(", ") : w.det ? w.det.map(d => EXD[d.id]?.n).filter(Boolean).slice(0, 4).join(", ") : "";
 function renderHome() {
@@ -1494,7 +1652,7 @@ function renderHome() {
   BODY_MUSCLES.forEach(m => vals[m] = muscleRank(m));
   const rec2 = Object.entries(GROUPS).map(([n, ms]) => ({ n, l: ms.reduce((x, m) => x + load(m), 0) / ms.length })).sort((a, b) => a.l - b.l);
   const tr = routineFor(rec2[0].n), done = state.claimed?.ids || [];
-  const ts = todaySession(), tsR = ts && ROUTINES.find(r => r.id === ts.rid);
+  const ts = todaySession(), tsR = ts && routineById(ts.rid);
   const cta = ts && tsR && !ts.done ? { r: tsR, lbl: "Hoy", pid: ts.id, sub: `Plan de la semana${ts.focus ? " · refuerza tu punto flojo" : ""} · ${ww.length}/${p.days} entrenos` }
     : ts && ts.done ? { r: tr, lbl: "Extra", sub: "Hoy ya cumpliste el plan. ¿Un extra suave?" }
     : { r: tr, lbl: "Día libre · extra", sub: `${rec2[0].n} está descansado · ${ww.length}/${p.days} entrenos esta semana` };
@@ -1840,7 +1998,7 @@ function foodDay(d) {
 }
 // Presupuesto: objetivo + mitad de lo quemado en el entreno (el resto ya está en tu gasto diario). El "margen" llega hasta el mantenimiento más un 3 % de error de cálculo.
 function budget() {
-  const p = state.profile, nu = nutrition(p), burn = todayWorkouts().reduce((n, w) => n + w.kcal, 0), bonus = Math.round(burn * 0.5), day = foodDay(dayStr());
+  const p = state.profile, nu = nutrition(p), burn = todayWorkouts().reduce((n, w) => n + w.kcal, 0), bonus = Math.round(burn * (p.goal === "lose" ? 0.25 : 0.5)), day = foodDay(dayStr());
   const goal = nu.kcal + bonus, limit = Math.max(nu.tdee, nu.kcal) + bonus + Math.round(nu.tdee * 0.03), over = day.kcal - limit; let zone, msg;
   if (day.kcal <= goal) { zone = "ok"; msg = `Vas dentro de tu objetivo. Te quedan ${goal - day.kcal} kcal.`; }
   else if (day.kcal <= limit) { zone = "margin"; msg = `Te has pasado ${day.kcal - goal} kcal, pero sigues dentro de tu margen (hasta ${limit} kcal): no engordas, solo avanzas algo más despacio.`; }
@@ -1862,7 +2020,7 @@ function renderFood() {
     <div class="card"><div class="gauge"><div class="ring" style="--p:${Math.min(100, b.day.kcal / b.goal * 100)};--c:${col}"><b>${Math.abs(left)}</b><small>${left >= 0 ? "kcal restantes" : "kcal pasadas"}</small></div>
       <div><p class="note"><b>Objetivo</b> ${nu.kcal} kcal${b.bonus ? ` + ${b.bonus} por entreno` : ""}</p><p class="note"><b>Comido</b> ${b.day.kcal} kcal</p><p class="note"><b>Margen seguro</b> hasta ${b.limit} kcal</p></div></div>
       <ul class="fb-list"><li class="${cls}">${esc(b.msg)}</li></ul></div>
-    <div class="row"><button class="btn primary" id="scanBtn">📷 Escanear código</button><button class="btn ghost" id="searchBtn">🔍 Buscar alimento</button><button class="btn ghost" id="manBtn">✍️ Añadir a mano</button></div>
+    <div class="row"><button class="btn primary" id="scanBtn">📷 Escanear código</button><button class="btn ghost" id="searchBtn">🔍 Buscar alimento</button><button class="btn ghost" id="aiBtn">✨ Foto con IA</button><button class="btn ghost" id="manBtn">✍️ Añadir a mano</button></div>
     <button class="btn ghost full" id="mpBtn" style="margin-top:8px">🗓️ Plan de comidas y lista de la compra</button>
     <button class="btn ghost full" id="savedBtn" style="margin-top:8px">⭐ Mis comidas (${(state.favs || []).length + (state.combos || []).length}) y recientes</button>
     <div class="card"><h3>Macros de hoy</h3>${bar("Proteína", b.day.p, nu.prot)}${bar("Hidratos", b.day.c, nu.carb)}${bar("Grasas", b.day.f, nu.fat)}${b.day.mi ? `<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">${bar("Fibra", b.day.fi, Math.max(20, Math.round(nu.kcal * 14 / 1000)))}${bar("Azúcares", b.day.su, Math.round(nu.kcal * 0.1 / 4))}${bar("Sal", Math.round(b.day.sa * 10) / 10, 5)}<p class="muted note" style="margin:6px 0 0">Fibra: objetivo mínimo · azúcares y sal: máximo orientativo (OMS). Solo cuentan los productos escaneados con datos (${b.day.mi}).</p>` : ""}</div>
@@ -1872,7 +2030,7 @@ function renderFood() {
     <p class="muted note">Los datos nutricionales vienen de Open Food Facts (base colaborativa, pueden tener errores). El código que escanees se envía a esa web para buscarlo; la cámara se procesa en tu móvil.</p></div>`;
   $("#backF").onclick = () => { view = "home"; render(); };
   $("#mpBtn").onclick = () => mplanModal(); $("#savedBtn").onclick = savedModal; $$("[data-sc]").forEach(b => b.onclick = () => comboSaveModal(b.dataset.sc));
-  $("#scanBtn").onclick = startScan; $("#searchBtn").onclick = searchModal; $("#manBtn").onclick = () => foodModal({});
+  $("#aiBtn").onclick = aiPhoto; $("#scanBtn").onclick = startScan; $("#searchBtn").onclick = searchModal; $("#manBtn").onclick = () => foodModal({});
   $$("[data-fd]").forEach(x => x.onclick = () => { state.food = state.food.filter(f => f.id !== x.dataset.fd); save(); renderFood(); });
 }
 
@@ -1922,6 +2080,129 @@ function foodModal(pr) {
     if (pr.fi100 != null) rec.fi = pr.fi100 * f; if (pr.su100 != null) rec.su = pr.su100 * f; if (pr.sa100 != null) rec.sa = pr.sa100 * f;
     if ($("#fnFav").checked) { const nm = rec.name.toLowerCase(); state.favs = [{ id: uid(), name: rec.name, g: c.g, kcal100: c.k, p100: pr.p100 || 0, c100: pr.c100 || 0, f100: pr.f100 || 0, fi100: pr.fi100 ?? null, su100: pr.su100 ?? null, sa100: pr.sa100 ?? null, code: pr.code || "" }, ...(state.favs || []).filter(x => x.name.toLowerCase() !== nm)].slice(0, 40); }
     const n = foodDay(dayStr()).items.length; state.food = [...state.food, rec].slice(-500); if (n < 5) addXP(4); save(); closeModal(); renderStats(); view = "food"; render(); toast("🍽️ Añadido: " + rec.name);
+  };
+}
+
+/* ===================== Foto de comida con IA (Gemini, capa gratuita) ===================== */
+const GK_KEY = "fitquest_gkey", GMODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+const gKey = () => { try { return localStorage.getItem(GK_KEY) || ""; } catch (e) { return ""; } };
+const gSet = k => { try { k ? localStorage.setItem(GK_KEY, k) : localStorage.removeItem(GK_KEY); } catch (e) { } };
+function imgPrep(file, max = 1024) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(bl => { if (!bl) return rej(new Error("No se pudo procesar la imagen")); const fr = new FileReader(); fr.onload = () => res({ blob: bl, file: new File([bl], "comida.jpg", { type: "image/jpeg" }), b64: String(fr.result).split(",")[1] }); fr.onerror = () => rej(new Error("No se pudo leer la imagen")); fr.readAsDataURL(bl); }, "image/jpeg", .82);
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("No se pudo leer la imagen")); }; im.src = url;
+  });
+}
+const AIPROV = "fitquest_aiprov", aiProv = () => { try { return localStorage.getItem(AIPROV) || "puter"; } catch (e) { return "puter"; } };
+const AIPROMPT = "Eres un nutricionista. Analiza la foto de comida. Identifica cada alimento o bebida visible, estima el peso en gramos de la porción que se ve (usa platos, cubiertos y manos como referencia de tamaño) y calcula las kcal y los macros (proteína, hidratos y grasa en gramos) de ESA porción. Incluye aceite, salsas o queso si es probable que los lleve. Usa nombres cortos en español. Si no hay comida en la imagen, devuelve items vacío. En note escribe una frase breve sobre la fiabilidad (ej. si no se ve bien el tamaño).";
+// Puter.js: IA sin clave. El usuario inicia sesión una vez con una cuenta gratuita de Puter (el uso lo cubre Puter, no tú ni yo).
+function loadPuter() {
+  return new Promise((res, rej) => {
+    if (window.puter) return res();
+    const sc = document.createElement("script"); sc.src = "https://js.puter.com/v2/"; sc.async = true; const t = setTimeout(() => rej(new Error("puterload")), 15000);
+    sc.onload = () => { clearTimeout(t); window.puter ? res() : rej(new Error("puterload")); }; sc.onerror = () => { clearTimeout(t); rej(new Error("puterload")); }; document.head.appendChild(sc);
+  });
+}
+function aiJson(txt) {
+  txt = String(txt || "").replace(/```json|```/g, ""); const a = txt.indexOf("{"), b = txt.lastIndexOf("}"); if (a < 0 || b <= a) throw new Error("Respuesta no válida"); return JSON.parse(txt.slice(a, b + 1));
+}
+async function pAnalyze(file, hint) {
+  await loadPuter();
+  const prompt = AIPROMPT + (hint ? " Aclaración del usuario: " + hint : "") + ' Responde SOLO con JSON válido y sin markdown, con esta forma exacta: {"items":[{"name":"","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0}],"note":""}';
+  let lastErr = null;
+  for (const m of [null, "gpt-4o-mini", "google/gemini-2.5-flash"]) {
+    try {
+      const r = await Promise.race([puter.ai.chat(prompt, file, m ? { model: m } : {}), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 60000))]);
+      let c = typeof r === "string" ? r : r?.message?.content ?? r?.text ?? r; if (Array.isArray(c)) c = c.map(x => x.text || "").join(""); if (c && typeof c === "object") c = String(c);
+      return aiJson(c);
+    } catch (e) { const msg = String(e && (e.message || e.msg || (e.error && e.error.message)) || e); if (/auth|sign|login|401|403|cancel|denied|closed/i.test(msg) && !/model/i.test(msg)) throw Object.assign(new Error("auth"), { fatal: 1 }); if (/limit|quota|429|credit|insufficient/i.test(msg)) throw Object.assign(new Error("quota"), { fatal: 1 }); lastErr = new Error(msg); }
+  }
+  throw lastErr || new Error("No se pudo analizar");
+}
+const GSCHEMA = { type: "OBJECT", properties: { items: { type: "ARRAY", items: { type: "OBJECT", properties: { name: { type: "STRING" }, grams: { type: "NUMBER" }, kcal: { type: "NUMBER" }, protein: { type: "NUMBER" }, carbs: { type: "NUMBER" }, fat: { type: "NUMBER" } }, required: ["name", "grams", "kcal", "protein", "carbs", "fat"] } }, note: { type: "STRING" } }, required: ["items"] };
+async function gAnalyze(b64, hint) {
+  const prompt = AIPROMPT + (hint ? " Aclaración del usuario: " + hint : "");
+  const body = JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: b64 } }] }], generationConfig: { responseMimeType: "application/json", responseSchema: GSCHEMA, temperature: .2 } });
+  let lastErr = null;
+  for (const m of GMODELS) {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 45000);
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": gKey() }, body, signal: ac.signal });
+      if (r.status === 404) { lastErr = new Error("model"); continue; }
+      if (r.status === 400 || r.status === 403) { let j = null; try { j = await r.json(); } catch (e) { } const msg = (j && j.error && j.error.message) || ""; if (/API key|API_KEY|permission/i.test(msg) || r.status === 403) throw Object.assign(new Error("key"), { fatal: 1 }); lastErr = new Error(msg || "HTTP 400"); continue; }
+      if (r.status === 429) throw Object.assign(new Error("quota"), { fatal: 1 });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json(), txt = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+      if (!txt) throw new Error("Respuesta vacía");
+      const o = JSON.parse(txt.replace(/^```json\s*|```$/g, ""));
+      return o;
+    } catch (e) { if (e.fatal) throw e; lastErr = e; } finally { clearTimeout(t); }
+  }
+  throw lastErr || new Error("No se pudo analizar");
+}
+function aiKeyModal() {
+  openModal(`<h2 style="margin-top:0">✨ Foto con IA gratis</h2><p class="note">Usa <b>Google Gemini</b>, que tiene una capa gratuita (sin tarjeta). Solo necesitas tu propia clave, y se hace una vez:</p>
+    <ol class="note" style="padding-left:20px;line-height:1.6"><li>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700">aistudio.google.com/apikey</a> e inicia sesión con Google.</li><li>Pulsa <b>Crear clave de API</b> y cópiala.</li><li>Pégala aquí:</li></ol>
+    <input class="field" id="gkIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" value="${esc(gKey())}">
+    <p class="muted note">🔒 La clave se guarda solo en este móvil. Las fotos se envían a Google para analizarlas y, en la capa gratuita, Google puede usarlas para mejorar sus productos: no subas fotos con personas o datos privados.</p>
+    <div class="row"><button class="btn ghost" id="mNo">Cancelar</button><button class="btn primary" id="gkOk">Guardar</button></div>${gKey() ? '<button class="btn ghost full" id="gkDel" style="margin-top:6px">Borrar mi clave</button>' : ""}`);
+  $("#mNo").onclick = closeModal;
+  $("#gkOk").onclick = () => { const k = $("#gkIn").value.trim(); if (!/^[\w-]{20,}$/.test(k)) return toast("Esa clave no parece válida"); gSet(k); try { localStorage.setItem(AIPROV, "gemini"); } catch (e) { } closeModal(); aiPhoto(); };
+  const d = $("#gkDel"); if (d) d.onclick = () => { gSet(""); closeModal(); toast("Clave borrada"); };
+}
+function aiPhoto() {
+  const prov = aiProv(), gem = prov === "gemini";
+  openModal(`<h2 style="margin-top:0">✨ Calcular con una foto</h2>
+    <div class="chips"><button class="chip ${gem ? "" : "on"}" data-pv="puter">🆓 Sin clave (Puter)</button><button class="chip ${gem ? "on" : ""}" data-pv="gemini">🔑 Con clave (Gemini)</button></div>
+    <div id="aiConn" style="margin-top:8px"></div>
+    <p class="note muted" style="margin:8px 0 0">Haz la foto al plato desde arriba, con buena luz y todo el plato a la vista.</p>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="aiCam">📷 Hacer foto</button><button class="btn ghost" id="aiGal">🖼️ Galería</button></div>
+    <input type="file" id="aiF1" accept="image/*" capture="environment" hidden><input type="file" id="aiF2" accept="image/*" hidden>
+    <label for="aiHint">¿Algo que aclarar? (opcional)</label><input class="field" id="aiHint" maxlength="120" placeholder="Ej: plato hondo de 400 ml, con aceite de oliva">
+    <div id="aiRes" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button class="btn ghost" id="mNo">Cerrar</button>${gem ? '<button class="btn ghost" id="aiKey">🔑 Clave</button>' : ""}</div>`);
+  $("#mNo").onclick = closeModal; const ak = $("#aiKey"); if (ak) ak.onclick = aiKeyModal;
+  $$("[data-pv]").forEach(b => b.onclick = () => { try { localStorage.setItem(AIPROV, b.dataset.pv); } catch (e) { } aiPhoto(); });
+  const conn = $("#aiConn");
+  if (gem) conn.innerHTML = gKey() ? '<p class="note muted" style="margin:0">Gemini listo con tu clave.</p>' : '<button class="btn ghost full" id="aiSet">🔑 Poner mi clave de Gemini (gratis)</button>';
+  else {
+    conn.innerHTML = '<p class="note muted" style="margin:0">Sin claves: la IA de Puter se usa con una cuenta gratuita de Puter (se inicia sesión una sola vez).</p>';
+    loadPuter().then(() => { if (!$("#aiConn")) return; if (puter.auth && puter.auth.isSignedIn && !puter.auth.isSignedIn()) { conn.innerHTML = '<button class="btn primary full" id="aiSign">🔓 Conectar con Puter (una vez)</button><p class="note muted" style="margin:6px 0 0">Se abrirá una ventana de Puter para crear una cuenta gratis o entrar.</p>'; $("#aiSign").onclick = async () => { try { await puter.auth.signIn(); conn.innerHTML = '<p class="note" style="margin:0">✅ Conectado con Puter.</p>'; } catch (e) { toast("No se completó el inicio de sesión"); } }; } else conn.innerHTML = '<p class="note" style="margin:0">✅ Puter conectado: sin claves.</p>'; }).catch(() => { if ($("#aiConn")) conn.innerHTML = '<p class="note" style="margin:0">⚠️ No se pudo cargar Puter (¿sin internet o con el bloqueador de anuncios?). Prueba la opción con clave.</p>'; });
+  }
+  const as = $("#aiSet"); if (as) as.onclick = aiKeyModal;
+  $("#aiCam").onclick = () => $("#aiF1").click(); $("#aiGal").onclick = () => $("#aiF2").click();
+  const go = async f => {
+    if (!f) return; if (gem && !gKey()) return aiKeyModal();
+    const box = $("#aiRes"); box.innerHTML = '<div class="card center"><div class="muted">🔎 Analizando la foto…</div></div>';
+    try {
+      const pr = await imgPrep(f), hint = $("#aiHint").value.trim().replace(/[<>]/g, ""), o = gem ? await gAnalyze(pr.b64, hint) : await pAnalyze(pr.file, hint);
+      const items = (o.items || []).map(x => ({ name: String(x.name || "Alimento").replace(/[<>]/g, "").slice(0, 60), g: Math.max(1, Math.min(2000, Number(x.grams) || 100)), kcal: Math.max(0, Math.min(3000, Number(x.kcal) || 0)), p: Math.max(0, Math.min(300, Number(x.protein) || 0)), c: Math.max(0, Math.min(500, Number(x.carbs) || 0)), f: Math.max(0, Math.min(300, Number(x.fat) || 0)) }));
+      items.forEach(x => { const m = x.p * 4 + x.c * 4 + x.f * 9; if (m > 0 && Math.abs(x.kcal - m) / m > .3) x.kcal = Math.round(m); x.g0 = x.g; x.k0 = x.kcal; x.p0 = x.p; x.c0 = x.c; x.f0 = x.f; x.on = true; });
+      if (!items.length) { box.innerHTML = '<div class="card center"><b>🤔 No he visto comida</b><div class="muted note">Prueba con otra foto más cerca y con más luz.</div></div>'; return; }
+      aiResult(items, o.note || "");
+    } catch (e) {
+      const m = e.message === "key" ? "La clave no es válida o no tiene permiso. Revísala en 🔑 Clave." : e.message === "auth" ? "Hay que conectar con Puter: pulsa «Conectar con Puter» y vuelve a intentarlo." : e.message === "quota" ? "Se ha alcanzado el límite gratuito. Espera un poco o prueba la otra opción." : e.message === "puterload" ? "No se pudo cargar Puter. Comprueba tu internet o desactiva el bloqueador de anuncios." : e.message === "timeout" || e.name === "AbortError" ? "Tardó demasiado. Comprueba tu conexión." : /Failed to fetch|NetworkError/i.test(e.message) ? "No hay conexión. Comprueba tu internet." : "No se pudo analizar la foto (" + esc(e.message).slice(0, 80) + "). Prueba otra vez o usa la otra opción.";
+      box.innerHTML = `<div class="card center"><b>⚠️ ${m}</b></div>`;
+    }
+  };
+  $("#aiF1").onchange = e => go(e.target.files[0]); $("#aiF2").onchange = e => go(e.target.files[0]);
+}
+function aiResult(items, note) {
+  const box = $("#aiRes"), tot = () => items.filter(x => x.on).reduce((t, x) => ({ k: t.k + x.kcal, p: t.p + x.p, c: t.c + x.c, f: t.f + x.f }), { k: 0, p: 0, c: 0, f: 0 });
+  box.innerHTML = `<div style="max-height:34vh;overflow:auto">${items.map((x, i) => `<div class="item" style="align-items:center;gap:8px"><input type="checkbox" data-aon="${i}" checked aria-label="Incluir ${esc(x.name)}"><div style="flex:1;min-width:0"><b>${esc(x.name)}</b><small id="ail${i}"></small></div><input class="field" data-ag="${i}" type="number" inputmode="decimal" min="1" max="2000" value="${Math.round(x.g)}" style="width:76px" aria-label="Gramos de ${esc(x.name)}"><small>g</small></div>`).join("")}</div>
+    <div class="card center" id="aiTot" style="margin-top:8px"></div>${note ? `<p class="muted note">ℹ️ ${esc(note).slice(0, 200)}</p>` : ""}<p class="muted note">Es una estimación (puede fallar un 20-30 %). Corrige los gramos si no cuadran.</p>
+    <label for="aiM">Comida</label><select class="field" id="aiM">${MEALS.map(m => `<option ${m === mealNow() ? "selected" : ""}>${m}</option>`).join("")}</select><button class="btn primary full" id="aiAdd" style="margin-top:8px">➕ Añadir al día</button>`;
+  const paint = () => { items.forEach((x, i) => { const k = x.g / x.g0; x.kcal = x.k0 * k; x.p = x.p0 * k; x.c = x.c0 * k; x.f = x.f0 * k; const el = $("#ail" + i); if (el) el.textContent = `${Math.round(x.kcal)} kcal · P ${Math.round(x.p)} · H ${Math.round(x.c)} · G ${Math.round(x.f)}`; }); const t = tot(); $("#aiTot").innerHTML = `<b style="font-size:1.4rem">${Math.round(t.k)} kcal</b><div class="muted note">Proteína ${Math.round(t.p)} g · Hidratos ${Math.round(t.c)} g · Grasa ${Math.round(t.f)} g</div>`; };
+  paint();
+  $$("[data-ag]").forEach(inp => inp.oninput = () => { const x = items[inp.dataset.ag], v = Number(inp.value); if (v > 0 && v <= 2000) { x.g = v; paint(); } });
+  $$("[data-aon]").forEach(c => c.onchange = () => { items[c.dataset.aon].on = c.checked; paint(); });
+  $("#aiAdd").onclick = () => {
+    const sel = items.filter(x => x.on); if (!sel.length) return toast("Marca algún alimento");
+    const meal = $("#aiM").value; sel.forEach(x => addFoodRec({ name: x.name, g: Math.round(x.g), kcal: x.kcal, p: x.p, c: x.c, f: x.f, code: "" }, meal));
+    if (foodDay(dayStr()).items.length < 6) addXP(4); save(); closeModal(); renderStats(); view = "food"; render(); toast("🍽️ " + sel.length + " alimento" + (sel.length > 1 ? "s" : "") + " añadido" + (sel.length > 1 ? "s" : ""));
   };
 }
 async function offFetch(url) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10000); try { const r = await fetch(url, { signal: ac.signal }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); } finally { clearTimeout(t); } }
@@ -2605,6 +2886,7 @@ function renderMe() {
     </section><section data-t="n"><h2>🍽️ Nutrición diaria</h2>
     <div class="card"><div class="stat-grid"><div class="stat-box"><b>${nu.tdee}</b><small>kcal para mantener</small></div><div class="stat-box"><b>${nu.kcal}</b><small>kcal para tu objetivo</small></div>
       <div class="stat-box"><b>${nu.prot} g</b><small>proteína</small></div><div class="stat-box"><b>${num(nu.water, 2)} L</b><small>agua al día</small></div></div>
+    ${nu.deficit > 20 ? `<p class="note" style="margin:8px 0 0">📉 Déficit: <b>${nu.deficit} kcal/día</b> ≈ <b>${num(nu.deficit * 7 / 7700, 2)} kg</b> de grasa por semana.</p>` : nu.deficit < -20 ? `<p class="note" style="margin:8px 0 0">📈 Superávit: <b>${-nu.deficit} kcal/día</b> ≈ ${num(-nu.deficit * 7 / 7700, 2)} kg por semana.</p>` : ""}
       <div class="macro" role="img" aria-label="Reparto de macros"><i style="flex:${nu.prot * 4};background:var(--accent)"></i><i style="flex:${nu.carb * 4};background:var(--accent2)"></i><i style="flex:${nu.fat * 9};background:var(--green)"></i></div>
       <div class="legend-m"><span>🟠 Proteína ${nu.prot} g</span><span>🟡 Hidratos ${nu.carb} g</span><span>🟢 Grasas ${nu.fat} g</span></div>
       <p class="muted note">Objetivo «${GOALS[p.goal]}»: ${p.goal === "lose" ? "déficit de ~18 %" : p.goal === "aesthetic" ? "déficit suave de ~8 % para definir sin perder músculo" : p.goal === "muscle" ? "superávit de ~10 %" : "mantenimiento"}. Estimación orientativa; consulta con un dietista si tienes dudas o una condición médica.</p></div>
@@ -2628,7 +2910,7 @@ function renderMe() {
     <h2>⚡ XP de los últimos 14 días</h2><div class="card"><div class="chart">${days.map(d => `<div class="bar-col" title="${d.d}: ${d.xp} XP"><i style="height:${Math.max(3, d.xp / top * 100)}%"></i><small>${d.d.split("-")[2]}</small></div>`).join("")}</div></div>
     <h2>🏅 Logros · ${ACH.filter(a => a.t(state)).length}/${ACH.length}</h2><div class="badges">${ACH.map(a => `<div class="badge ${a.t(state) ? "" : "locked"}" title="${esc(a.d || a.n)}"><span>${a.i}</span>${a.n}</div>`).join("")}</div>
     </section><section data-t="a"><h2>🎨 Personalizar</h2><div class="card">
-      <label>Tema</label><div class="chips">${[["dark", "🌙 Oscuro"], ["light", "☀️ Claro"], ["fire", "🔥 Fuego"], ["neon", "💚 Neón"]].map(([v, n]) => `<button class="chip ${state.skin === v ? "on" : ""}" data-skin="${v}">${n}</button>`).join("")}</div>
+      <label>Tema</label><div class="chips">${[["dark", "🌙 Oscuro"], ["light", "☀️ Claro"], ["fire", "🔥 Fuego"], ["neon", "💚 Neón"], ["amoled", "⚫ AMOLED"], ["ocean", "🌊 Océano"], ["sunset", "🌇 Atardecer"], ["forest", "🌲 Bosque"], ["cyber", "🟣 Cyber"], ["gold", "👑 Dorado"], ["ice", "🧊 Hielo"], ["sakura", "🌸 Sakura"]].map(([v, n]) => `<button class="chip ${state.skin === v ? "on" : ""}" data-skin="${v}">${n}</button>`).join("")}</div>
       <label>Color de acento</label><div class="swatches">${[["Del tema", ""], ...ACCENTS].map(([n, h]) => `<button class="swatch ${(state.accent || "") === h ? "on" : ""}" data-acc="${h}" title="${n}" aria-label="${n}" style="background:${h || "var(--accent)"}"></button>`).join("")}</div>
       <label>Avatar</label><div class="chips">${["💪", "🦁", "🐺", "🦅", "🐉", "🚀", "🧠", "👑", "🔥", "🦍"].map(a => `<button class="chip ${state.avatar === a ? "on" : ""}" data-av="${a}">${a}</button>`).join("")}</div>
       <label for="restSel">Descanso entre series</label><select class="field" id="restSel">${[30, 45, 60, 90, 120, 180].map(v => `<option value="${v}" ${(state.restSec || 60) === v ? "selected" : ""}>${v < 60 ? v + " s" : num(v / 60) + " min"}</option>`).join("")}</select>
