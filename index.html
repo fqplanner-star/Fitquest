@@ -2087,12 +2087,12 @@ function foodModal(pr) {
 const GK_KEY = "fitquest_gkey", GMODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
 const gKey = () => { try { return localStorage.getItem(GK_KEY) || ""; } catch (e) { return ""; } };
 const gSet = k => { try { k ? localStorage.setItem(GK_KEY, k) : localStorage.removeItem(GK_KEY); } catch (e) { } };
-function imgPrep(file, max = 1024) {
+function imgPrep(file, max = 800) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), im = new Image();
     im.onload = () => {
       const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-      c.toBlob(bl => { if (!bl) return rej(new Error("No se pudo procesar la imagen")); const fr = new FileReader(); fr.onload = () => res({ blob: bl, file: new File([bl], "comida.jpg", { type: "image/jpeg" }), b64: String(fr.result).split(",")[1] }); fr.onerror = () => rej(new Error("No se pudo leer la imagen")); fr.readAsDataURL(bl); }, "image/jpeg", .82);
+      c.toBlob(bl => { if (!bl) return rej(new Error("No se pudo procesar la imagen")); const fr = new FileReader(); fr.onload = () => res({ blob: bl, file: new File([bl], "comida.jpg", { type: "image/jpeg" }), b64: String(fr.result).split(",")[1] }); fr.onerror = () => rej(new Error("No se pudo leer la imagen")); fr.readAsDataURL(bl); }, "image/jpeg", .72);
     };
     im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("No se pudo leer la imagen")); }; im.src = url;
   });
@@ -2110,25 +2110,52 @@ function loadPuter() {
 function aiJson(txt) {
   txt = String(txt || "").replace(/```json|```/g, ""); const a = txt.indexOf("{"), b = txt.lastIndexOf("}"); if (a < 0 || b <= a) throw new Error("Respuesta no válida"); return JSON.parse(txt.slice(a, b + 1));
 }
-async function pAnalyze(file, hint) {
+async function pAnalyze(file, hint, m) {
   await loadPuter();
   const prompt = AIPROMPT + (hint ? " Aclaración del usuario: " + hint : "") + ' Responde SOLO con JSON válido y sin markdown, con esta forma exacta: {"items":[{"name":"","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0}],"note":""}';
-  let lastErr = null;
-  for (const m of [null, "gpt-4o-mini", "google/gemini-2.5-flash"]) {
-    try {
-      const r = await Promise.race([puter.ai.chat(prompt, file, m ? { model: m } : {}), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 60000))]);
-      let c = typeof r === "string" ? r : r?.message?.content ?? r?.text ?? r; if (Array.isArray(c)) c = c.map(x => x.text || "").join(""); if (c && typeof c === "object") c = String(c);
-      return aiJson(c);
-    } catch (e) { const msg = String(e && (e.message || e.msg || (e.error && e.error.message)) || e); if (/auth|sign|login|401|403|cancel|denied|closed/i.test(msg) && !/model/i.test(msg)) throw Object.assign(new Error("auth"), { fatal: 1 }); if (/limit|quota|429|credit|insufficient/i.test(msg)) throw Object.assign(new Error("quota"), { fatal: 1 }); lastErr = new Error(msg); }
+  try {
+    const r = await Promise.race([puter.ai.chat(prompt, file, m ? { model: m } : {}), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 40000))]);
+    let c = typeof r === "string" ? r : r?.message?.content ?? r?.text ?? r; if (Array.isArray(c)) c = c.map(x => x.text || "").join(""); if (c && typeof c === "object") c = String(c);
+    return aiJson(c);
+  } catch (e) {
+    const msg = String(e && (e.message || e.msg || (e.error && e.error.message)) || e);
+    if (/limit|quota|429|credit|insufficient/i.test(msg)) throw Object.assign(new Error("quota"), { fatal: 1 });
+    if (/auth|sign|login|401|403|cancel|denied|closed/i.test(msg) && !/model/i.test(msg)) throw Object.assign(new Error("auth"), { fatal: 1 });
+    throw new Error(msg);
   }
-  throw lastErr || new Error("No se pudo analizar");
+}
+// Groq (clave gratuita, muy rápido)
+const GR_KEY = "fitquest_grkey", grKey = () => { try { return localStorage.getItem(GR_KEY) || ""; } catch (e) { return ""; } };
+const grSet = k => { try { k ? localStorage.setItem(GR_KEY, k) : localStorage.removeItem(GR_KEY); } catch (e) { } };
+async function grAnalyze(b64, hint) {
+  const prompt = AIPROMPT + (hint ? " Aclaración del usuario: " + hint : "") + ' Responde SOLO con JSON válido con esta forma exacta: {"items":[{"name":"","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0}],"note":""}';
+  let last = null;
+  for (const m of ["meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3.8-27b"]) {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 30000);
+    try {
+      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + grKey() }, signal: ac.signal, body: JSON.stringify({ model: m, temperature: .2, max_tokens: 900, response_format: { type: "json_object" }, messages: [{ role: "user", content: [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: "data:image/jpeg;base64," + b64 } }] }] }) });
+      if (r.status === 401 || r.status === 403) throw Object.assign(new Error("key"), { fatal: 1 });
+      if (r.status === 429) throw Object.assign(new Error("quota"), { fatal: 1 });
+      if (r.status === 404 || r.status === 400) { last = new Error("HTTP " + r.status); continue; }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json(); return aiJson(j.choices?.[0]?.message?.content);
+    } catch (e) { if (e.fatal) throw e; last = e; } finally { clearTimeout(t); }
+  }
+  throw last || new Error("No se pudo analizar");
+}
+// Carrera: lanza todas las IA disponibles a la vez y gana la primera que responde bien
+function aiRace(fns) {
+  return new Promise((res, rej) => {
+    let n = fns.length; const errs = [], t0 = Date.now();
+    fns.forEach(([name, fn]) => { let p; try { p = fn(); } catch (e) { p = Promise.reject(e); } p.then(o => { if (o && Array.isArray(o.items)) res({ o, name, ms: Date.now() - t0 }); else if (--n === 0) rej(errs.find(e => !e.fatal) || errs[0] || new Error("vacío")); }, e => { errs.push(e); if (--n === 0) rej(errs.find(x => !x.fatal) || errs[0]); }); });
+  });
 }
 const GSCHEMA = { type: "OBJECT", properties: { items: { type: "ARRAY", items: { type: "OBJECT", properties: { name: { type: "STRING" }, grams: { type: "NUMBER" }, kcal: { type: "NUMBER" }, protein: { type: "NUMBER" }, carbs: { type: "NUMBER" }, fat: { type: "NUMBER" } }, required: ["name", "grams", "kcal", "protein", "carbs", "fat"] } }, note: { type: "STRING" } }, required: ["items"] };
-async function gAnalyze(b64, hint) {
+async function gAnalyze(b64, hint, models = GMODELS) {
   const prompt = AIPROMPT + (hint ? " Aclaración del usuario: " + hint : "");
   const body = JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: b64 } }] }], generationConfig: { responseMimeType: "application/json", responseSchema: GSCHEMA, temperature: .2 } });
   let lastErr = null;
-  for (const m of GMODELS) {
+  for (const m of models) {
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), 45000);
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": gKey() }, body, signal: ac.signal });
@@ -2144,47 +2171,55 @@ async function gAnalyze(b64, hint) {
   }
   throw lastErr || new Error("No se pudo analizar");
 }
-function aiKeyModal() {
-  openModal(`<h2 style="margin-top:0">✨ Foto con IA gratis</h2><p class="note">Usa <b>Google Gemini</b>, que tiene una capa gratuita (sin tarjeta). Solo necesitas tu propia clave, y se hace una vez:</p>
-    <ol class="note" style="padding-left:20px;line-height:1.6"><li>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700">aistudio.google.com/apikey</a> e inicia sesión con Google.</li><li>Pulsa <b>Crear clave de API</b> y cópiala.</li><li>Pégala aquí:</li></ol>
-    <input class="field" id="gkIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" value="${esc(gKey())}">
-    <p class="muted note">🔒 La clave se guarda solo en este móvil. Las fotos se envían a Google para analizarlas y, en la capa gratuita, Google puede usarlas para mejorar sus productos: no subas fotos con personas o datos privados.</p>
-    <div class="row"><button class="btn ghost" id="mNo">Cancelar</button><button class="btn primary" id="gkOk">Guardar</button></div>${gKey() ? '<button class="btn ghost full" id="gkDel" style="margin-top:6px">Borrar mi clave</button>' : ""}`);
-  $("#mNo").onclick = closeModal;
-  $("#gkOk").onclick = () => { const k = $("#gkIn").value.trim(); if (!/^[\w-]{20,}$/.test(k)) return toast("Esa clave no parece válida"); gSet(k); try { localStorage.setItem(AIPROV, "gemini"); } catch (e) { } closeModal(); aiPhoto(); };
-  const d = $("#gkDel"); if (d) d.onclick = () => { gSet(""); closeModal(); toast("Clave borrada"); };
+function aiKeyModal(which) {
+  const gr = which === "groq", cur = gr ? grKey() : gKey();
+  openModal(`<h2 style="margin-top:0">${gr ? "⚡ Groq (muy rápida y gratis)" : "✨ Google Gemini (gratis)"}</h2><p class="note">Ambas tienen capa gratuita sin tarjeta. Solo necesitas tu propia clave, una vez:</p>
+    <ol class="note" style="padding-left:20px;line-height:1.6"><li>Abre <a href="${gr ? "https://console.groq.com/keys" : "https://aistudio.google.com/apikey"}" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700">${gr ? "console.groq.com/keys" : "aistudio.google.com/apikey"}</a> e inicia sesión.</li><li>Crea una clave de API y cópiala.</li><li>Pégala aquí:</li></ol>
+    <input class="field" id="gkIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${gr ? "gsk_…" : "AIza…"}" value="${esc(cur)}">
+    <p class="muted note">🔒 La clave se guarda solo en este móvil. Las fotos se envían al proveedor para analizarlas; en capas gratuitas pueden usarlas para mejorar sus productos: no subas fotos con personas o datos privados.</p>
+    <div class="row"><button class="btn ghost" id="mNo">Cancelar</button><button class="btn primary" id="gkOk">Guardar</button></div>${cur ? '<button class="btn ghost full" id="gkDel" style="margin-top:6px">Borrar mi clave</button>' : ""}`);
+  $("#mNo").onclick = () => { closeModal(); aiPhoto(); };
+  $("#gkOk").onclick = () => { const k = $("#gkIn").value.trim(); if (!/^[\w-]{20,}$/.test(k)) return toast("Esa clave no parece válida"); (gr ? grSet : gSet)(k); closeModal(); aiPhoto(); };
+  const d = $("#gkDel"); if (d) d.onclick = () => { (gr ? grSet : gSet)(""); closeModal(); aiPhoto(); };
 }
 function aiPhoto() {
-  const prov = aiProv(), gem = prov === "gemini";
+  let psigned = false;
   openModal(`<h2 style="margin-top:0">✨ Calcular con una foto</h2>
-    <div class="chips"><button class="chip ${gem ? "" : "on"}" data-pv="puter">🆓 Sin clave (Puter)</button><button class="chip ${gem ? "on" : ""}" data-pv="gemini">🔑 Con clave (Gemini)</button></div>
-    <div id="aiConn" style="margin-top:8px"></div>
-    <p class="note muted" style="margin:8px 0 0">Haz la foto al plato desde arriba, con buena luz y todo el plato a la vista.</p>
+    <p class="note muted" style="margin:0 0 6px">⚡ Se consultan a la vez todas las IA que tengas conectadas y gana la primera en responder. Cuantas más, más rápido.</p>
+    <div id="aiConn"></div>
+    <p class="note muted" style="margin:8px 0 0">Foto del plato desde arriba, con buena luz y todo a la vista.</p>
     <div class="row" style="margin-top:8px"><button class="btn primary" id="aiCam">📷 Hacer foto</button><button class="btn ghost" id="aiGal">🖼️ Galería</button></div>
     <input type="file" id="aiF1" accept="image/*" capture="environment" hidden><input type="file" id="aiF2" accept="image/*" hidden>
     <label for="aiHint">¿Algo que aclarar? (opcional)</label><input class="field" id="aiHint" maxlength="120" placeholder="Ej: plato hondo de 400 ml, con aceite de oliva">
-    <div id="aiRes" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button class="btn ghost" id="mNo">Cerrar</button>${gem ? '<button class="btn ghost" id="aiKey">🔑 Clave</button>' : ""}</div>`);
-  $("#mNo").onclick = closeModal; const ak = $("#aiKey"); if (ak) ak.onclick = aiKeyModal;
-  $$("[data-pv]").forEach(b => b.onclick = () => { try { localStorage.setItem(AIPROV, b.dataset.pv); } catch (e) { } aiPhoto(); });
-  const conn = $("#aiConn");
-  if (gem) conn.innerHTML = gKey() ? '<p class="note muted" style="margin:0">Gemini listo con tu clave.</p>' : '<button class="btn ghost full" id="aiSet">🔑 Poner mi clave de Gemini (gratis)</button>';
-  else {
-    conn.innerHTML = '<p class="note muted" style="margin:0">Sin claves: la IA de Puter se usa con una cuenta gratuita de Puter (se inicia sesión una sola vez).</p>';
-    loadPuter().then(() => { if (!$("#aiConn")) return; if (puter.auth && puter.auth.isSignedIn && !puter.auth.isSignedIn()) { conn.innerHTML = '<button class="btn primary full" id="aiSign">🔓 Conectar con Puter (una vez)</button><p class="note muted" style="margin:6px 0 0">Se abrirá una ventana de Puter para crear una cuenta gratis o entrar.</p>'; $("#aiSign").onclick = async () => { try { await puter.auth.signIn(); conn.innerHTML = '<p class="note" style="margin:0">✅ Conectado con Puter.</p>'; } catch (e) { toast("No se completó el inicio de sesión"); } }; } else conn.innerHTML = '<p class="note" style="margin:0">✅ Puter conectado: sin claves.</p>'; }).catch(() => { if ($("#aiConn")) conn.innerHTML = '<p class="note" style="margin:0">⚠️ No se pudo cargar Puter (¿sin internet o con el bloqueador de anuncios?). Prueba la opción con clave.</p>'; });
-  }
-  const as = $("#aiSet"); if (as) as.onclick = aiKeyModal;
+    <div id="aiRes" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button class="btn ghost" id="mNo">Cerrar</button></div>`);
+  $("#mNo").onclick = closeModal;
+  const row = (ico, n, ok, btn) => `<div class="item" style="align-items:center;gap:8px;padding:6px 0"><span>${ico}</span><div style="flex:1;min-width:0"><b>${n}</b></div>${ok ? '<span class="note">✅ listo</span>' : btn}</div>`;
+  const paintConn = () => {
+    const c = $("#aiConn"); if (!c) return;
+    c.innerHTML = row("🆓", "Puter · sin clave", psigned, '<button class="btn ghost rbbtn" id="aiSign" style="padding:6px 12px;font-size:.85rem">Conectar</button>') + row("✨", "Gemini · clave gratis", !!gKey(), '<button class="btn ghost" data-kk="g" style="padding:6px 12px;font-size:.85rem">Poner clave</button>') + row("⚡", "Groq · clave gratis, la más rápida", !!grKey(), '<button class="btn ghost" data-kk="r" style="padding:6px 12px;font-size:.85rem">Poner clave</button>');
+    $$("[data-kk]").forEach(b => b.onclick = () => aiKeyModal(b.dataset.kk === "r" ? "groq" : "gemini"));
+    const sg = $("#aiSign"); if (sg) sg.onclick = async () => { try { await loadPuter(); await puter.auth.signIn(); psigned = true; paintConn(); } catch (e) { toast("No se pudo conectar con Puter"); } };
+  };
+  paintConn();
+  loadPuter().then(() => { try { psigned = !!(puter.auth && puter.auth.isSignedIn && puter.auth.isSignedIn()); } catch (e) { } paintConn(); }).catch(() => { });
   $("#aiCam").onclick = () => $("#aiF1").click(); $("#aiGal").onclick = () => $("#aiF2").click();
   const go = async f => {
-    if (!f) return; if (gem && !gKey()) return aiKeyModal();
-    const box = $("#aiRes"); box.innerHTML = '<div class="card center"><div class="muted">🔎 Analizando la foto…</div></div>';
+    if (!f) return; const box = $("#aiRes");
+    const useP = psigned && window.puter, useG = !!gKey(), useR = !!grKey();
+    if (!useP && !useG && !useR) { box.innerHTML = '<div class="card center"><b>🔌 Conecta al menos una IA</b><div class="muted note">Lo más fácil: «Conectar» en Puter (cuenta gratis, sin claves).</div></div>'; return; }
+    box.innerHTML = '<div class="card center"><div class="muted">🔎 Analizando la foto…</div></div>';
     try {
-      const pr = await imgPrep(f), hint = $("#aiHint").value.trim().replace(/[<>]/g, ""), o = gem ? await gAnalyze(pr.b64, hint) : await pAnalyze(pr.file, hint);
+      const pr = await imgPrep(f), hint = $("#aiHint").value.trim().replace(/[<>]/g, ""), fns = [];
+      if (useR) fns.push(["Groq", () => grAnalyze(pr.b64, hint)]);
+      if (useG) { fns.push(["Gemini", () => gAnalyze(pr.b64, hint, ["gemini-2.5-flash-lite"])]); fns.push(["Gemini", () => gAnalyze(pr.b64, hint, ["gemini-flash-latest", "gemini-2.5-flash"])]); }
+      if (useP) { fns.push(["Puter", () => pAnalyze(pr.file, hint, null)]); fns.push(["Puter", () => pAnalyze(pr.file, hint, "gpt-4o-mini")]); }
+      const w = await aiRace(fns), o = w.o;
       const items = (o.items || []).map(x => ({ name: String(x.name || "Alimento").replace(/[<>]/g, "").slice(0, 60), g: Math.max(1, Math.min(2000, Number(x.grams) || 100)), kcal: Math.max(0, Math.min(3000, Number(x.kcal) || 0)), p: Math.max(0, Math.min(300, Number(x.protein) || 0)), c: Math.max(0, Math.min(500, Number(x.carbs) || 0)), f: Math.max(0, Math.min(300, Number(x.fat) || 0)) }));
       items.forEach(x => { const m = x.p * 4 + x.c * 4 + x.f * 9; if (m > 0 && Math.abs(x.kcal - m) / m > .3) x.kcal = Math.round(m); x.g0 = x.g; x.k0 = x.kcal; x.p0 = x.p; x.c0 = x.c; x.f0 = x.f; x.on = true; });
       if (!items.length) { box.innerHTML = '<div class="card center"><b>🤔 No he visto comida</b><div class="muted note">Prueba con otra foto más cerca y con más luz.</div></div>'; return; }
-      aiResult(items, o.note || "");
+      aiResult(items, (o.note || "") + ` ⚡ ${w.name} · ${num(w.ms / 1000, 1)} s`);
     } catch (e) {
-      const m = e.message === "key" ? "La clave no es válida o no tiene permiso. Revísala en 🔑 Clave." : e.message === "auth" ? "Hay que conectar con Puter: pulsa «Conectar con Puter» y vuelve a intentarlo." : e.message === "quota" ? "Se ha alcanzado el límite gratuito. Espera un poco o prueba la otra opción." : e.message === "puterload" ? "No se pudo cargar Puter. Comprueba tu internet o desactiva el bloqueador de anuncios." : e.message === "timeout" || e.name === "AbortError" ? "Tardó demasiado. Comprueba tu conexión." : /Failed to fetch|NetworkError/i.test(e.message) ? "No hay conexión. Comprueba tu internet." : "No se pudo analizar la foto (" + esc(e.message).slice(0, 80) + "). Prueba otra vez o usa la otra opción.";
+      const m = e.message === "key" ? "Una clave no es válida o no tiene permiso: revísala." : e.message === "auth" ? "Hay que conectar con Puter: pulsa «Conectar»." : e.message === "quota" ? "Se alcanzó el límite gratuito. Espera un poco o conecta otra IA." : e.message === "puterload" ? "No se pudo cargar Puter. Comprueba tu internet o desactiva el bloqueador de anuncios." : e.message === "timeout" || e.name === "AbortError" ? "Tardó demasiado. Comprueba tu conexión." : /Failed to fetch|NetworkError/i.test(e.message) ? "No hay conexión. Comprueba tu internet." : "No se pudo analizar la foto (" + esc(e.message).slice(0, 80) + "). Prueba otra vez o conecta otra IA.";
       box.innerHTML = `<div class="card center"><b>⚠️ ${m}</b></div>`;
     }
   };
