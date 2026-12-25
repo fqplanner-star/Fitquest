@@ -2108,7 +2108,7 @@ function loadPuter() {
   });
 }
 function aiJson(txt) {
-  txt = String(txt || "").replace(/```json|```/g, ""); const a = txt.indexOf("{"), b = txt.lastIndexOf("}"); if (a < 0 || b <= a) throw new Error("Respuesta no válida"); return JSON.parse(txt.slice(a, b + 1));
+  txt = String(txt || "").replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/```json|```/g, ""); const a = txt.indexOf("{"), b = txt.lastIndexOf("}"); if (a < 0 || b <= a) throw new Error("Respuesta no válida"); return JSON.parse(txt.slice(a, b + 1));
 }
 async function pAnalyze(file, hint, m) {
   await loadPuter();
@@ -2143,33 +2143,42 @@ async function grAnalyze(b64, hint) {
   }
   throw last || new Error("No se pudo analizar");
 }
+// IA gratuitas SIN clave ni cuenta (compatibles con OpenAI). Solo se usan modelos con visión: uno de texto inventaría la comida sin verla.
+const OVH = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", LLM7 = "https://api.llm7.io/v1", VISRE = /vl\b|vision|4o|gpt-4\.1|gpt-5|gemma-?3|llava|pixtral|qwen.*(vl|3\.[5-9])|mistral-small-3|llama-?(3\.2|4)|gemini|scout|maverick/i;
+const AI_FREE = [
+  { n: "Pollinations", url: "https://text.pollinations.ai/openai", models: ["openai-fast", "openai"] },
+  { n: "OVH Qwen", base: OVH, models: ["Qwen3.8-27B"] },
+  { n: "OVH Mistral", base: OVH, models: ["Mistral-Small-3.2-24B-Instruct-2506"] },
+  { n: "LLM7", base: LLM7, models: [], token: "unused", discover: true }
+];
+const aiBad = {};
+async function oaVision(svc, b64, hint, signal) {
+  if ((aiBad[svc.n] || 0) > Date.now()) throw new Error("descansando");
+  if (svc.discover && !svc.found) {
+    try { const d = await (await fetch(svc.base + "/models", { signal })).json(), l = Array.isArray(d) ? d : d.data || []; svc.models = l.map(m => m.id).filter(id => typeof id === "string" && VISRE.test(id) && !/embed|whisper|tts|audio|image-gen|rerank|guard/i.test(id)).slice(0, 3); } catch (e) { }
+    svc.found = true;
+  }
+  if (!svc.models.length) throw new Error("sin modelos con visión");
+  const prompt = AIPROMPT + (hint ? " Aclaración del usuario: " + hint : "") + ' Responde únicamente con un objeto JSON válido, sin texto adicional ni bloques de código, con esta forma exacta: {"items":[{"name":"","grams":0,"kcal":0,"protein":0,"carbs":0,"fat":0}],"note":""}';
+  const content = [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: "data:image/jpeg;base64," + b64 } }];
+  let last = null;
+  for (const model of svc.models) for (const tok of svc.token ? [svc.token, null] : [null]) {
+    try {
+      const r = await fetch(svc.url || svc.base + "/chat/completions", { method: "POST", signal, headers: Object.assign({ "Content-Type": "application/json" }, tok ? { Authorization: "Bearer " + tok } : {}), body: JSON.stringify({ model, messages: [{ role: "user", content }] }) });
+      if (!r.ok) { last = new Error("HTTP " + r.status); if (r.status === 429 || r.status >= 500) { aiBad[svc.n] = Date.now() + 40000; throw last; } continue; }
+      const j = await r.json(); return aiJson(j.choices?.[0]?.message?.content);
+    } catch (e) { if (e.name === "AbortError") throw e; last = e; if (/HTTP (429|5)/.test(e.message)) throw e; }
+  }
+  aiBad[svc.n] = Date.now() + 120000; throw last || new Error("fallo");
+}
 // Carrera: lanza todas las IA disponibles a la vez y gana la primera que responde bien
 function aiRace(fns) {
   return new Promise((res, rej) => {
-    let n = fns.length; const errs = [], t0 = Date.now();
-    fns.forEach(([name, fn]) => { let p; try { p = fn(); } catch (e) { p = Promise.reject(e); } p.then(o => { if (o && Array.isArray(o.items)) res({ o, name, ms: Date.now() - t0 }); else if (--n === 0) rej(errs.find(e => !e.fatal) || errs[0] || new Error("vacío")); }, e => { errs.push(e); if (--n === 0) rej(errs.find(x => !x.fatal) || errs[0]); }); });
+    let n = fns.length, over = false; const errs = [], t0 = Date.now(), ac = new AbortController(), tm = setTimeout(() => { if (!over) { over = true; ac.abort(); rej(Object.assign(new Error("timeout"), { fatal: 0 })); } }, 45000);
+    const fail = e => { errs.push(e); if (--n === 0 && !over) { over = true; clearTimeout(tm); rej(errs.find(x => !x.fatal && x.name !== "AbortError") || errs[0]); } };
+    fns.forEach(([name, fn]) => { let p; try { p = fn(ac.signal); } catch (e) { p = Promise.reject(e); }
+      p.then(o => { if (over) return; if (o && Array.isArray(o.items)) { over = true; clearTimeout(tm); ac.abort(); res({ o, name, ms: Date.now() - t0 }); } else fail(new Error("vacío")); }, e => { if (!over) fail(e); }); });
   });
-}
-const GSCHEMA = { type: "OBJECT", properties: { items: { type: "ARRAY", items: { type: "OBJECT", properties: { name: { type: "STRING" }, grams: { type: "NUMBER" }, kcal: { type: "NUMBER" }, protein: { type: "NUMBER" }, carbs: { type: "NUMBER" }, fat: { type: "NUMBER" } }, required: ["name", "grams", "kcal", "protein", "carbs", "fat"] } }, note: { type: "STRING" } }, required: ["items"] };
-async function gAnalyze(b64, hint, models = GMODELS) {
-  const prompt = AIPROMPT + (hint ? " Aclaración del usuario: " + hint : "");
-  const body = JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: b64 } }] }], generationConfig: { responseMimeType: "application/json", responseSchema: GSCHEMA, temperature: .2 } });
-  let lastErr = null;
-  for (const m of models) {
-    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 45000);
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": gKey() }, body, signal: ac.signal });
-      if (r.status === 404) { lastErr = new Error("model"); continue; }
-      if (r.status === 400 || r.status === 403) { let j = null; try { j = await r.json(); } catch (e) { } const msg = (j && j.error && j.error.message) || ""; if (/API key|API_KEY|permission/i.test(msg) || r.status === 403) throw Object.assign(new Error("key"), { fatal: 1 }); lastErr = new Error(msg || "HTTP 400"); continue; }
-      if (r.status === 429) throw Object.assign(new Error("quota"), { fatal: 1 });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const j = await r.json(), txt = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
-      if (!txt) throw new Error("Respuesta vacía");
-      const o = JSON.parse(txt.replace(/^```json\s*|```$/g, ""));
-      return o;
-    } catch (e) { if (e.fatal) throw e; lastErr = e; } finally { clearTimeout(t); }
-  }
-  throw lastErr || new Error("No se pudo analizar");
 }
 function aiKeyModal(which) {
   const gr = which === "groq", cur = gr ? grKey() : gKey();
@@ -2193,23 +2202,24 @@ function aiPhoto() {
     <label for="aiHint">¿Algo que aclarar? (opcional)</label><input class="field" id="aiHint" maxlength="120" placeholder="Ej: plato hondo de 400 ml, con aceite de oliva">
     <div id="aiRes" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button class="btn ghost" id="mNo">Cerrar</button></div>`);
   $("#mNo").onclick = closeModal;
-  const row = (ico, n, ok, btn) => `<div class="item" style="align-items:center;gap:8px;padding:6px 0"><span>${ico}</span><div style="flex:1;min-width:0"><b>${n}</b></div>${ok ? '<span class="note">✅ listo</span>' : btn}</div>`;
+  const row = (ico, n, ok, btn) => `<div class="item" style="align-items:center;gap:8px;padding:6px 0"><span>${ico}</span><div style="flex:1;min-width:0"><b>${n}</b></div>${ok ? '<span class="note">✅ conectada</span>' : btn}</div>`;
   const paintConn = () => {
     const c = $("#aiConn"); if (!c) return;
-    c.innerHTML = row("🆓", "Puter · sin clave", psigned, '<button class="btn ghost rbbtn" id="aiSign" style="padding:6px 12px;font-size:.85rem">Conectar</button>') + row("✨", "Gemini · clave gratis", !!gKey(), '<button class="btn ghost" data-kk="g" style="padding:6px 12px;font-size:.85rem">Poner clave</button>') + row("⚡", "Groq · clave gratis, la más rápida", !!grKey(), '<button class="btn ghost" data-kk="r" style="padding:6px 12px;font-size:.85rem">Poner clave</button>');
+    c.innerHTML = `<div class="card" style="padding:10px 12px;margin:0"><b>✅ Ya funciona: sin claves ni cuentas</b><div class="muted note" style="margin:2px 0 0">Se usan varias IA gratuitas a la vez (Pollinations, OVHcloud, LLM7…).</div></div>
+    <details style="margin-top:8px"><summary class="muted note" style="cursor:pointer">➕ Opcional: añadir más IA para ir aún más rápido</summary>` + row("🆓", "Puter · cuenta gratis", psigned, '<button class="btn ghost" id="aiSign" style="padding:6px 12px;font-size:.85rem">Conectar</button>') + row("✨", "Gemini · clave gratis", !!gKey(), '<button class="btn ghost" data-kk="g" style="padding:6px 12px;font-size:.85rem">Poner clave</button>') + row("⚡", "Groq · clave gratis", !!grKey(), '<button class="btn ghost" data-kk="r" style="padding:6px 12px;font-size:.85rem">Poner clave</button>') + "</details>";
     $$("[data-kk]").forEach(b => b.onclick = () => aiKeyModal(b.dataset.kk === "r" ? "groq" : "gemini"));
     const sg = $("#aiSign"); if (sg) sg.onclick = async () => { try { await loadPuter(); await puter.auth.signIn(); psigned = true; paintConn(); } catch (e) { toast("No se pudo conectar con Puter"); } };
   };
   paintConn();
-  loadPuter().then(() => { try { psigned = !!(puter.auth && puter.auth.isSignedIn && puter.auth.isSignedIn()); } catch (e) { } paintConn(); }).catch(() => { });
+  loadPuter().then(() => { try { psigned = !!(puter.auth && puter.auth.isSignedIn && puter.auth.isSignedIn()); } catch (e) { } if (psigned) paintConn(); }).catch(() => { });
   $("#aiCam").onclick = () => $("#aiF1").click(); $("#aiGal").onclick = () => $("#aiF2").click();
   const go = async f => {
     if (!f) return; const box = $("#aiRes");
     const useP = psigned && window.puter, useG = !!gKey(), useR = !!grKey();
-    if (!useP && !useG && !useR) { box.innerHTML = '<div class="card center"><b>🔌 Conecta al menos una IA</b><div class="muted note">Lo más fácil: «Conectar» en Puter (cuenta gratis, sin claves).</div></div>'; return; }
     box.innerHTML = '<div class="card center"><div class="muted">🔎 Analizando la foto…</div></div>';
     try {
       const pr = await imgPrep(f), hint = $("#aiHint").value.trim().replace(/[<>]/g, ""), fns = [];
+      AI_FREE.forEach(sv => fns.push([sv.n, sg => oaVision(sv, pr.b64, hint, sg)]));
       if (useR) fns.push(["Groq", () => grAnalyze(pr.b64, hint)]);
       if (useG) { fns.push(["Gemini", () => gAnalyze(pr.b64, hint, ["gemini-2.5-flash-lite"])]); fns.push(["Gemini", () => gAnalyze(pr.b64, hint, ["gemini-flash-latest", "gemini-2.5-flash"])]); }
       if (useP) { fns.push(["Puter", () => pAnalyze(pr.file, hint, null)]); fns.push(["Puter", () => pAnalyze(pr.file, hint, "gpt-4o-mini")]); }
@@ -2219,7 +2229,7 @@ function aiPhoto() {
       if (!items.length) { box.innerHTML = '<div class="card center"><b>🤔 No he visto comida</b><div class="muted note">Prueba con otra foto más cerca y con más luz.</div></div>'; return; }
       aiResult(items, (o.note || "") + ` ⚡ ${w.name} · ${num(w.ms / 1000, 1)} s`);
     } catch (e) {
-      const m = e.message === "key" ? "Una clave no es válida o no tiene permiso: revísala." : e.message === "auth" ? "Hay que conectar con Puter: pulsa «Conectar»." : e.message === "quota" ? "Se alcanzó el límite gratuito. Espera un poco o conecta otra IA." : e.message === "puterload" ? "No se pudo cargar Puter. Comprueba tu internet o desactiva el bloqueador de anuncios." : e.message === "timeout" || e.name === "AbortError" ? "Tardó demasiado. Comprueba tu conexión." : /Failed to fetch|NetworkError/i.test(e.message) ? "No hay conexión. Comprueba tu internet." : "No se pudo analizar la foto (" + esc(e.message).slice(0, 80) + "). Prueba otra vez o conecta otra IA.";
+      const m = e.message === "key" ? "Una clave no es válida o no tiene permiso: revísala." : e.message === "auth" ? "Hay que conectar con Puter: pulsa «Conectar»." : e.message === "quota" ? "Se alcanzó el límite gratuito. Espera un poco o conecta otra IA." : e.message === "puterload" ? "No se pudo cargar Puter. Comprueba tu internet o desactiva el bloqueador de anuncios." : e.message === "timeout" || e.name === "AbortError" ? "Tardó demasiado. Comprueba tu conexión." : /Failed to fetch|NetworkError/i.test(e.message) ? "No hay conexión. Comprueba tu internet." : "No se pudo analizar la foto (" + esc(e.message).slice(0, 80) + "). Prueba otra vez en unos segundos.";
       box.innerHTML = `<div class="card center"><b>⚠️ ${m}</b></div>`;
     }
   };
